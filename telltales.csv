@@ -1,4 +1,14 @@
 telltale_name,public_key,location,parent
+adobe436d-h-email-grp-invalid-undeliverable,436DD567-5435-4B14-89A6-2F1188E11334,session_setup,g-email-grp-invalid-undeliverable
+adobe436d-h-email-grp-bad-domain,436DD567-5435-4B14-89A6-2F1188E11334,session_setup,g-email-grp-bad-domain
+adobe436d-h-email-grp-velocity-single-key-high,436DD567-5435-4B14-89A6-2F1188E11334,session_setup,g-email-grp-velocity-single-key-high
+adobe436d-h-email-grp-handle-subaddress,436DD567-5435-4B14-89A6-2F1188E11334,session_setup,g-email-grp-handle-subaddress
+adobe436d-h-email-grp-handle-velocity,436DD567-5435-4B14-89A6-2F1188E11334,session_setup,g-email-grp-handle-velocity
+adobe436d-h-email-grp-handle-anomaly-high,436DD567-5435-4B14-89A6-2F1188E11334,session_setup,g-email-grp-handle-anomaly-high
+adobe436d-h-email-grp-ml80-ip-datacenter,436DD567-5435-4B14-89A6-2F1188E11334,session_setup,g-email-grp-ml80-ip-datacenter
+adobe436d-h-email-grp-handle-ip-datacenter,436DD567-5435-4B14-89A6-2F1188E11334,session_setup,g-email-grp-handle-ip-datacenter
+adobe436d-h-email-grp-handle-anomaly-medium-plus-signal,436DD567-5435-4B14-89A6-2F1188E11334,session_setup,g-email-grp-handle-anomaly-medium-plus-signal
+adobe436d-h-email-grp-handle-anomaly-low-plus-signal,436DD567-5435-4B14-89A6-2F1188E11334,session_setup,g-email-grp-handle-anomaly-low-plus-signal
 agoda1c2b-h-email-grp-invalid-undeliverable,1C2BB537-D5F7-4A66-BC74-25881B58F1D6,session_setup,g-email-grp-invalid-undeliverable
 agoda1c2b-h-email-grp-bad-domain,1C2BB537-D5F7-4A66-BC74-25881B58F1D6,session_setup,g-email-grp-bad-domain
 agoda1c2b-h-email-grp-velocity-single-key-high,1C2BB537-D5F7-4A66-BC74-25881B58F1D6,session_setup,g-email-grp-velocity-single-key-high
