@@ -62,6 +62,12 @@
         "F74462F6-01AA-4323-99D7-4F53118BF5C8",
         "F86F5925-29E4-47DA-AEE3-E255DF9DFA24"
       ]
+    },
+    {
+      "key": "location",
+      "operator": "TS_NOT_EQ",
+      "value": "edge",
+      "type": "string"
     }
   ]
 }
