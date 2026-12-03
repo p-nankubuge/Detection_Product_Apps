@@ -3,7 +3,7 @@
   "ticket": "FP-TBD",
   "location": "ALL",
   "life_cycle_management": "M",
-  "owner_category": "Behavioural",
+  "owner_category": "User",
   "cohort_category": "Building Block",
   "risk_category": "CUSTOM",
   "risk_score": 0,
@@ -13,11 +13,11 @@
   "telltale_active": false,
   "manual_life_cycle_details": "No TTL - building block for global mitigation exclusion.",
   "telltale_name": "g-exclusion-special-conditions-keys",
-  "telltale_description": "Fires on all keys EXCEPT 45 keys whose customers require approval before new mitigation. Include in global mitigation TTs.",
+  "telltale_description": "Fires on 45 keys whose customers require approval for new mitigation. Exclude this flag in global mitigation TTs.",
   "telltale_definition": [
     {
       "key": "public_key",
-      "operator": "TS_NOT_IN",
+      "operator": "TS_IN",
       "type": "list[string]",
       "value": [
         "0150FF5D-B326-4A87-92C8-4D9C6684B219",

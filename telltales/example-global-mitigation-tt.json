@@ -1,0 +1,60 @@
+{
+  "_note": "TEMPLATE - replace <signal-flag> with the global signal, set pressure/mitigation type. Not created in Dataswan.",
+  "telltale_name": "<signal-flag>-global-mitigation",
+  "telltale_type": "telltale",
+  "location": "SESSION_SETUP",
+  "telltale_definition": [
+    {
+      "key": "location",
+      "operator": "TS_EQ",
+      "value": "session_setup",
+      "type": "string"
+    },
+    {
+      "operator": "#INCLUDE",
+      "value": "<signal-flag>"
+    },
+    {
+      "operator": "OR",
+      "conditions": [
+        {
+          "key": [
+            "add_to_list",
+            "suspicion_flags"
+          ],
+          "operator": "TS_NOT_CONTAINS",
+          "value": "g-exclusion-detect-only-keys",
+          "type": "string"
+        },
+        {
+          "key": [
+            "add_to_list",
+            "suspicion_flags"
+          ],
+          "operator": "NOT_EXISTS"
+        }
+      ]
+    },
+    {
+      "operator": "OR",
+      "conditions": [
+        {
+          "key": [
+            "add_to_list",
+            "suspicion_flags"
+          ],
+          "operator": "TS_NOT_CONTAINS",
+          "value": "g-exclusion-special-conditions-keys",
+          "type": "string"
+        },
+        {
+          "key": [
+            "add_to_list",
+            "suspicion_flags"
+          ],
+          "operator": "NOT_EXISTS"
+        }
+      ]
+    }
+  ]
+}
