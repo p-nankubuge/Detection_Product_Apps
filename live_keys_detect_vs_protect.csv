@@ -1,0 +1,241 @@
+public_key,key_name,class,product_mode,service_level,sessions_14d,sessions_3d,challenges_served_3d,challenge_rate_3d
+AD73B601-F0A9-459E-B619-838E01BA7EDB,Adobe - Commerce - Production - Key 3,DETECT_ONLY (legacy per-param override),(not set),Managed Services,11128268,2638279,0,0.0000
+4BFF55FE-7E2F-4613-9D5B-D060F3FC9243,Citizens - Production (CAX) - Key 2,DETECT_ONLY (legacy per-param override),(not set),Managed Services,185983,44967,0,0.0000
+9B8ED233-984B-4DE5-A7B6-3A370D9FF48B,Wells Fargo - Prod/Detect - Login - Web - Key 1,DETECT_ONLY (legacy per-param override),(not set),Managed Services,50029680,15200850,0,0.0000
+BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C,Adobe - ARP FF - Production - Key 8,DETECT_ONLY (product_mode),detect_only,Managed Services,70607900,16743439,0,0.0000
+32654003-2848-4EFB-A370-CAD0AD9C63C4,Adobe - Cancellations - Production - Key 9,DETECT_ONLY (product_mode),detect_only,Managed Services,6922,1197,0,0.0000
+430FF2C3-1AB1-40B7-8BE7-44FC683FE02C,Adobe - Sign-in - Production - Key 5,DETECT_ONLY (product_mode),detect_only,Managed Services,26844484,8494659,0,0.0000
+4C21D5CA-45A5-48A1-A387-21AE85D64B80,Amazon CBCC - JP - Production - Key 1,DETECT_ONLY (product_mode),detect_only,Essential Support,650,261,0,0.0000
+2B5F1335-9206-4383-A5E7-20184F60DDE0,Amazon CBCC - Production - Detect - Key 2,DETECT_ONLY (product_mode),detect_only,Essential Support,4173462,1134027,0,0.0000
+780D167E-832E-4BCD-AD9A-13984021B641,Appfolio - Login - Production - Key 1,DETECT_ONLY (product_mode),detect_only,Managed Services,2203651,611000,0,0.0000
+519C70B3-B8F5-427B-827F-D2D54AB25D04,Bank of America - Production - Beacon AuthHub -  ATM - Key 3,DETECT_ONLY (product_mode),detect_only,Managed Services,30693314,9155399,0,0.0000
+B993C75A-9EE6-471C-A277-D0461E54FD17,Bank of America - Production - Beacon CashPro - ATM - Key 5,DETECT_ONLY (product_mode),detect_only,Managed Services,2753270,992352,0,0.0000
+E8A64FAC-C713-4EB4-85D2-7458E3579D31,Bank of America - Production - Beacon Workforce -  ATM - Key 4,DETECT_ONLY (product_mode),detect_only,Managed Services,3944917,1496419,0,0.0000
+72C54F0A-C973-4C35-BDD4-FBA760A33326,Blizzard - Production - Support Page Tracking  - Key 1,DETECT_ONLY (product_mode),detect_only,Managed Services,487,117,0,0.0000
+F74462F6-01AA-4323-99D7-4F53118BF5C8,Chime - Production - Device Platform - Key 5,DETECT_ONLY (product_mode),detect_only,Managed Services,8197,1950,0,0.0000
+2100836D-81CC-4BA5-A157-EF1060ED284C,Citizens - Production (CPay and LaaS) - Key 4,DETECT_ONLY (product_mode),detect_only,Managed Services,79763,19997,0,0.0000
+C2A97E50-9579-4485-AB20-6BC1F70DD92F,Citizens - Production (Commercial) - Key 3,DETECT_ONLY (product_mode),detect_only,Managed Services,308690,118393,0,0.0000
+F86F5925-29E4-47DA-AEE3-E255DF9DFA24,Coinbase Wallet - Signin/Signup - Web - Prod - Key 2,DETECT_ONLY (product_mode),detect_only,Managed Services,18239,4507,0,0.0000
+6C0C28C3-BAE5-4ECE-A204-282E184FE14F,Databricks - Catalog - Production - Key 2,DETECT_ONLY (product_mode),detect_only,Managed Services,209148,67642,0,0.0000
+9FB8A1A8-6ABD-4790-B6EA-E2058C1A594D,DoorDash - ATM PoV - Production - Key 4,DETECT_ONLY (product_mode),detect_only,Managed Services,37813797,11205507,0,0.0000
+3D168DFD-8154-452F-8438-9B1F68BF6026,DoorDash - Payment Card Add - Production - Key 5,DETECT_ONLY (product_mode),detect_only,Managed Services,13743,3103,0,0.0000
+DE24F792-2F8A-4CDC-BF2D-70F94BF1660A,DoorDash - Website - Production - Key 1,DETECT_ONLY (product_mode),detect_only,Managed Services,68701396,14545515,0,0.0000
+2042BF34-D635-497B-A5A2-994408ABD4FD,Pinterest - Transparent - Production - Key 4,DETECT_ONLY (product_mode),detect_only,Managed Services,197114,25354,0,0.0000
+6D9CC601-C2C3-466F-939A-91CE0004E0DB,Retool - Registration - Production - Key 1,DETECT_ONLY (product_mode),detect_only,Managed Services,102181,43198,0,0.0000
+EA7F44A3-D0DF-460D-A66F-1775B978E5E1,Roblox - Production - Device - Key 7,DETECT_ONLY (product_mode),detect_only,Managed Services,378,48,0,0.0000
+EBC0462E-1FD4-25CD-A21E-A68A0E5DDB23,Tinder - Production - Mobile - Key 2,DETECT_ONLY (product_mode),detect_only,Managed Services,1384888,287491,0,0.0000
+0D4BB0CE-91BC-43CA-93CA-2AC2086AA05C,US Bank - Web Login - Production - Key 1,DETECT_ONLY (product_mode),detect_only,Managed Services,5601804,1996627,0,0.0000
+5E36CB45-F6BA-40B9-AFB2-481680EC5BF6,Vinted - Prod - Registration - Web - Key 1,DETECT_ONLY (product_mode),detect_only,Managed Services,148,7,0,0.0000
+42C762EE-7545-46FC-BEA5-FB14EA4A1663,WBD Games PN Account Registration - Production - Key 14,DETECT_ONLY (product_mode),detect_only,Managed Services,94551,17947,0,0.0000
+7BC9DF44-F732-492C-AD70-FA5E54CBBCDD,WBD Games PN Password Login - Production - Key 22,DETECT_ONLY (product_mode),detect_only,Managed Services,88876,17227,0,0.0000
+B81C9A69-A838-48B2-8720-BCD00A823A94,WCA - Prod/Detect - Vantage Login - Web - Key 10,DETECT_ONLY (product_mode),detect_only,Managed Services,6321936,2453920,0,0.0000
+D098EF38-EF74-4473-B0B4-EDD42F6F98F7,WCA - Prod/Detect - Vantage Reset Password - Web - Key 14,DETECT_ONLY (product_mode),detect_only,Managed Services,37196,16189,0,0.0000
+D20D87AA-8BD4-498C-A2A1-3C9DA65EE970,WCA - Prod/Detect - WCA Enhanced Login - Web - Key 12,DETECT_ONLY (product_mode),detect_only,Managed Services,2451175,820076,0,0.0000
+97ED206F-5939-4794-9B7C-665677A79464,WCA - Prod/Detect - WCA Hosted Login - Web - Key 11,DETECT_ONLY (product_mode),detect_only,Managed Services,100746,33377,0,0.0000
+9F7D405C-95DE-48F9-A69C-9C738A149902,WCA - Prod/Detect - WCA Traditional Login - Web - Key 13,DETECT_ONLY (product_mode),detect_only,Managed Services,102911,35909,0,0.0000
+414D40C4-4D7E-43E1-A6C8-7A59F079DA87,Wells Fargo - Prod/Detect - Consumer Deposits - Web - Key 9,DETECT_ONLY (product_mode),detect_only,Managed Services,706574,186271,0,0.0000
+943697A4-B3EC-4F26-9AB6-62CC4BDFCA79,Wells Fargo - Prod/Detect - Login - Mobile - Key 3,DETECT_ONLY (product_mode),detect_only,Managed Services,81263997,21032253,0,0.0000
+2857441B-A78B-4C71-8137-F0D8B331F3E2,Wells Fargo - Prod/Detect - Merchant Services - Web - Key 20,DETECT_ONLY (product_mode),detect_only,Managed Services,104,57,0,0.0000
+EDCF26A3-C27C-45AC-9DFB-33B5C8A0E893,Wells Fargo - Prod/Detect - Online Enrollment - Web - Key 8,DETECT_ONLY (product_mode),detect_only,Managed Services,865437,240036,0,0.0000
+DB4DC857-0913-46C5-8D96-E7EF9FBB83B2,Wells Fargo - Prod/Detect - Password Reset - Web - Key 5,DETECT_ONLY (product_mode),detect_only,Managed Services,1980026,542657,0,0.0000
+19E268DE-8788-46E2-9376-EF083C9CFB49,Wells Fargo - Small Business Deposit - Prod/Detect - Key 21,DETECT_ONLY (product_mode),detect_only,Managed Services,41015,15165,0,0.0000
+AC3770B5-83CB-4035-ABBB-A717026AAA02,iStock - Registration - Prod - Key 2,DETECT_ONLY (product_mode),detect_only,Managed Services,26021,6323,0,0.0000
+5AA600D0-EBBC-476B-90CE-A8D2F7115660,AT&T - BIAM-AM - Production - Key 14,PROTECT,(not set),Managed Services,472592,150802,5813,0.0385
+141A06FF-0268-4CF0-8E2F-02A8744D5C48,AT&T - Consumer FireOS - Production - Key 12,PROTECT,(not set),Managed Services,536,73,0,0.0000
+A0C1F8BD-F49D-47A8-85F8-F93D9F11E898,AT&T - Consumer Forgot Password - Production - Key 2,PROTECT,(not set),Managed Services,6470472,1766486,109685,0.0621
+FAD1C7FA-A58F-4D30-93D5-87D1A4E3C641,AT&T - Consumer Login Web - Production - Key 3,PROTECT,(not set),Managed Services,24786712,7109960,2492165,0.3505
+4DD22AF2-94A7-4F86-8A2B-C91DEB011C24,AT&T - Consumer SDK Android - Production - Key 4,PROTECT,(not set),Managed Services,1284152,330894,7176,0.0217
+9644DF13-D1AD-46E4-80FB-775DECDF07FB,AT&T - Consumer SDK iOS - Production - Key 5,PROTECT,(not set),Managed Services,3002952,772709,15919,0.0206
+9D83AB3F-2484-41B6-AE99-634F749C2D87,AT&T - Cricket Login Web - Production - Key 13,PROTECT,(not set),Managed Services,690208,166094,4580,0.0276
+42CF6EBA-B63A-4971-A700-79C268999DE7,AT&T - Cricket SDK Android - Production - Key 10,PROTECT,(not set),Managed Services,795756,227326,3922,0.0173
+6E0D1A00-6820-43BE-893A-D672044E4735,AT&T - Cricket SDK iOS - Production - Key 11,PROTECT,(not set),Managed Services,726462,187738,3947,0.0210
+B993466D-3658-48FF-B423-60E645D3543B,AT&T - FirstNet ILM - Production - Key 6,PROTECT,(not set),Managed Services,569712,139220,27,0.0002
+E23D4419-AE49-4AFD-AC09-95ACDD1856B7,AT&T - FirstNet SDK Android - Production - Key 7,PROTECT,(not set),Managed Services,716,211,0,0.0000
+177941DC-B334-4599-B2AD-A2CFE500E532,AT&T - FirstNet SDK iOS - Production - Key 8,PROTECT,(not set),Managed Services,2188,564,0,0.0000
+C139B97E-2D0F-4EB2-9FE1-58B1745FFF9E,AT&T - MyCricket Internet android - Production - Key 15,PROTECT,(not set),Managed Services,151,76,92,1.2105
+436DD567-5435-4B14-89A6-2F1188E11334,Adobe - Sign Up - Production - Key 2,PROTECT,(not set),Managed Services,10197645,2517585,1414407,0.5618
+1C2BB537-D5F7-4A66-BC74-25881B58F1D6,Agoda - Registration - Production 1,PROTECT,(not set),Managed Services,568809,133862,14300,0.1068
+5B2700A1-B555-4197-93B7-3F1995C9B9AC,Agoda - SMS - Production 2,PROTECT,(not set),Managed Services,263220,57053,9479,0.1661
+4687D863-05AD-4684-ACCF-F02A39CB4AC8,Air Canada - Account Recovery - Production -  Key 3,PROTECT,(not set),Managed Services,25581,7005,0,0.0000
+8DD93BC1-0654-46E9-82E4-3525F00B7974,Air Canada - Forgot Password - Production -  Key 2,PROTECT,(not set),Managed Services,231117,56168,30,0.0005
+8BAAFE0D-A867-4813-96D5-ABAF2C0D9B93,Air Canada - Login - Production -  Key 1,PROTECT,(not set),Managed Services,2951175,716341,16817,0.0235
+513F48D7-3DCD-468D-8557-EFF418CF794D,Airbnb - Account Lookup - Production Key 6,PROTECT,(not set),Managed Services,8431375,1919845,124387,0.0648
+9E720074-0602-42DD-B539-FAEA47262462,Airbnb - Account create - Production Key 3,PROTECT,(not set),Managed Services,1516154,342047,7595,0.0222
+852AF3F3-77B8-478D-85E9-45039143E640,Airbnb - Account login - Production Key 2,PROTECT,(not set),Managed Services,865150,202061,20561,0.1018
+56227097-FC4B-41F2-9ADA-497D4BC72155,Airbnb - Forgot password - Production Key 4,PROTECT,(not set),Managed Services,398,85,3,0.0353
+2F0D6CB5-ACAC-4EA9-9B2A-A5F90A2DF15E,Airbnb - Phone number OTP - Production Key 5,PROTECT,(not set),Managed Services,2666084,603774,145210,0.2405
+EEE19E8E-9269-2EBD-7AD5-EE149237BA46,Alienvault OTX - otx.alienvault.com,PROTECT,(not set),Legacy Support,114432,28263,15858,0.5611
+2F1CD804-FE45-F12B-9723-240962EBA6F8,Amazon - Client - Production - Key 1,PROTECT,(not set),Managed Services,1092267,218708,317406,1.4513
+56938EF5-6EFA-483E-B6F6-C8A72B6A95EE,Amazon - IDS - Production - Key 2,PROTECT,(not set),Managed Services,24385348,5779120,6311223,1.0921
+BF82A250-81DA-4855-8EC1-8FD358BF8AB7,Amazon CBCC - Production - Protect - Key 1,PROTECT,(not set),Essential Support,264,68,101,1.4853
+F0C12973-2BA8-408E-A33F-714B4349832F,BEXG - Production - Login - Key 4,PROTECT,(not set),Managed Services,341058,74341,1,0.0000
+776F96B5-6F1A-91FF-5642-5E47D86C40CF,BEXG - Production - Native App - Login - Key 14,PROTECT,(not set),Managed Services,145263,34753,0,0.0000
+8D4A627D-4688-4C42-9B29-9EBEDE945B70,BEXG - Production - Native App - OTP - Key 15,PROTECT,(not set),Managed Services,764670,194118,0,0.0000
+B8BDED1B-BA3C-492B-AEDB-016DDA3E4837,BEXG - Production - OTP - Key 5,PROTECT,(not set),Managed Services,1315862,362032,1,0.0000
+C812C939-02DB-4F5A-991B-0888C9FBB11B,Badoo - SMS - Mobile - Production - Key 8,PROTECT,(not set),Managed Services,2057881,440526,162937,0.3699
+3515A340-B7C5-46F9-B049-98D04BE7CA60,Badoo - SMS - Web - Production - Key 7,PROTECT,(not set),Managed Services,426376,99003,48556,0.4904
+89C573F3-B0C9-40B8-9EEE-9873289C301E,Badoo - Social - Mobile - Production - Key 6,PROTECT,(not set),Managed Services,1961250,412514,35886,0.0870
+85AD0329-8516-4C2D-AC57-3519CAA3240D,Badoo - Social - Web - Production - Key 5,PROTECT,(not set),Managed Services,1336090,277906,29530,0.1063
+76E4D6D9-E34A-A25A-1044-5BA6711458AF,Bank of America - Production  - Key 1 - Game 1,PROTECT,(not set),Managed Services,116,27,0,0.0000
+65B9C73E-5FD1-41DB-88A2-EF117B8D6DDF,Bank of America - Production - ATP Registration - Key 2,PROTECT,(not set),Managed Services,2599,924,4,0.0043
+CF5C61EE-F062-45DF-A32F-E9398E2B4E0D,Blizzard - Production - ROW Login - Key 5,PROTECT,(not set),Managed Services,1858929,344788,13771,0.0399
+E8A75615-1CBA-5DFF-8032-D16BCF234E10,Blizzard - Production - ROW Registration - Key 2,PROTECT,(not set),Managed Services,506123,134134,74488,0.5553
+9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD,Blizzard - Production - ROW Support Site  - Key 3,PROTECT,(not set),Managed Services,2019439,323373,109917,0.3399
+CC3F2AEA-6C11-493B-A83B-7BA702D7525F,Bumble - SMS - Mobile - Production - Key 4,PROTECT,(not set),Managed Services,4811415,938327,344243,0.3669
+717C7D7F-8ED2-4587-AF41-E7E34907A6FB,Bumble - SMS - Web - Production - Key 3,PROTECT,(not set),Managed Services,613067,186406,79895,0.4286
+44C599E8-3429-4510-8CB3-88BFD0811515,Bumble - Social - Mobile - Production - Key 2,PROTECT,(not set),Managed Services,833715,162844,5776,0.0355
+73C53A42-FEEA-4097-8B08-F9F3E8B143CE,Bumble - Social - Web - Production - Key 1,PROTECT,(not set),Managed Services,31098,2446,212,0.0867
+72361606-06A8-445C-A3D0-9FB07DB14610,CNN - Lookup - Prod - Key 29,PROTECT,(not set),Managed Services,323213,79860,2,0.0000
+BDA5383C-6738-45E7-9811-213B1B853E45,COMET - Production - Signup - Key 12,PROTECT,(not set),Managed Services,26617,6919,0,0.0000
+FB4C1721-054A-45ED-8B57-57EFD8DAEDF7,CTMUK - Prod - Signin - Identity - Key 4,PROTECT,(not set),Managed Services,118655,28627,1558,0.0544
+7BD3F690-B6A5-46AE-93D8-55E04EEA2C64,CTMUK - Prod - Start Quote - WhiteLabel - Key 2,PROTECT,(not set),Managed Services,197320,49690,571,0.0115
+F8A9F272-CC12-410D-8030-4172C0935409,CTMUK- Prod - Start Quote - Key 1,PROTECT,(not set),Managed Services,2005095,476525,2956,0.0062
+6AD1BCD9-F17C-460A-A994-F9A89F11BC6E,ChatAndDate - SMS - Mobile - Production - Key 14,PROTECT,(not set),Managed Services,18164,4688,2943,0.6278
+36D668DB-3171-41C7-8B22-73013C62CD38,ChatAndDate - SMS - Web - Production - Key 17,PROTECT,(not set),Managed Services,77606,29808,11118,0.3730
+27EE8B77-7F62-44B8-9AE9-87E0A88ACE93,ChatAndDate - Social - Mobile - Production - Key 13,PROTECT,(not set),Managed Services,47825,11332,1493,0.1318
+F5BFC1A8-941A-4092-B3F4-E494C9C7879A,ChatAndDate - Social - Web - Production - Key 10,PROTECT,(not set),Managed Services,61341,12135,888,0.0732
+7BA04117-FC6C-4968-834C-DC69A7D0AD58,Chime - Production - Key 1 - Login,PROTECT,(not set),Managed Services,11252185,2818884,111268,0.0395
+8F5905D7-1435-4252-87B2-F902B2C7FD74,Chime - Production - Key 2 - Registration,PROTECT,(not set),Managed Services,4760047,1142573,2885,0.0025
+F169C36A-0A9B-411B-B4AF-72C71E27853B,Chime - Production - Key 4 - Chime Web App,PROTECT,(not set),Managed Services,522576,125445,6473,0.0516
+4455454D-C855-4A36-A31B-45D7DB0F01C0,Citizens - Production (OLB) - Key 1,PROTECT,(not set),Managed Services,3935168,1177871,523,0.0004
+E191DADD-00A4-46D9-BC38-89721CB34BC7,Coinbase - Email Verification - Prod - Key 2,PROTECT,(not set),Managed Services,483813,75710,3809,0.0503
+03CB9CF0-EE31-41F9-A4B7-E57FD94373C5,Coinbase - SMS - Prod - Key 1,PROTECT,(not set),Managed Services,522385,118175,59530,0.5037
+32FBE3BC-228C-4967-9D76-8B27B3EBCF08,Coinbase - Sign In - Prod - Key 3,PROTECT,(not set),Managed Services,3313093,838837,214322,0.2555
+B1E98160-F266-4F68-A605-952CCC05EA31,Coinbase Wallet - Signup - Mobile App - Prod - Key 1,PROTECT,(not set),Managed Services,17505,3572,209,0.0585
+043FE28E-77E9-4A6F-9D15-927D0B035904,Coursera - Login - Production - Key 2,PROTECT,(not set),Essential Support,1352672,355694,3124,0.0088
+98EFB87D-3554-499A-B9C9-4285EDF0DF57,Coursera - Registration - Production - Key 1,PROTECT,(not set),Essential Support,378576,92774,10306,0.1111
+A0DE7B75-1138-44F2-B132-ED188CEB66F3,Databricks - Sign-Up - Production - Key 1,PROTECT,(not set),Managed Services,44087,11417,8373,0.7334
+06A0678C-C410-48EA-A18A-DC519C2B5877,Digital Ocean - Account Sign-up - Production Key 2,PROTECT,(not set),Managed Services,88034,21198,11111,0.5242
+12FB7448-F055-4621-BC01-1DDF7CB3945A,Discovery - Comment Submission - Production - Key 6,PROTECT,(not set),Managed Services,62467,14215,975,0.0686
+FE296399-FDEA-2EA2-8CD5-50F6E3157ECA,Discovery - GIP Login - Production - Key 1,PROTECT,(not set),Managed Services,44082,5372,28,0.0052
+FB507644-AE66-4F85-AE7B-851C82D71195,Discovery - GIP Reg and PWD Reset - Production - Key 2,PROTECT,(not set),Managed Services,20427,2456,57,0.0232
+F758DB58-45F1-4C2B-B345-7BB881B04A85,DocSend - Production - Login - Key 1,PROTECT,(not set),Managed Services,28779,9448,42,0.0044
+A87E7BAF-83FE-4058-AE4E-EAC560C82F5D,DocSend - Production - Signup - Key 2,PROTECT,(not set),Managed Services,3949,1174,0,0.0000
+51975FD6-CDA1-4D4B-A7BB-D64A05FCED9B,Docusign - Abuse and Signup - Production - Key 2,PROTECT,(not set),Managed Services,2308594,691434,16592,0.0240
+4AB70A00-4D5E-4305-A161-A7231CCEBFE8,DoorDash - Storefront - Production - Key 6,PROTECT,(not set),Managed Services,927122,184838,1507,0.0082
+FBA6D7EF-F226-4E87-9CC8-8D9F111097B1,Dropbox - Production - Get Help Submission Form - Key 11,PROTECT,(not set),Managed Services,5915,1611,1,0.0006
+032EB111-BC21-432D-A265-D54A29C314C4,Dropbox - Production - Legal Portal - Key 12,PROTECT,(not set),Managed Services,219,76,0,0.0000
+419899FA-7FAF-5C1D-C027-BC34963E3A4F,Dropbox - Production - Login - Key 1,PROTECT,(not set),Managed Services,4288688,1215374,7023,0.0058
+FDA64B05-5306-4D8F-862D-DC8BA7AFDF1E,Dropbox - Production - PasswordReset - Key 10,PROTECT,(not set),Managed Services,363390,98806,95,0.0010
+8AFFAA35-0217-4EF9-83C8-C62CF9EBCFB3,Dropbox - Production - Payments - Key 7,PROTECT,(not set),Managed Services,159784,43198,55,0.0013
+68CECE5D-F360-8653-CA80-3CF99353DDD2,Dropbox - Production - Registration - Key 2,PROTECT,(not set),Managed Services,551987,153042,1762,0.0115
+7CD67DF7-32DF-4997-A088-C7C8E95A46EC,EG - Production - Default - Key 20,PROTECT,(not set),Managed Services,879,271,0,0.0000
+45F4AA3B-1B43-4E9E-92C4-E8DD1C357B5D,EG - Production - ForgotPassword - Key 1,PROTECT,(not set),Managed Services,85996,22097,0,0.0000
+A3FCC6D6-5894-4033-A13A-20B3A5E72761,EG - Production EPC - UPL - Key 13,PROTECT,(not set),Managed Services,5168436,1363611,7958,0.0058
+447C2794-FFAC-8520-7E87-5F18FA220197,EG -Production - Taap - LowTraffic - Key 3,PROTECT,(not set),Managed Services,1398966,371201,4221,0.0114
+B14065D5-9C23-403C-8F5E-EFFB1C2B599B,ESP - Registration - Prod - Key 6,PROTECT,(not set),Managed Services,11705,3953,202,0.0511
+17A2233B-38CA-4117-8105-2F04955DFC86,"ESP - Sign In, PWD Reset - Prod - Key 5",PROTECT,(not set),Managed Services,313628,94691,2259,0.0239
+A207F8A1-ED09-4325-ACE6-C8E26A458FBA,Figma - Registration - Production - Key 2,PROTECT,(not set),Managed Services,1295931,325337,140623,0.4322
+1835D7BA-4402-4162-BF79-442C8CE6CE7C,FlashGap - Social - Mobile - Production - Key 11,PROTECT,(not set),Essential Support,144911,30733,2182,0.0710
+0ACEB66C-A72D-4E21-881B-33C26D24D857,Friends - SMS - Mobile - Production - Key 16,PROTECT,(not set),Managed Services,71205,14826,2665,0.1798
+046650CC-537E-470D-B992-AD1B3ADF6405,Friends - Social - Mobile - Production - Key 15,PROTECT,(not set),Managed Services,46464,8973,1017,0.1133
+9BA9FBD9-DE53-492C-BBF0-2F73376B46CB,Geneva - SMS - Web - Production - Key 9,PROTECT,(not set),Managed Services,99150,21458,155,0.0072
+9E4A5D4D-644D-43F9-AD9F-DD50B6BB3F9B,Getty Images - Registration - Prod - Key 4,PROTECT,(not set),Managed Services,43979,10659,139,0.0130
+0373782E-2C64-4F1F-8EAB-8D7FF1713967,"Getty Images - Sign In, Oauth, SSO, PWD Reset - Prod - Key 3",PROTECT,(not set),Managed Services,449560,135659,1740,0.0128
+12D76D4C-5EDF-4EB4-A84D-042C497A9610,GitLab - Production - Sign Up & Identity Verification - Key 1,PROTECT,(not set),Essential Support,487389,110385,42045,0.3809
+963556DD-38CC-4C84-B9D1-F70F6B881B7B,Grab - Login + Rego - Production - Key 1,PROTECT,(not set),Essential Support,640768,135585,185482,1.3680
+7C2F5E07-7A21-4CA6-8E84-E683B79852FD,Grab - Login + Rego Mobile- Production - Key 1,PROTECT,(not set),Essential Support,885,194,252,1.2990
+49D02870-26F8-42F2-8619-0157104B9DEE,Group Me - Registration Production - Key 4,PROTECT,(not set),Managed Services,1090962,426299,9030,0.0212
+F276C44D-F4DF-4DEC-AB54-9E6E26C1BC0B,HPID - Production - My Account Flow - Key 3,PROTECT,(not set),Managed Services,45692,11553,61,0.0053
+6E7F820D-4A08-446C-85AE-3FA0601853FE,HPID - Production - New Users - Key 2,PROTECT,(not set),Managed Services,1424968,349948,676,0.0019
+5B6F3411-4A78-4EC2-9223-16001F3B3E68,HPID - Production - Returning Users - Key 1,PROTECT,(not set),Managed Services,14641049,3782596,15235,0.0040
+FE504504-DBA3-4C39-BC89-C87CDA6FB562,HPID - Production - SMS - Key 4,PROTECT,(not set),Managed Services,595226,144717,22245,0.1537
+0C3DD163-8BBF-3286-A402-9BE88C5F3EDC,Hcom - Production - Login - Key 6,PROTECT,(not set),Managed Services,74697,13870,0,0.0000
+7FFD5D4D-4E2E-4EDC-8C13-485F314EDC66,Hcom - Production - Native App - Login - Key 16,PROTECT,(not set),Managed Services,53918,9014,0,0.0000
+93568CD9-0A26-477F-80A2-5C7C808875FA,Hcom - Production - Native App - OTP - Key 17,PROTECT,(not set),Managed Services,311166,70000,0,0.0000
+F7B5AE6C-E684-9B4C-50B0-9839F6BF8FC2,Hcom - Production - OTP - Key 7,PROTECT,(not set),Managed Services,1022955,133845,215,0.0016
+07071A28-2099-0596-6DA4-8CCD9C580290,Hellosign - Production - Login,PROTECT,(not set),Managed Services,628962,206644,21184,0.1025
+C1B9473A-DB06-4C96-B79E-B0CB5CAFE50C,Hellosign - Production - Registration - Key 2,PROTECT,(not set),Managed Services,72989,21769,19,0.0009
+54B78A70-0DD3-455D-BA99-AB5CB14276CF,Highlight AI - Chat Prompt - Production - Key 1,PROTECT,(not set),Managed Services,149085,40224,214,0.0053
+4FDBF9EF-B787-48E4-8891-F065A8076184,Hornet - Registration - SDK Android - Production - Key 2,PROTECT,(not set),Essential Support,225007,45791,9459,0.2066
+825DD2FA-D899-455F-970A-9E2453663EEA,Hornet - Registration - SDK iOS - Production - Key 3,PROTECT,(not set),Essential Support,162382,32189,6196,0.1925
+26AA6D55-8C04-4BD7-8A71-F66E707C8C42,Hornet - Registration - Web - Production - Key 1,PROTECT,(not set),Essential Support,21557,4548,1659,0.3648
+42887D34-B283-4723-AD25-26299EB55AC9,HornetX - Registration - Web - Production - Key 4,PROTECT,(not set),Essential Support,2167,313,72,0.2300
+D353809F-FF36-44CC-8031-BC83BDE0B554,Keno - Prod - Login - Key 2,PROTECT,(not set),Managed Services,254048,53731,214,0.0040
+F97FB6E8-6924-4DC2-9057-8B425F24E9CD,Keno - Prod - Registration - Key 1,PROTECT,(not set),Managed Services,1992,319,0,0.0000
+07D6B751-10C8-4C00-91A9-88D6CAB8BE0B,LinkTree - Sign In - Production - Key 1,PROTECT,(not set),Essential Support,1966306,479139,4414,0.0092
+05846D28-284B-8EC4-B45A-ACC6F6759588,Lively - Production - Key 1,PROTECT,(not set),Essential Support,156364,55784,860,0.0154
+703EBBC1-8F60-4937-A3DF-8378691B71DB,Match - OKCupid - Login/SMS (Web) - Production - Key 4,PROTECT,(not set),Managed Services,6748,1141,8,0.0070
+D1632BAF-6E1B-46C9-9FCF-EC19B49A4B4F,Match - Registration - Production - Key 2,PROTECT,(not set),Managed Services,1180928,297785,48205,0.1619
+A0F440F6-F80C-4AED-AA3B-97EE7DE3AF6A,McAfee - M1A Android - Prod - Key 6,PROTECT,(not set),Managed Services,56211,12484,0,0.0000
+995BBD37-A89A-49DB-AC8C-CE14931A0AF8,McAfee - M1A iOS- Prod - Key 5,PROTECT,(not set),Managed Services,39734,9021,0,0.0000
+96FFBE62-F97B-4753-A692-59A9D2689CDA,McAfee - MacOS - Prod - Key 2,PROTECT,(not set),Managed Services,567,157,244,1.5541
+8324B60E-FCC5-465F-AE3D-A81512E3AFA4,McAfee - SMS Toll Fraud - Prod - Key 1,PROTECT,(not set),Managed Services,7720,1989,1417,0.7124
+8626DBB6-1DE6-42E7-BA75-542802920794,McAfee - Web - Prod - Key 4,PROTECT,(not set),Managed Services,24171,5696,31,0.0054
+2BF0FE95-9FB3-45E0-9CB9-3F5B5A8465B1,Meta - Login - Production -  Key 2,PROTECT,(not set),Managed Services,42216171,9524599,723802,0.0760
+DB86BC89-0641-4DD1-80A6-2202AAB94E90,Meta - Recovery - Production - Key 1,PROTECT,(not set),Managed Services,18501,4696,12452,2.6516
+272AEF57-0D14-458A-BCCB-0C2D6CD6494F,Microsoft - Commerce - Production - Key 2,PROTECT,(not set),Managed Services,1604483,435828,22803,0.0523
+33674276-EB0A-4D71-80E1-C79FEDD7D667,Microsoft - Education - Registration - Production - Key 2,PROTECT,(not set),Platinum Services,30619,7532,447,0.0593
+F43B72AD-0AD1-4F13-95AC-3E86135917BF,Microsoft - Global Skilling - Production - Key 1,PROTECT,(not set),Platinum Services,496,176,9,0.0511
+B7D8911C-5CC8-A9A3-35B0-554ACEE604DA,Microsoft - Identity - Account Signup - Production - Key 2,PROTECT,(not set),Platinum Services,43932555,10176636,14907263,1.4649
+958652F9-1B3E-C23A-E908-CDFFFE508ECB,Microsoft - Learn - Production - Key 3,PROTECT,(not set),Managed Services,58343,14272,707,0.0495
+FB98C7DB-7AFF-DD4C-A55B-6CF11267BC91,Microsoft - Outlook - Production - Key 1,PROTECT,(not set),Managed Services,336786,87762,20258,0.2308
+E9C0EDAD-A63E-48AB-87F2-DB30392DD00A,Microsoft - Payment- Production - Key 2,PROTECT,(not set),Managed Services,208163,45223,30168,0.6671
+8A1EAD4C-ABA1-4A1D-87DD-87521C761AF4,Microsoft Azure - Production - Key 1,PROTECT,(not set),Platinum Services,10936249,3545900,1982332,0.5590
+DB877074-ACFD-4BCE-8BDB-B6A343B05A2C,Olo - Login - Production - Key 1,PROTECT,(not set),Managed Services,85914,12090,18,0.0015
+DA142A51-66D6-4CB9-9A14-A6BC2AD17402,Olo - Network - Production - Key 5,PROTECT,(not set),Managed Services,3141,919,143,0.1556
+F82162A1-2E05-485A-BD5E-C4DF6F7486FC,Olo - Payments - Production - Key 3,PROTECT,(not set),Managed Services,1901929,361752,1901,0.0053
+29C991B0-FF2E-4635-92D8-B4BEF5E9CA6A,Olo - Reservations - Production - Key 4,PROTECT,(not set),Managed Services,49628,12388,0,0.0000
+08EBA443-7A05-4578-AC20-F75F85E0A427,Palantir - Login - Prod - Key 2,PROTECT,(not set),Managed Services,22516,6845,188,0.0275
+E3EFEFBF-8DE4-42ED-9E7F-92F35B1FD3CF,Payoneer - CLM - Registration - Key 3,PROTECT,(not set),Managed Services,960984,216747,36631,0.1690
+EE844FC3-499D-4A4D-A643-D7400F0FD4DE,Payoneer - Login - Prod - Key 2,PROTECT,(not set),Managed Services,6687665,1895788,18549,0.0098
+7CC24C4A-611B-41C7-9808-B95722C7861C,Payoneer - Registration - Prod - Key 1,PROTECT,(not set),Managed Services,114237,26691,9539,0.3574
+0F985541-B543-4B29-A098-4BB9B8E9DEF8,Pinterest - Challenge - Production - Key 3,PROTECT,(not set),Managed Services,233,43,30,0.6977
+F5675B21-025B-4843-983C-38D86DEB394B,Pinterest - Login - Production - Key 1,PROTECT,(not set),Managed Services,25119116,3660299,6287,0.0017
+F7C0768A-A5B0-422A-BC5F-5912456296EE,Pinterest - Registration - Production - Key 2,PROTECT,(not set),Managed Services,2598161,370204,747,0.0020
+F606B534-5D7E-4214-A299-5A11501519CF,ResearchForGood - Login - Production Key 1,PROTECT,(not set),Starter Support,166260,38761,117,0.0030
+91523F73-E56D-4DD9-86C4-5D4E5464E3D8,Rightmove - Production - Login - Key 1,PROTECT,(not set),Essential Support,1761280,420722,1144,0.0027
+CC30DB96-0C88-4DEB-86E5-6601927ACBB4,Roblox - Prod - Game Join - Key 6,PROTECT,(not set),Managed Services,2164628,192481,255946,1.3297
+476068BF-9607-4799-B53D-966BE98E2B81,Roblox - Production - Login - Key 1,PROTECT,(not set),Managed Services,9614619,547345,96659,0.1766
+1B154715-ACB4-2706-19ED-0DC7E3F7D855,Roblox - Production - Monetization - Key 4,PROTECT,(not set),Managed Services,541,121,98,0.8099
+A2A14B1D-1AF3-C791-9BBC-EE33CC7A0A6F,Roblox Signup - Key 2,PROTECT,(not set),Managed Services,5919268,51,0,0.0000
+4B9B7D3F-FA39-4687-98AD-453543E32FB8,Salesforce - Production - Card Testing - Key 1,PROTECT,(not set),Managed Services,521,171,53,0.3099
+4D297134-67EC-B943-E0E9-79E2E0D9F8DB,Singapore Airlines - Key 1,PROTECT,(not set),Starter Support,198573,43574,42761,0.9813
+CDB38584-ABDB-4342-BCED-6F5067CBC8DC,Sony - Production - Key 2 - Support Chat and Form,PROTECT,(not set),Managed Services,1252859,218390,19455,0.0891
+FA3D9236-A32B-42C4-A307-1E30CAB0EC71,Square-Enix - Production Key - Login Flow - Key 1,PROTECT,(not set),Starter Support,205,9,11,1.2222
+5416FB6F-A586-4064-B444-5335283658F8,Square-Enix - Production Key - Registration Flow - Key 2,PROTECT,(not set),Starter Support,1922,8,13,1.6250
+6EE1DA30-0503-4FE8-824C-EAA5E778489E,TIAA - Login - Mobile - Production - Key 2,PROTECT,(not set),Managed Services,321259,89277,30,0.0003
+942A102E-8D3A-4F0F-9ED3-13CA6D754952,TIAA - Login - Production Key 1,PROTECT,(not set),Managed Services,1428754,470070,1255,0.0027
+DF7842A7-733A-4C02-AB97-AACE0A631836,TVN - Login - Prod - Key 27,PROTECT,(not set),Managed Services,449572,71477,1785,0.0250
+BE959DA0-888F-474C-93DF-7CB6B7F4F2F4,TVN - Register/PW Reset/Other - Prod - Key 28,PROTECT,(not set),Managed Services,119450,17362,135,0.0078
+8F516D2C-2D33-408F-91F8-A82844160B41,Tinder - Production - DMD Managed - Key 7,PROTECT,(not set),Managed Services,37110,8227,140,0.0170
+B5B07C8C-F93F-44A8-A353-4A47B8AD5238,Tinder - Production - PreSMS - Key 3,PROTECT,(not set),Managed Services,7022622,1512034,406257,0.2687
+1BE2475D-0F5A-4188-B20A-A9943639840C,Uber - Account Management - Production - Key 2,PROTECT,(not set),Managed Services,15066089,2537622,42317,0.0167
+30000F36-CADF-490C-929A-C6A7DD8B33C4,Uber - SMS - Production - Key 1,PROTECT,(not set),Managed Services,678739655,359501034,7405289,0.0206
+042CEBF2-8F44-4636-AE1F-A352D48A4D39,Vrbo - Production - Login - Key 10,PROTECT,(not set),Managed Services,31867,7023,0,0.0000
+015353EB-CA7B-4659-BDE9-61078FD4FBD6,Vrbo - Production - Native App - Login - Key 18,PROTECT,(not set),Managed Services,23507,4847,0,0.0000
+F4856F24-1FA6-4A6E-B1CB-0E42B31A4CC1,Vrbo - Production - Native App - OTP - Key 19,PROTECT,(not set),Managed Services,299377,67424,0,0.0000
+FB58AF3E-E7BE-4AF8-BB16-E7CDB94CADCF,Vrbo - Production - OTP - Key 11,PROTECT,(not set),Managed Services,448696,113735,1,0.0000
+09CB1E22-0FB7-4AD8-957C-4F06CAFB3C7E,WBD - FUSE/Konto - Login – Production – Key 3,PROTECT,(not set),Managed Services,388774,79456,665,0.0084
+DE3ED76D-9E1C-481D-8EBB-009081141200,WBD - FUSE/Konto - Registration/PW Reset – Production – Key 4,PROTECT,(not set),Managed Services,67063,13345,54,0.0040
+57A79391-C454-4729-94CC-5B14D34F445D,WBD - Support - Production - Key 31,PROTECT,(not set),Managed Services,3492,802,1198,1.4938
+B53C0D3B-EF1B-48C6-AFCC-0A226C9A3C05,WBD Bleacher Report - Account Lookup - Production - Key 21,PROTECT,(not set),Managed Services,15093,2912,16,0.0055
+607F8C7F-E7A6-4577-96EE-8CCABA01B0EA,WBD Bleacher Report - Login - Production - Key 12,PROTECT,(not set),Managed Services,7654,1581,3,0.0019
+69DA8B83-88A5-4ED4-BC31-68C0A3D8904E,WBD Bleacher Report - Registration and Password Reset - Production - Key 13,PROTECT,(not set),Managed Services,12134,2333,0,0.0000
+7A946A46-88B6-40F4-9A8E-7286D122B384,WBD Bolt/Beam - Account Lookup - Production - Key 20,PROTECT,(not set),Managed Services,18734863,3858412,43926,0.0114
+B0217B00-2CA4-41CC-925D-1EEB57BFFC2F,WBD Bolt/Beam - Login - Production - Key 8,PROTECT,(not set),Managed Services,19481937,4007814,30558,0.0076
+12542EDB-1782-4932-A841-D2D21B6BBB9C,WBD Bolt/Beam - Password Reset - Production - Key 10,PROTECT,(not set),Managed Services,1017921,210379,6014,0.0286
+84D44DED-3981-4C93-971A-76F84702C84E,WBD Bolt/Beam - Payment - Production - Key 11,PROTECT,(not set),Managed Services,195,11,16,1.4545
+626ED8CB-A366-467A-974A-E5A3B2A1C542,WBD Bolt/Beam - Registration - Production - Key 9,PROTECT,(not set),Managed Services,4734591,962304,9259,0.0096
+A81F9530-112A-47B2-BA4B-8CB41D7C6DD6,WBD Dalton - Login - Production - Key 16,PROTECT,(not set),Managed Services,333763,74574,33,0.0004
+95218C8B-B84E-413C-B875-785B35F92134,"WBD Dalton - Registration, Password Reset, Payment, and Card Update - Production - Key 17",PROTECT,(not set),Managed Services,340207,83178,1205,0.0145
+D4EC8D04-608C-483B-8841-5D69FA1A7001,WBD Multi-Tenant -  Login - Production - Key 18,PROTECT,(not set),Managed Services,1524934,303223,9591,0.0316
+F60BEA2C-109F-4BA0-BC9F-61D889C14FB0,WBD Multi-Tenant - Payment - Production - Key 15,PROTECT,(not set),Managed Services,879890,200272,7313,0.0365
+4464DBBF-69BA-467C-A632-15BC005D7943,WBD Multi-Tenant - Reg/PW Reset - Production - Key 19,PROTECT,(not set),Managed Services,870846,171627,132,0.0008
+DBE64D45-3E46-415C-AB07-333B6F481442,WBD TVE - MVPD - Production - Key 32,PROTECT,(not set),Managed Services,45531,6048,63,0.0104
+342FE9D0-4049-4BCD-B32D-1FA3FFD5FC23,WBD- FUSE/Konto - Lookup – Production – Key 5,PROTECT,(not set),Managed Services,381961,76463,1092,0.0143
+C4CA719D-7FE2-4D0F-806D-F099CB805ECA,WCA - Prod/Protect - Vantage Login - Web - Key 19,PROTECT,(not set),Managed Services,421,130,143,1.1000
+0150FF5D-B326-4A87-92C8-4D9C6684B219,WCA - Prod/Protect - WCA Enhanced Login - Web - Key 17,PROTECT,(not set),Managed Services,9311,2168,2252,1.0387
+4286C5DC-81B5-427A-A652-ECCFBEC08A33,Wells Fargo - Prod - Employee Password Reset - Web - Key 7,PROTECT,(not set),Managed Services,31570,15064,17122,1.1366
+579ACBF8-FD56-4650-96F9-77C7451AEF2D,Wells Fargo - Prod/Protect - Login - Web - Key 2,PROTECT,(not set),Managed Services,4820,1528,2239,1.4653
+A515BA54-5E55-4708-88F6-E0CCC8EB9A23,Zenefits - Checkout - Production Key 2,PROTECT,(not set),Managed Services,181,0,0,
+FB46D6FD-2DBE-4998-BDD0-968585F0263C,Zenefits - Login - Production - Key 1,PROTECT,(not set),Managed Services,182679,64022,279,0.0044
+05BEFACE-9F6E-4EF5-BE31-35692C5034B3,Zenefits - Trinet - Production - Key 3,PROTECT,(not set),Managed Services,1304246,477536,4584,0.0096
+284CE8B2-89E0-45B0-98B7-38594A810745,Zilch - Login - Production - Key 1,PROTECT,(not set),Managed Services,653786,144738,230,0.0016
+15C39990-5660-43B3-9CDD-A6E1E5641D87,Zilch - PreAuth - Mobile - Production - Key 3,PROTECT,(not set),Managed Services,424335,93315,1943,0.0208
+D4643E9F-7FF0-4299-9FE7-095F928F84A1,ZipAir - Flight Booking - Production - Key 1,PROTECT,(not set),Managed Services,84237,17737,1226,0.0691
+FDED3FA5-1764-490F-8BA3-7CE7B0553BC9,gtop100.com - Production,PROTECT,(not set),Starter Support,15537477,3103735,3039228,0.9792
+E14A2FF7-4C77-4B85-B296-5B328F433135,"iStock - Sign In, PWD Reset - Prod - Key 1",PROTECT,(not set),Managed Services,231959,69601,376,0.0054
+1A413285-A58D-4629-A9FD-B77170BBCBCE,theLott - Login - Production - Key 2,PROTECT,(not set),Managed Services,12706196,2551024,7455,0.0029
+25C68761-85CB-4649-A8EB-E64FABF20A4D,theLott - Registration - Production - Key 1,PROTECT,(not set),Managed Services,192229,50771,78,0.0015
+1E12F858-8B46-4610-8EC1-9A59B4A2F457,AT&T - FirstNet IAM - Production - Key 1 ,PROTECT (1 param forced transparent),(not set),Managed Services,203863,60386,0,0.0000
