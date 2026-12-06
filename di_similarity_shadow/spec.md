@@ -12,7 +12,7 @@ Distilled from the two one-pagers (sources in `CLAUDE.md`). If this file and Con
 | OS version | `os_version_at_session_created` (summary); also the part after `::` in the first field of the DI signature (e.g. `iOS::26.6.1`, `Windows::10`, `GNU/Linux::` empty) | similarity-scorer layer 1, 2026-11-25 (Figma K2) |
 | JA4 | `cdn__ja4_hash` | |
 | Screen size | 3rd `\|\|` part of `DI_HIGHEST_SIGNATURE_AT_SESSION_CREATED` (`avail_w,avail_h::w,h`, e.g. `1920,1032::1920,1080`); `LATEST_FP_RESOLUTION` (ARRAY, latest not at-create) in the summary | similarity-scorer layer 1, 2026-11-25 |
-| device_params (platform, CPU cores, colour depth, touch, storage/cookie flags, font hash) | 4th `\|\|` part of `DI_HIGHEST_SIGNATURE_AT_SESSION_CREATED`, 13 `::`-separated values, e.g. `Win32::0::1::24::8::1::1::0::1::0::0::0::7EC6D` (platform first, colour depth 4th, cores 5th, touch points 11th, font hash last; other positions not individually confirmed) | similarity-scorer layer 1, 2026-11-25 |
+| device_params (platform, CPU cores, colour depth, touch, storage/cookie flags, font hash) | 4th `\|\|` part of `DI_HIGHEST_SIGNATURE_AT_SESSION_CREATED`, 13 `::`-separated values, e.g. `Win32::0::1::24::8::1::1::0::1::0::0::0::7EC6D` (platform 1st, colour depth 4th, CPU cores 5th, **max touch points 10th** (0/1/2/5/10), touch flag 11th (0/1), font hash 13th; other positions are 0/1 flags not individually confirmed. Corrected 25 Nov by layer 1 v2: touch points were listed as 11th) | similarity-scorer layer 1, 2026-11-25 |
 | navigator.platform | First value of device_params (e.g. `Win32`, `MacIntel`, `iPhone`, `Linux armv81`); `LATEST_FP_NAVIGATOR_PLATFORM` in the summary | similarity-scorer layer 1, 2026-11-25 |
 | User-Agent | `ua` | |
 | WebGL renderer | `webgl_unmasked_renderer` | |
@@ -24,6 +24,18 @@ Distilled from the two one-pagers (sources in `CLAUDE.md`). If this file and Con
 | Session create time (summary) | `session_ts` (TIMESTAMP_NTZ). Snowflake prunes on `session_last_timestamp`; Athena `prod_session_summary` has **no year/month/day partitions** and prunes only on `session_ts` (1 h ≈ 27 s, ≥ 6 h times out) | impossible-combos, 2026-11-24 |
 | Full DI signature (summary) | `DI_HIGHEST_SIGNATURE_AT_SESSION_CREATED` = the session's own six fields even below Dict 63: `os::os_version\|\|ja4\|\|screen\|\|device_params\|\|ua\|\|webgl_block`; WebGL block = `hash::version::glsl::max_dims::unmasked_vendor::unmasked_renderer::bits`. `DI_MATCHED_SIGNATURE_AT_SESSION_CREATED` = the matched prefix only | similarity-scorer layer 1, 2026-11-25 (every one of 9,156 Figma K2 sessions on 20 Nov has 6 parts) |
 | Outcomes (summary) | `SESSIONS_VERIFIED`, `SESSIONS_VERIFY_ATTEMPTED`, `WAS_CHALLENGED`, `SESSIONS_SOLVED` (NUMBER; use `> 0`) | similarity-scorer layer 1, 2026-11-25 |
+| DI dictionary (whitelist scope) | `di_dictionary_used` in `vw_events` (TEXT): the dictionary a session is **matched against**: an account ID (account dictionary, learns from all keys on the account, `account_id`) or a vertical name (e.g. `general_internet`, learns from all keys in the vertical). Figma account `23454` (19 Nov): Registration Production K2 `A207F8A1-…` on dictionary `23454` (105,935 sessions); two **development** keys on `general_internet`: Login Development 1 `98F60B6F-…` (299) and Registration Development K2 `4193E70F-…` (16). Figma's Login Production key (`955D26AF-E956-4106-A4EF-2F63304776D9`, "Figma - Login - Production - 1") was live 1 Oct → 1 Nov 10:13 UTC (up to 1.39M sessions/week, more than Registration) and has had ~10 sessions since; no replacement key on the account. It records matching, not which keys feed a dictionary. Account name: `dict_keys_account_name` (NULL on the two smaller keys). Not in `PROD_INT_SESSION_SUMMARY` | main session, 2026-11-25 |
+| Velocity signature (what today's DI counts) | `DI_MATCHED_SIGNATURE_AT_SESSION_CREATED` (summary) / `di_matched_signature` (`vw_events`): same-key sessions with the same matched signature over a trailing window; recount fits the recorded ST count best at 30-40 min (corr 0.94) | velocity-thresholds, 2026-11-25 (Figma K2, `results/2026-11-25_thresholds/00_verify_counting.sql`) |
+| Velocity counts / thresholds (summary) | `DI_SHORT_TERM_COUNT_AT_SESSION_CREATED`, `DI_LONG_TERM_COUNT_AT_SESSION_CREATED`, `DI_SHORT_TERM_THRESHOLD_RATIO_…`, `DI_SHORT_TERM_THRESHOLD_BREACHED_…` (BOOLEAN), same for `LONG_TERM`, `DI_SHORT_TERM_PERCENT_…`. Threshold = count / ratio (Figma: ST 11, LT 660 for every dict); breached = count > threshold; recorded at Dict 63 too (exempt) | velocity-thresholds, 2026-11-25 |
+| Velocity buckets (`vw_events`) | `di_short_term_count` = `di_short_term_current_bucket_count` + `di_short_term_previous_bucket_count` (same for long term); bucket length not confirmed (fit suggests 20 min) | velocity-thresholds, 2026-11-25 |
+| User IP (summary) | `USER_IP_AT_SESSION_CREATED`, `LATEST_USER_IP` | velocity-thresholds, 2026-11-25 |
+| Screen, physical size | 2nd `::` part of the 3rd `\|\|` field of `DI_HIGHEST_SIGNATURE_AT_SESSION_CREATED` (`w,h`, e.g. `1920,1080`); the 1st part is the available size and changes with window resizing; an empty screen appears as `::` (31 of 364,042 Figma K2 Dict 63 sessions, 13–20 Nov) | similarity-scorer layer 1 v3, 2026-11-25 |
+| Whitelist scope, Figma account (`23454`), 13–20 Nov | Dict 63 sessions: Registration Production K2 364,042; Login Production (`955D26AF-…`) 1 | similarity-scorer layer 1 v3, 2026-11-25 |
+| ISP / organization | `isp`, `organization` in `vw_events` (lower-case text); also `ip_intel__dx_user_ip__isp` / `__organization` | velocity-thresholds v2, 2026-11-25 |
+| Connection type, hosting, VPN | `connection_type` (e.g. `nat`), `is_hosting_provider`, `is_vpn` (0/1) in `vw_events`; `vpn_proxy_description` / `vpn_proxy_type` are empty strings, not NULL, when unknown | velocity-thresholds v2, 2026-11-25 |
+| IP country | `ip_intel__dx_user_ip__country` in `vw_events` | velocity-thresholds v2, 2026-11-25 |
+| ASN | `asn` in `vw_events` (number); also `ip_intel__dx_user_ip__asn`, `cdn__asn` | velocity-thresholds v2, 2026-11-25 |
+| Current thresholds, other keys (ST / LT) | Payoneer `EE844FC3-…` 35 / 2,100, `E3EFEFBF-…` 15 / 900, `7CC24C4A-…` 60 / 3,600; Adobe ARP K8 90 / 5,400 on 17–18 Nov (100 / 6,000 earlier that week); Figma Registration K2 11 / 660 | velocity-thresholds v1–v2, 2026-11-25 |
 | IP intel | `vpn_proxy_description` / `vpn_proxy_type` exist in `vw_events` only (not in `PROD_INT_SESSION_SUMMARY`) | impossible-combos, 2026-11-24 |
 
 ## 1. Current dictionary (for reference)
@@ -31,6 +43,13 @@ Distilled from the two one-pagers (sources in `CLAUDE.md`). If this file and Con
 Chain, each level requires all previous fields: **os (Dict 1) → +JA4 (3) → +screen (7) → +device_params (15) → +UA (31) → +WebGL (63)**. `-1` = no match. `di_is_suspicious` is true below 63 only.
 
 ## 2. Similarity scoring (`ja4_sim_v1`)
+
+> **Design alignment, 26 Nov (supersedes the whitelist scope and the binary pair checks below; `decisions.md` D-17, D-18).** Source: [Device Outlier Intelligence - Design](https://arkoselabs.atlassian.net/wiki/spaces/FP/pages/895516676).
+> - **Phase note (26 Nov):** the current phase improves **matching (similarity) and thresholds** using the dictionary DI uses today for each key (account or vertical). Building / cleaning the dictionaries (pooling, eligibility, bad lists) is the next phase, handled by whitelist-builder, impossible-combos and gate-reviewer.
+> - **Next phase: whitelist = pooled across the vertical's keys** (e.g. `general_internet`: travel, retail, tech, social, dating), so a device new to one key but common on others is already known. A signature enters only if it meets the eligibility rules (design §3.2.2: e.g. seen on ≥ 3 accounts; or persistent on several keys over several days). An **account** dictionary (only that customer's keys) is an optional stricter layer.
+> - **Field combinations are graded by frequency**, not just seen / never seen: **common**, **rare**, **never** seen together, within the platform group of the pooled whitelist. The common / rare cut-off is **measured first** from the data, then fixed here.
+> - Each whitelisted signature also has an **expected occurrence share** (design §3.2.4 step 5), used by the thresholds (§4).
+
 
 ### Steps
 1. **Candidates:** whitelisted Dict 63 devices with the same OS family. Sessions with no JS fingerprint, or no OS reported, get **no score**.
@@ -62,19 +81,22 @@ Chain, each level requires all previous fields: **os (Dict 1) → +JA4 (3) → +
 | UA × device_params (both directions) | Strongest |
 | screen × device_params | |
 | screen × WebGL | Hardware GPUs only |
-| screen × OS family | Few fail, nearly all bad |
+| screen × platform group | Few fail, nearly all bad (was screen × OS family) |
 | **Never** anything × JA4 | Points the wrong way (bots copy Chrome TLS + Chrome UA pairs) |
 
 **Band D trigger:** mobile (iOS, iPadOS, Android) = 1 failed check. Desktop (Windows, macOS, ChromeOS, Linux) = 2 failed checks, or 1 failed check + a never-seen screen or device_params.
 
-### Never-seen values (not in the whitelist for this OS family)
+**Updated 25 Nov** (details in `.claude/agents/similarity-scorer.md`, "Seen-before rules"; options considered in `decisions.md`): every "seen before" lookup is per **platform group** (§4), not per exact OS; pair checks are **two-level** (coarse pair never seen = failed check; coarse seen but exact never seen = one warning sign; coarse UA = browser + major version, coarse device_params = positions 1, 4, 5, 10, 11); screen is compared on **physical size only** (`w,h`, not the available window size); empty or unparsed values never match each other; OS version is checked only within one OS line (iOS + iPadOS together), skipped where the version is frozen, and an older unseen version does not count toward Band D.
+
+### Never-seen values (not in the whitelist for this platform group)
 
 | Field | Treatment |
 |---|---|
 | UA, JA4, OS version (newer) | Neutral |
 | screen, mobile | Neutral (flagged: needs more testing) |
 | screen, desktop | One warning sign |
-| device_params | Counts as a failed check |
+| device_params, desktop | One warning sign (was: a failed check; changed 25 Nov, `decisions.md` D-6) |
+| device_params, mobile | Counts as a failed check |
 | WebGL (hardware) | Neutral |
 
 **Mobile screen fast track:** a never-seen mobile screen seen at 3+ distinct customers (accounts, not keys) within 24h, on sessions passing UA × device_params, is treated as whitelisted.
@@ -173,6 +195,13 @@ Each must be measured on clean traffic for false positives before being proposed
 
 ## 4. Per-dictionary × platform velocity thresholds
 
+> **Design alignment, 26 Nov (supersedes the per-cell p99 rule below; `decisions.md` D-19).** Source: Device Outlier Intelligence - Design §3.3.4 and §4.2.
+> - **Count:** sessions with the same **matched signature** (the nearest match) on the key in the **current + previous 20-minute bucket** (rolling 40 min), i.e. DI's own `di_short_term_count`.
+> - **Expected:** that signature's normal **share** of the key's sessions (from the last 7 days) × the key's sessions in the same two buckets.
+> - **Fire when** count > max(floor, expected × multiplier), multiplier by dictionary (ESM-6922 style: lower dictionaries stricter), floor small (e.g. 5). Multiplier and floor are **calibrated** on Figma and Blizzard (G7, G8). Signatures with no history have expected 0, so the floor applies.
+> - Thresholds stay **per key** (D-11); the Dict 63 exemption stays removed.
+
+
 ### Platform groups (from OS + renderer)
 
 | Group | Rule |
@@ -186,7 +215,7 @@ Each must be measured on clean traffic for false positives before being proposed
 List A/B/C sessions need no group.
 
 ### Rule
-1. **Base** per key × dict × group = p99 sessions per signature per 40 min on **clean traffic** (signature-windows with < 20% High-risk sessions), rolling 7 days, recomputed daily. Fall back to the global cell when the key has too little volume.
+1. **Base** per key × dict × group = p99 sessions per signature per 40 min on **clean traffic** (signature-windows with < 20% High-risk sessions), rolling 7 days, recomputed daily. **Thresholds are always per key.** When a key's cell has too little clean volume, fall back **within the same key**: key × dict across all platform groups → the key's current threshold. A fallback value never exceeds the key's current threshold. Global (all-keys) cells are a cross-check against the table below, never a fallback (`decisions.md` D-11).
 2. **Multipliers** (ESM-6922):
 
 | Dict | Short-term | Long-term |
@@ -220,5 +249,5 @@ List A/B/C sessions need no group.
 | G4 | **New mobile screens:** never-seen screen + consistent UA × device_params stays near normal High-risk rate |
 | G5 | **Easy majority:** clean Dict 63 → Band A; total non-matches → Band D |
 | G6 | **Lists A/B/C precision:** moved-down sessions have High-risk rate well above their current dict baseline |
-| G7 | **Threshold firing:** per cell, clean-traffic firing ≤ today's per-dict rate; Dict 63 fires concentrate on High risk |
-| G8 | **Proxy keys:** Payoneer firing at or below today |
+| G7 | **Threshold firing:** per cell, clean-traffic firing ≤ today's firing **in the same cell** (changed 26 Nov from "today's per-dict rate", `decisions.md` D-15); Dict 63 fires concentrate on High risk |
+| G8 | **Second registration key:** on Blizzard ROW Registration K2, clean-traffic firing ≤ today and more TD Nonlegit sessions caught than today (changed 26 Nov from "Payoneer firing at or below today"; Payoneer is a proxy key whose JA4 is the proxy's, so it belongs to the similarity side, not thresholds; D-15) |
