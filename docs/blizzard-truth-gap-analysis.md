@@ -711,3 +711,7 @@ Truth now covers Nov 1-29 (thin on 20-23 Nov). "Missed" = truth with none of: ho
 - The §14 Firefox/HTTP/2 rule is fully covered by `tf-006` / `tf-101`; dropped from `telltales/blizzard2-freemail-tts.json`.
 - Missed after the tf flags: ~190 Hotmail truth over three windows.
 - Gmail: any tf flag 68 of 259 truth vs 277 verified (`tf-101` 62 vs 101).
+
+### 14.2 SOC request
+
+Zendesk 147460 (DETCORE-4466): pressure for `tf-006`, `tf-027`, `tf-040`, `tf-043`, `hotmail-handle-pattern-burst`, `hotmail-patternvolume` (first priority, `hexogen_defence`); `tf-101` (combined with Hotmail family / patternvolume), `tf-005`, `tf-048` (second); disable `qq-clienthints-captchaai`; keep `qq-brave-spoof` and `hotmail-long-handle-dict` at 0; optional `qq-alpha-handle` (risk 0); Suspicion Flag Alerts on `tf-001` / `tf-002` / `tf-003`.
