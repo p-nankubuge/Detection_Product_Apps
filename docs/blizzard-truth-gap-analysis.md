@@ -753,3 +753,19 @@ Truth with both labels: Figma K2 (Legit and Nonlegit), Payoneer E3EF (mostly Non
 - HTTP/2 excess transfers on FlashGap and DigitalOcean (as on Blizzard), not on GitLab or Figma.
 - Handle-pattern volume is legit-heavy on Payoneer (below the key's bad rate); Adobe, where the proxy looked strongest, has no truth.
 - None of the Blizzard email-shape signals reached 5 labelled sessions on these keys.
+
+### 15.2 HTTP/2 on FlashGap K11 and DigitalOcean K2 over several days (27 Nov 00:00 - 30 Nov 12:00 UTC)
+
+Six 12h windows (29 Nov 12-24 timed out; queries sit at the 30 s Superset limit, so the rest of the week was not run). Truth is Nonlegit only, so "verified not truth" is an upper bound on legit.
+
+| Key | Sessions | Nonlegit | Verified not truth | Signal | Share of traffic | Nonlegit caught | Verified not truth | Precision (base) |
+|---|---:|---:|---:|---|---:|---:|---:|---:|
+| FlashGap K11 | 26,735 | 203 | 25,631 | HTTP/2 | 16% | 150 (74%) | 3,723 | 3.9% (0.8%) |
+| | | | | HTTP/2 + free email | | 29 | 1,275 | 2.2% |
+| DigitalOcean K2 | 15,937 | 218 | 13,058 | HTTP/2 | 51% | 186 (85%) | 6,003 | 3.0% (1.6%) |
+| | | | | HTTP/2 + stale browser | | 39 (18%) | 491 | 7.4% |
+| | | | | HTTP/2 + free email | | 104 | 4,852 | 2.1% |
+
+- HTTP/2 concentrates fraud (about 5x on FlashGap, 1.8x on DigitalOcean) but precision stays at 3-4% because fraud is under 2% of these keys. Not usable on its own; only as an extra signal ANDed with an email group.
+- On FlashGap the HTTP/2 share of fraud rises in fraud spikes (57 of 85 and 65 of 72 in the two busiest windows): a wave indicator.
+- Stale-browser variant only applies to DigitalOcean (FlashGap is a mobile app; no browser versions).
