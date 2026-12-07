@@ -808,3 +808,20 @@ Following Dimitri's method, I compared the fraud and the verified sessions withi
 2. `flashgap11-h-ios-voices-ja4`: FlashGap K11 + the JA4 + the two voices hashes. Check after creation that `speech_voices_hash` resolves as a TT key.
 
 Still to try: on DigitalOcean, extend the TLD to other cheap gTLDs the domain-age data points to (.shop, .xyz, .site); on FlashGap, check whether the header order survives a JA4 change.
+
+### 15.4 Email handle pattern, font count and OS version (whole key, not only HTTP/2)
+
+This round compared handle pattern, font count, TLD, domain age, numeric handle, window size, OS version and language, on DigitalOcean 29 Nov 00-12 and FlashGap 28 Nov 12-24.
+
+- **Email handle pattern:** no concentration on either key. DigitalOcean's top pattern was 4 bad / 56 verified, and the handles do not follow a template the way the Blizzard Hotmail ones do.
+- **Font count:** weak. On DigitalOcean, 35 fonts was 7 / 11 and 48 fonts was 5 / 8. FlashGap is all iOS (14 fonts) and has no spread.
+- **DigitalOcean extras:** window 407x904 (7 / 3) and the `.ua` TLD (6 / 7) are too small to act on. `.online` is still the best signal (11 / 8).
+- **FlashGap OS version: a new lead, stronger than voices.** iOS 16.7.16 combined with the JA4:
+
+| Window | Nonlegit in window | iOS 16.7.16 | iOS 16.7.16 + JA4 |
+|---|---:|---|---|
+| 30 Nov 00-12 (wave) | 72 | 54 / 20 | **54 / 4 (93%, catches 75% of fraud)** |
+| 28 Nov 12-24 (wave) | 85 | 43 / 67 | (not split) |
+| 27 Nov 12-24 (quieter) | 24 | 14 / 149 | 12 / 63 (16%) |
+
+Between waves it is still about 6x the base rate. This replaces voices + JA4 as the main FlashGap flag: `flashgap11-h-ios16716-ja4`, validated in Dataswan, risk 0. Voices + JA4 stays in the file as a secondary flag.

@@ -8,9 +8,57 @@
       "location": "SESSION_SETUP",
       "telltale_description": "DigitalOcean K2 registration with a .online email domain. Nov 2026 fraud wave (rotating .online domains).",
       "telltale_definition": [
-        {"operator": "TS_EQ", "key": "public_key", "value": "06A0678C-C410-48EA-A18A-DC519C2B5877", "type": "string"},
-        {"operator": "TS_EQ", "key": "location", "value": "session_setup", "type": "string"},
-        {"operator": "TS_REGEX", "key": "email__raw_email_domain", "value": "/\\.online/", "type": "string"}
+        {
+          "operator": "TS_EQ",
+          "key": "public_key",
+          "value": "06A0678C-C410-48EA-A18A-DC519C2B5877",
+          "type": "string"
+        },
+        {
+          "operator": "TS_EQ",
+          "key": "location",
+          "value": "session_setup",
+          "type": "string"
+        },
+        {
+          "operator": "TS_REGEX",
+          "key": "email__raw_email_domain",
+          "value": "/\\.online/",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "telltale_name": "flashgap11-h-ios16716-ja4",
+      "telltale_type": "suspicion_flags",
+      "risk_score": 0,
+      "location": "SESSION_SETUP",
+      "telltale_description": "FlashGap K11: iOS 16.7.16 with JA4 t13d1314h2_f57a46bbacb6_14788d8d241b. Nov 2026 fraud wave fingerprint.",
+      "telltale_definition": [
+        {
+          "operator": "TS_EQ",
+          "key": "public_key",
+          "value": "1835D7BA-4402-4162-BF79-442C8CE6CE7C",
+          "type": "string"
+        },
+        {
+          "operator": "TS_EQ",
+          "key": "location",
+          "value": "session_setup",
+          "type": "string"
+        },
+        {
+          "operator": "TS_EQ",
+          "key": "os_version",
+          "value": "16.7.16",
+          "type": "string"
+        },
+        {
+          "operator": "TS_EQ",
+          "key": "cdn__ja4_hash",
+          "value": "t13d1314h2_f57a46bbacb6_14788d8d241b",
+          "type": "string"
+        }
       ]
     },
     {
@@ -18,12 +66,32 @@
       "telltale_type": "suspicion_flags",
       "risk_score": 0,
       "location": "SESSION_SETUP",
-      "telltale_description": "FlashGap K11 HTTP/2 iOS fraud fingerprint: speech voices hash + JA4 seen in Nov 2026 waves.",
+      "telltale_description": "FlashGap K11 HTTP/2 iOS fraud fingerprint: speech voices hash + JA4 seen in Nov 2026 waves. Secondary to flashgap11-h-ios16716-ja4.",
       "telltale_definition": [
-        {"operator": "TS_EQ", "key": "public_key", "value": "1835D7BA-4402-4162-BF79-442C8CE6CE7C", "type": "string"},
-        {"operator": "TS_EQ", "key": "location", "value": "session_setup", "type": "string"},
-        {"operator": "TS_EQ", "key": "cdn__ja4_hash", "value": "t13d1314h2_f57a46bbacb6_14788d8d241b", "type": "string"},
-        {"operator": "TS_REGEX", "key": "speech_voices_hash", "value": "/^(cba5ec31ca5d5e4315d8f13aa4f5eb06|352d39d9fb8d2d999ede3104ff9c659f)/", "type": "string"}
+        {
+          "operator": "TS_EQ",
+          "key": "public_key",
+          "value": "1835D7BA-4402-4162-BF79-442C8CE6CE7C",
+          "type": "string"
+        },
+        {
+          "operator": "TS_EQ",
+          "key": "location",
+          "value": "session_setup",
+          "type": "string"
+        },
+        {
+          "operator": "TS_EQ",
+          "key": "cdn__ja4_hash",
+          "value": "t13d1314h2_f57a46bbacb6_14788d8d241b",
+          "type": "string"
+        },
+        {
+          "operator": "TS_REGEX",
+          "key": "speech_voices_hash",
+          "value": "/^(cba5ec31ca5d5e4315d8f13aa4f5eb06|352d39d9fb8d2d999ede3104ff9c659f)/",
+          "type": "string"
+        }
       ]
     }
   ]
