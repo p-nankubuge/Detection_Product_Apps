@@ -1,0 +1,30 @@
+{
+  "_note": "Validated with Dataswan validate_telltale (valid=true). Not created. Start at risk 0 as suspicion_flags. See docs/blizzard-truth-gap-analysis.md section 15.3. No '$' anchor (it stopped the qq regex firing).",
+  "telltales": [
+    {
+      "telltale_name": "do2-h-email-tld-online",
+      "telltale_type": "suspicion_flags",
+      "risk_score": 0,
+      "location": "SESSION_SETUP",
+      "telltale_description": "DigitalOcean K2 registration with a .online email domain. Nov 2026 fraud wave (rotating .online domains).",
+      "telltale_definition": [
+        {"operator": "TS_EQ", "key": "public_key", "value": "06A0678C-C410-48EA-A18A-DC519C2B5877", "type": "string"},
+        {"operator": "TS_EQ", "key": "location", "value": "session_setup", "type": "string"},
+        {"operator": "TS_REGEX", "key": "email__raw_email_domain", "value": "/\\.online/", "type": "string"}
+      ]
+    },
+    {
+      "telltale_name": "flashgap11-h-ios-voices-ja4",
+      "telltale_type": "suspicion_flags",
+      "risk_score": 0,
+      "location": "SESSION_SETUP",
+      "telltale_description": "FlashGap K11 HTTP/2 iOS fraud fingerprint: speech voices hash + JA4 seen in Nov 2026 waves.",
+      "telltale_definition": [
+        {"operator": "TS_EQ", "key": "public_key", "value": "1835D7BA-4402-4162-BF79-442C8CE6CE7C", "type": "string"},
+        {"operator": "TS_EQ", "key": "location", "value": "session_setup", "type": "string"},
+        {"operator": "TS_EQ", "key": "cdn__ja4_hash", "value": "t13d1314h2_f57a46bbacb6_14788d8d241b", "type": "string"},
+        {"operator": "TS_REGEX", "key": "speech_voices_hash", "value": "/^(cba5ec31ca5d5e4315d8f13aa4f5eb06|352d39d9fb8d2d999ede3104ff9c659f)/", "type": "string"}
+      ]
+    }
+  ]
+}

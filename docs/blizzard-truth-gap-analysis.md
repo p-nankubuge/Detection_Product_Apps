@@ -769,3 +769,42 @@ Six 12h windows (29 Nov 12-24 timed out; queries sit at the 30 s Superset limit,
 - HTTP/2 concentrates fraud (about 5x on FlashGap, 1.8x on DigitalOcean) but precision stays at 3-4% because fraud is under 2% of these keys. Not usable on its own; only as an extra signal ANDed with an email group.
 - On FlashGap the HTTP/2 share of fraud rises in fraud spikes (57 of 85 and 65 of 72 in the two busiest windows): a wave indicator.
 - Stale-browser variant only applies to DigitalOcean (FlashGap is a mobile app; no browser versions).
+
+### 15.3 Looking inside HTTP/2 for standalone TTs (FlashGap K11, DigitalOcean K2)
+
+Following Dimitri's method, I compared the fraud and the verified sessions within HTTP/2 on 30 Nov 00-12 UTC. Features compared: voices, fonts, header order, JA4, GPU, timezone, email domain, domain age, ASN and app. I then re-tested the best candidates on three other 12h windows. Cells show Nonlegit / verified not truth.
+
+**FlashGap K11.** Its HTTP/2 traffic is all French iOS Mobile Safari, so the browser fields carry no signal. The fraud has a device fingerprint:
+
+| Signal | 30 Nov 00 (mined) | 28 Nov 12 (busy, 85 bad) | 29 Nov 00 (quiet, 9 bad) |
+|---|---|---|---|
+| HTTP/2 | – | 57 / 874 | 5 / 502 |
+| voices hash (2 values) | 47 / 6 | 39 / 98 | 1 / 29 |
+| header order 70214D02 | 46 / 10 | 29 / 38 | 1 / 16 |
+| JA4 `t13d1314h2_f57a46bbacb6_14788d8d241b` | 63 / 41 | 46 / 71 | 4 / 20 |
+| voices + JA4 | – | **29 / 23 (56%)** | 0 / 3 |
+| header + JA4 | – | 29 / 28 | 1 / 4 |
+
+- The fingerprint follows the attack waves. When a wave is running, voices + JA4 is right 56% of the time. Between waves it barely fires (3 sessions). That makes it a useful standalone suspicion flag, but the fingerprint will change when the tooling changes.
+- The fingerprint carries about 15x the base rate, against HTTP/2's 5x.
+
+**DigitalOcean K2.** The fraud is driven by the email domain:
+
+| Signal | 30 Nov 00 (mined) | 28 Nov 00 | 29 Nov 00 |
+|---|---|---|---|
+| HTTP/2 | – | 23 / 942 | 29 / 856 |
+| email domain `.online` | 33 / 3 | **5 / 2** | **11 / 8** |
+| email domain age 0-60 days | – | 6 / 25 | 12 / 65 |
+| domain age 0-60 + HTTP/2 | – | – | 12 / 63 (16%) |
+| AE + tz -240 | 22 / 9 | 5 / 11 | 0 / 15 |
+| ASN 202282, Instagram app | 22 / 19, 22 / 24 | 0 / 0 | 0 / 0 |
+
+- The individual `.online` domains change, but the `.online` TLD held up in every window: 49 bad against 13 verified, about 79%. It is the best standalone candidate.
+- AE/timezone, ASN 202282, Instagram and the RX 580 GPU only described one wave and then disappeared. They are not worth a TT.
+- A new email domain (0-60 days) plus HTTP/2 caught all 12 bad sessions on 29 Nov at 16% precision, 10x the base rate. That fits the Email Intel group as a plus-signal, not a standalone TT.
+
+**Proposed standalone suspicion flags** (risk 0, validated in Dataswan, not created; definitions in `telltales/email-intel-standalone-tts.json`):
+1. `do2-h-email-tld-online`: DigitalOcean K2 + email domain matching `\.online`.
+2. `flashgap11-h-ios-voices-ja4`: FlashGap K11 + the JA4 + the two voices hashes. Check after creation that `speech_voices_hash` resolves as a TT key.
+
+Still to try: on DigitalOcean, extend the TLD to other cheap gTLDs the domain-age data points to (.shop, .xyz, .site); on FlashGap, check whether the header order survives a JA4 change.
