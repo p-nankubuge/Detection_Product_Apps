@@ -735,3 +735,21 @@ Keys from `g-email-keys-registration` (15650969). Proxy: verify rate and HTTP/2 
 - Transfers: handle-pattern volume (Adobe, at scale; candidate for the WIP "pattern spike" group), HTTP/2 + stale Chrome on low-HTTP/2 keys (GitLab, DigitalOcean), rule 040 (GitLab, small).
 - Blizzard-specific: Hotmail name+number Firefox HTTP/2, long-handle-dict, qq letter handle (Adobe 87% / Figma 95% verify).
 - Nothing reached 10 sessions on Agoda, Airbnb, Databricks, GM, Hornet, Zilch.
+
+### 15.1 Same signals against customer truth (26 Nov, full day)
+
+Truth with both labels: Figma K2 (Legit and Nonlegit), Payoneer E3EF (mostly Nonlegit, some Legit). Nonlegit only: FlashGap K11, DigitalOcean K2, GitLab K1, Hornet K1-K3 (and Blizzard, confirmed all Nonlegit).
+
+| Key | Baseline | Signal | Nonlegit | Legit / all sessions |
+|---|---|---|---:|---:|
+| Figma K2 | 608 Nonlegit / 692 Legit (47% bad) | HTTP/2 + Chrome <= 154 | 28 | 14 Legit (67% bad) |
+| | | HTTP/2 (any) | 203 | 283 Legit (42% bad) |
+| Payoneer E3EF | 1,825 / 289 (86% bad) | freemail patternvolume | 53 | 34 Legit (61% bad) |
+| | | Hotmail patternvolume | 16 | 27 Legit (37% bad) |
+| FlashGap K11 | 194 Nonlegit; 17% of sessions HTTP/2 | HTTP/2 | 176 (91% of Nonlegit) | 1,641 of 9,470 sessions |
+| DigitalOcean K2 | 59 Nonlegit; 45% of sessions HTTP/2 | HTTP/2 | 51 (86%) | 2,464 of 5,461 |
+| GitLab K1 | 56 Nonlegit; 24% of sessions HTTP/2 | HTTP/2 | 13 (23%) | 7,723 of 32,141 |
+
+- HTTP/2 excess transfers on FlashGap and DigitalOcean (as on Blizzard), not on GitLab or Figma.
+- Handle-pattern volume is legit-heavy on Payoneer (below the key's bad rate); Adobe, where the proxy looked strongest, has no truth.
+- None of the Blizzard email-shape signals reached 5 labelled sessions on these keys.
