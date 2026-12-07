@@ -677,3 +677,18 @@ Source: Confluence "Blizzard ROW Registration Key 2: answers to Patricia's quest
 - Rule 040 (17 Nov): 1,128 sessions, 1,123 outlook.com, Turkish residential IPs, Chrome 117-131 UA on Chrome 152+ TLS; FP <= ~2%. Verified 0 of 165 on hexogen. Do not roll its cut-off; add a sibling for Chrome 145-151 UAs (2.4k sessions, FP <= ~1.4%). The solver stacks (034/035/037/040) are mostly on sessions with no email, so a Hotmail-scoped 040 covers only part of it.
 - Invalid-TLD: 32.8k sessions, 91% big-provider typos, 0.2% match a primary, 19% come back corrected within the hour; ~7.5k people.
 - Labels: Snowflake query `2026-11-19-patricia-labels-view.sql` in ai-traffic-filter recomputes labels from EVENTS_LOG. Hard labels: bad >= 0.9, legit <= 0.1. Use the 20% hold-out against Blizzard truth.
+
+## 14. Truth missed after go-live: name+number handles (19, 26, 27, 29 Nov, 06-12 UTC)
+
+Truth now covers Nov 1-29 (thin on 20-23 Nov). "Missed" = truth with none of: hotmail burst / patternvolume / long-handle-dict, `ei-fullname-4digit-outlook`, `ered-...-4-digits-regex-0003`, `sentinel-ja4-farm`.
+
+| Family / handle shape | Truth | Missed | Verified not truth |
+|---|---:|---:|---:|
+| Hotmail family, name+number (3+ letters, 1+ digits, no separator) | 2,701 (89% of Hotmail truth) | 1,291 (94% of Hotmail missed) | 1,656 |
+| Hotmail family, letters only | 317 | 52 | 711 |
+| Gmail, name+number | 236 (66% of Gmail truth) | ~226 | 10,140 (2.3% precision) |
+
+- Missed Hotmail name+number truth is Firefox over HTTP/2: 29 Nov 411 of 447 Firefox, 436 HTTP/2 (verified non-truth 23% Firefox).
+- `Hotmail AND name+number AND Firefox AND HTTP/2`: 923 truth, 756 of them missed, vs 256 verified non-truth (78%). Wave-shaped: 176 / 228 / 5 / 514 truth by window. Without the handle condition, Hotmail+Firefox+HTTP/2 gives 1,072 truth vs 306 (same precision). New TT `blizzard2-h-hotmail-name-number-firefox-http2` (risk 0).
+- Still missed after it: ~535, mainly the 19 Nov HTTP/3 solver (rule-040 stack) and a 26 Nov HTTP/2 Chrome group.
+- Gmail name+number is not separable by handle shape (2-3% precision, mostly HTTP/3); consistent with Dimitri's "thin, human-looking" Gmail bad. Exception: 26 Nov, 29 Gmail truth with separators, all HTTP/2 Firefox, vs 46 verified.
