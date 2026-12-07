@@ -715,3 +715,23 @@ Truth now covers Nov 1-29 (thin on 20-23 Nov). "Missed" = truth with none of: ho
 ### 14.2 SOC request
 
 Zendesk 147460 (DETCORE-4466): pressure for `tf-006`, `tf-027`, `tf-040`, `tf-043`, `hotmail-handle-pattern-burst`, `hotmail-patternvolume` (first priority, `hexogen_defence`); `tf-101` (combined with Hotmail family / patternvolume), `tf-005`, `tf-048` (second); disable `qq-clienthints-captchaai`; keep `qq-brave-spoof` and `hotmail-long-handle-dict` at 0; optional `qq-alpha-handle` (risk 0); Suspicion Flag Alerts on `tf-001` / `tf-002` / `tf-003`.
+
+## 15. Blizzard signals on the other Email Intel registration keys (6 Dec 06-09 UTC, no truth)
+
+Keys from `g-email-keys-registration` (15650969). Proxy: verify rate and HTTP/2 share of flagged sessions vs the key's own baseline. Rows with 10+ sessions.
+
+| Key | Baseline verify / HTTP/2 | Signal | Sessions | Verify | HTTP/2 |
+|---|---|---|---:|---:|---:|
+| Adobe Sign Up K2 | 74.5% / 59.9% (57.5k) | freemail patternvolume (ratio >= 2, count >= 20) | 5,839 | 18.0% | 97.2% |
+| | | Hotmail patternvolume | 8,533 | 42.6% | 99.4% |
+| | | Hotmail burst (ratio >= 10) | 1,768 | 65.9% | 100% |
+| | | HTTP/2 + Chrome <= 154 | 5,592 | 75.3% | 100% |
+| GitLab Sign Up K1 | 47.3% / 32.4% | stale Chrome UA on current QUIC JA4 (rule 040) | 25 | 0% | 0% |
+| | | HTTP/2 + Chrome <= 154 | 37 | 18.9% | 100% |
+| DigitalOcean K2 | 77.7% / 43.9% | HTTP/2 + Chrome <= 154 | 25 | 28.0% | 100% |
+| Figma K2 | 88.2% / 22.9% | HTTP/2 + Chrome <= 154 | 134 | 70.9% | 100% |
+| Payoneer K1 / K3 | 85-90% / 0% | freemail patternvolume | 49 / 142 | 86% / 78% | 0% |
+
+- Transfers: handle-pattern volume (Adobe, at scale; candidate for the WIP "pattern spike" group), HTTP/2 + stale Chrome on low-HTTP/2 keys (GitLab, DigitalOcean), rule 040 (GitLab, small).
+- Blizzard-specific: Hotmail name+number Firefox HTTP/2, long-handle-dict, qq letter handle (Adobe 87% / Figma 95% verify).
+- Nothing reached 10 sessions on Agoda, Airbnb, Databricks, GM, Hornet, Zilch.
