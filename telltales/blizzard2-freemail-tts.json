@@ -329,63 +329,6 @@
           "type": "string"
         }
       ]
-    },
-    {
-      "telltale_name": "blizzard2-h-hotmail-name-number-firefox-http2",
-      "telltale_type": "suspicion_flags",
-      "risk_score": 0,
-      "location": "SESSION_SETUP",
-      "telltale_description": "Hotmail-family name+number handle (3+ letters, 1+ digits, no separator) from Firefox over HTTP/2. 19/26/27/29 Nov 06-12 UTC truth: 923 truth vs 256 verified non-truth (78%); covers 756 of 1,291 Hotmail name+number truth our flags missed. Wave-shaped (5 truth on 27 Nov).",
-      "telltale_definition": [
-        {
-          "operator": "TS_EQ",
-          "key": "public_key",
-          "value": "E8A75615-1CBA-5DFF-8032-D16BCF234E10",
-          "type": "string"
-        },
-        {
-          "operator": "TS_EQ",
-          "key": "location",
-          "value": "session_setup",
-          "type": "string"
-        },
-        {
-          "operator": "TS_REGEX",
-          "key": "email__raw_email_domain",
-          "value": "/^(hotmail|outlook|live|msn)\\./",
-          "type": "string"
-        },
-        {
-          "operator": "TS_EQ",
-          "key": "browser_name",
-          "value": "Firefox",
-          "type": "string"
-        },
-        {
-          "operator": "TS_EQ",
-          "key": "cdn__http_version",
-          "value": "2.0",
-          "type": "string"
-        },
-        {
-          "operator": "TS_GREATER_EQ",
-          "key": "email__handle_num_alpha_chars",
-          "value": 3,
-          "type": "int"
-        },
-        {
-          "operator": "TS_GREATER_EQ",
-          "key": "email__handle_num_numeric_chars",
-          "value": 1,
-          "type": "int"
-        },
-        {
-          "operator": "TS_EQ",
-          "key": "email__handle_num_special_chars",
-          "value": 0,
-          "type": "int"
-        }
-      ]
     }
   ]
 }

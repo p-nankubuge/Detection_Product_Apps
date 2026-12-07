@@ -692,3 +692,22 @@ Truth now covers Nov 1-29 (thin on 20-23 Nov). "Missed" = truth with none of: ho
 - `Hotmail AND name+number AND Firefox AND HTTP/2`: 923 truth, 756 of them missed, vs 256 verified non-truth (78%). Wave-shaped: 176 / 228 / 5 / 514 truth by window. Without the handle condition, Hotmail+Firefox+HTTP/2 gives 1,072 truth vs 306 (same precision). New TT `blizzard2-h-hotmail-name-number-firefox-http2` (risk 0).
 - Still missed after it: ~535, mainly the 19 Nov HTTP/3 solver (rule-040 stack) and a 26 Nov HTTP/2 Chrome group.
 - Gmail name+number is not separable by handle shape (2-3% precision, mostly HTTP/3); consistent with Dimitri's "thin, human-looking" Gmail bad. Exception: 26 Nov, 29 Gmail truth with separators, all HTTP/2 Firefox, vs 46 verified.
+
+### 14.1 Dimitri's `blizzard2-tf-*` suspicion flags (Dataswan, created 25-26 Nov) on the same gap
+
+54 risk-0 flags mirroring his rules 001-051 and 100-105. Scored on 26 / 27 / 29 Nov 06-12 UTC (19 Nov predates them). Hotmail family: 2,242 truth, 949 missed by our flags, 2,281 verified not truth.
+
+| Flag | Hotmail truth | of which we missed | Verified not truth |
+|---|---:|---:|---:|
+| any `blizzard2-tf-*` | 2,001 (89%) | 758 (80% of missed) | 634 |
+| `tf-101-bad-h2-stale-browser` | 1,939 | 713 | 478 |
+| `tf-006-ff-spread-version-rig` | ~849 | ~633 | ~95 |
+| `tf-005-css-no-pointer-chrome` | 734 | 31 | 30 |
+| `tf-048-apd-144010-creation-permissions` (27 Nov) | 616 | 6 | 140 |
+| `tf-027-permissions-097fb5d3` | 252 | 187 | 20 |
+| Hotmail name+number + Firefox + HTTP/2 (ours, §14) | 747 | 617 | 178 |
+| same, without any tf flag | 0 | 0 | 18 |
+
+- The §14 Firefox/HTTP/2 rule is fully covered by `tf-006` / `tf-101`; dropped from `telltales/blizzard2-freemail-tts.json`.
+- Missed after the tf flags: ~190 Hotmail truth over three windows.
+- Gmail: any tf flag 68 of 259 truth vs 277 verified (`tf-101` 62 vs 101).
