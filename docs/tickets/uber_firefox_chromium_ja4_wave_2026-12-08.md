@@ -54,3 +54,29 @@ Live check from `vw_mini_events`, Dec 8 04:10–04:14 UTC:
 - The event data shows null-cache-control-gs still present on this cohort. The drop seen in session summary from Dec 7 21:00 looks like a summary artefact, not the attacker adding the header.
 
 The Slack reply is saved as a draft in Sebastian's thread.
+
+## Flag hits, Dec 8 04:15 – 22:40 UTC (session summary, both old and new names)
+
+**Totals** (Firefox + JA4 8daaf on Key 1):
+- 10,400,229 sessions, 170,610 verified.
+- Flag 1: 7,217,678 sessions, 134,826 verified.
+- Flag 2: 2,226,682 sessions, 168,050 verified.
+- Either flag: 8,739,748 sessions (84%), 168,100 verified (98.5%).
+- Hits outside Firefox + 8daaf: 0.
+- Firefox 159+ users hit: 2 sessions (08:00), out of ~6.5k.
+
+**The attacker alternates two setups of the same Firefox 158 tool:**
+- Mode A (04–09h, 15–18h): timezone mismatch about 89%, null-cache-control about 6%. Flag 1 catches it.
+- Mode B (09–14h): timezone mismatch about 1%, null-cache-control about 96%. Flag 2 catches it.
+
+**Leak hours (Firefox + 8daaf verified, and what each flag caught):**
+
+| Hour | Verified | Flag 1 | Flag 2 |
+|---|---|---|---|
+| 04h | 59,937 | 57,731 | 40,616 |
+| 12h | 5,520 | — | 5,376 |
+| 13h | 12,959 | — | 12,850 |
+| 14h | 24,120 | 15,913 | 23,973 |
+| 15h | 88,927 | 83,427 | 88,719 |
+
+From 18h, Firefox + 8daaf dropped to about 1.6k sessions an hour.
