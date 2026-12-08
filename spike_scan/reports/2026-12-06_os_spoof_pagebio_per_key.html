@@ -1,0 +1,510 @@
+<!doctype html><html><head><meta charset="utf-8"><title>g-os-spoofing-pagebio-null per key</title><style>
+.viz-root{color-scheme:light;--surface-1:#fcfcfb;--surface-2:#f2f1ee;--text-primary:#0b0b0b;--text-secondary:#52514e;--text-muted:#77766f;--grid:#e4e3df;--win:#f3ece4;
+--series-1:#2a78d6;--series-2:#eb6834;--series-3:#1baf7a;--series-4:#eda100;--series-5:#e87ba4;--series-6:#008300;--series-7:#6250d6;--series-8:#e34948;}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-1:#1a1a19;--surface-2:#242422;--text-primary:#f0efec;--text-secondary:#c3c2b7;--text-muted:#9a998f;--grid:#33332f;--win:#2b2620;
+--series-1:#3987e5;--series-2:#d95926;--series-3:#199e70;--series-4:#c98500;--series-5:#d55181;--series-6:#008300;--series-7:#9085e9;--series-8:#e66767;}}
+body{margin:0;font-family:Outfit,system-ui,sans-serif}
+.viz-root{background:var(--surface-1);color:var(--text-primary);padding:24px 32px;min-height:100vh}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 4px}h3{font-size:14px;margin:16px 0 6px;color:var(--text-secondary)}
+p,li,td,th{font-size:13px;line-height:1.5}.muted{color:var(--text-secondary)}
+.card{background:var(--surface-2);border-radius:8px;padding:16px 20px;margin:14px 0}
+.tiles{display:flex;gap:28px;flex-wrap:wrap;margin:8px 0}.tile b{display:block;font-size:26px}.tile span{font-size:12px;color:var(--text-secondary)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px}
+.chart{width:100%;height:auto}.grid{stroke:var(--grid);stroke-width:1}.axis{fill:var(--text-muted);font-size:11px}
+.win{fill:var(--win)}.line{fill:none;stroke-width:2}.dot{stroke:var(--surface-2);stroke-width:2}
+.line.s1{stroke:var(--series-1)}.dot.s1{fill:var(--series-1)}.line.s2{stroke:var(--series-2)}.dot.s2{fill:var(--series-2)}
+.dlabel{fill:var(--text-primary);font-size:11px;text-anchor:end}.hit{fill:transparent}
+.seg{rx:2}.seg:hover,.hit:hover{opacity:.85;stroke:var(--text-primary);stroke-width:1}
+.c0{fill:var(--series-1)}.sw.c0{background:var(--series-1)}.c1{fill:var(--series-2)}.sw.c1{background:var(--series-2)}.c2{fill:var(--series-3)}.sw.c2{background:var(--series-3)}.c3{fill:var(--series-4)}.sw.c3{background:var(--series-4)}.c4{fill:var(--series-5)}.sw.c4{background:var(--series-5)}.c5{fill:var(--series-6)}.sw.c5{background:var(--series-6)}.c6{fill:var(--series-7)}.sw.c6{background:var(--series-7)}.sw.cother{background:var(--text-muted)} .cother{fill:var(--text-muted)}
+.eps{margin:4px 0 8px;padding-left:18px}.eps li{font-size:12px;margin:2px 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0}.lg{font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block}.sw.s1{background:var(--series-1)}.sw.s2{background:var(--series-2)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--grid)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+pre{background:var(--surface-1);border-radius:6px;padding:10px;overflow:auto;font-size:12px}
+details summary{cursor:pointer;font-size:13px;color:var(--text-secondary)}
+#tip{position:fixed;pointer-events:none;background:var(--text-primary);color:var(--surface-1);font-size:12px;padding:4px 8px;border-radius:4px;display:none;z-index:9}
+.baseline{stroke:var(--text-secondary);stroke-width:1.5;stroke-dasharray:4 3}.line.partial{stroke-dasharray:3 3}.dot.hollow.s1{fill:var(--surface-2);stroke:var(--series-1)}.dot.hollow.s2{fill:var(--surface-2);stroke:var(--series-2)}.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:16px}.kcard{background:var(--surface-2);border-radius:8px;padding:12px 16px}.kcard h3{margin:0;color:var(--text-primary)}.kstats{font-size:12px;color:var(--text-secondary);margin:2px 0 6px}.kstats b{color:var(--text-primary)}.tag{font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--grid);margin-left:6px;color:var(--text-secondary)}.tag.ongoing{border-color:var(--text-primary);color:var(--text-primary);font-weight:600}.sub{font-size:11px;color:var(--text-muted);margin:8px 0 0}</style></head><body><div class="viz-root">
+<h1>g-os-spoofing-pagebio-null — per key</h1>
+<p class="muted"><code>g-operating-system-spoofing</code> + <code>g-page-level-biometrics-empty-or-null</code><br>Exact daily sessions per key carrying this combination, each chart on its own scale. <b>Created</b> = sessions with the signal; <b>verified</b> = of those, sessions that ended verified (<code>SESSIONS_VERIFIED &gt; 0</code>). A wide gap means the traffic is already being stopped; lines on top of each other mean it is getting through. Daily chart: baseline 2026-11-26 → 2026-12-02 (dashed line = its daily mean), shaded window 2026-12-03 → 2026-12-06, and today (2026-12-07, so far, to 05:59 UTC) as a hollow point. Hourly chart: every hour from 2026-12-06 00 to the last complete hour; the shaded last 24h is what the status uses. Hover for numbers. Ongoing keys first, then by peak ÷ baseline.</p>
+<div class="card"><b>Status as of 2026-12-07 04:00 UTC</b> — sessions with the signal in the last 24 complete hours vs the key's baseline daily mean (a rolling day, so daily-cycle attacks are not mistaken for finished)<br><b>Ongoing</b> (≥3× baseline): Chime - Production - Key 1 - Login (1.2k in last 24h vs 0/day), Uber - SMS - Production - Key 1 (495.2k in last 24h vs 52.1k/day), Microsoft - Identity - Account Signup - Production - Key 2 (4.9k in last 24h vs 618/day), Adobe - Commerce - Production - Key 3 (23k in last 24h vs 6.7k/day)<br><b>Elevated</b> (1.5–3×): none<br><b>Subsided</b>: Olo - Payments - Production - Key 3 (1 in last 24h vs 14/day)</div>
+<div class="legend"><span class="lg"><i class="sw s1"></i>sessions created (signal fired)</span><span class="lg"><i class="sw s2"></i>sessions verified</span></div>
+<div class="kgrid">
+<div class="kcard"><h3>Chime - Production - Key 1 - Login<span class="tag ongoing">ongoing</span><span class="tag">partly blocked</span></h3><div class="kstats">Chime · <code>7BA04117-FC6C-4968-834C-DC69A7D0AD58</code></div><div class="kstats">baseline 0/day · window 776/day · peak 2k (new (no baseline))</div><div class="kstats">window verified: <b>1,566 of 3,106 (50%)</b> · last 24h: <b>1.2k</b> · last 6h: 56/h vs baseline 0/h</div><svg viewBox="0 0 470 200" class="chart" role="img" aria-labelledby="pp0-t">
+<title id="pp0-t">Sessions created vs verified per day</title>
+<rect x="263.1" y="18" width="148.9" height="156" class="win"/>
+<line x1="48" x2="412" y1="174.0" y2="174.0" class="grid"/>
+<text x="42" y="178.0" class="axis" text-anchor="end">0</text>
+<line x1="48" x2="412" y1="106.2" y2="106.2" class="grid"/>
+<text x="42" y="110.2" class="axis" text-anchor="end">1k</text>
+<line x1="48" x2="412" y1="38.3" y2="38.3" class="grid"/>
+<text x="42" y="42.3" class="axis" text-anchor="end">2k</text>
+<text x="81.1" y="192" class="axis" text-anchor="middle">11-27</text>
+<text x="147.3" y="192" class="axis" text-anchor="middle">11-29</text>
+<text x="213.5" y="192" class="axis" text-anchor="middle">12-01</text>
+<text x="279.6" y="192" class="axis" text-anchor="middle">12-03</text>
+<text x="345.8" y="192" class="axis" text-anchor="middle">12-05</text>
+<text x="412.0" y="192" class="axis" text-anchor="middle">12-07</text>
+<polyline points="48.0,174.0 81.1,174.0 114.2,174.0 147.3,174.0 180.4,174.0 213.5,174.0 246.5,174.0 279.6,161.1 312.7,123.6 345.8,163.7 378.9,38.3" class="line s1"/>
+<polyline points="378.9,38.3 412.0,154.9" class="line s1 partial"/>
+<circle cx="48.0" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="81.1" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="114.2" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="147.3" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="180.4" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="213.5" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="246.5" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="279.6" cy="161.1" r="3.5" class="dot s1"/>
+<circle cx="312.7" cy="123.6" r="3.5" class="dot s1"/>
+<circle cx="345.8" cy="163.7" r="3.5" class="dot s1"/>
+<circle cx="378.9" cy="38.3" r="3.5" class="dot s1"/>
+<circle cx="412.0" cy="154.9" r="3.5" class="dot s1 hollow"/>
+<polyline points="48.0,174.0 81.1,174.0 114.2,174.0 147.3,174.0 180.4,174.0 213.5,174.0 246.5,174.0 279.6,164.0 312.7,129.4 345.8,165.7 378.9,131.4" class="line s2"/>
+<polyline points="378.9,131.4 412.0,171.2" class="line s2 partial"/>
+<circle cx="48.0" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="81.1" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="114.2" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="147.3" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="180.4" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="213.5" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="246.5" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="279.6" cy="164.0" r="3.5" class="dot s2"/>
+<circle cx="312.7" cy="129.4" r="3.5" class="dot s2"/>
+<circle cx="345.8" cy="165.7" r="3.5" class="dot s2"/>
+<circle cx="378.9" cy="131.4" r="3.5" class="dot s2"/>
+<circle cx="412.0" cy="171.2" r="3.5" class="dot s2 hollow"/>
+<text x="412.0" y="28" class="axis" text-anchor="middle">so far</text>
+<text x="418.0" y="158.9" class="axis">created</text>
+<text x="418.0" y="175.2" class="axis">verified</text>
+<rect x="31.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-26 · created 0 · verified 0 (–)"/>
+<rect x="64.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-27 · created 0 · verified 0 (–)"/>
+<rect x="97.6" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-28 · created 0 · verified 0 (–)"/>
+<rect x="130.7" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-29 · created 0 · verified 0 (–)"/>
+<rect x="163.8" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-30 · created 0 · verified 0 (–)"/>
+<rect x="196.9" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-01 · created 0 · verified 0 (–)"/>
+<rect x="230.0" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-02 · created 0 · verified 0 (–)"/>
+<rect x="263.1" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-03 · created 192 · verified 149 (78%)"/>
+<rect x="296.2" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-04 · created 748 · verified 662 (89%)"/>
+<rect x="329.3" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-05 · created 153 · verified 123 (80%)"/>
+<rect x="362.4" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-06 · created 2,013 · verified 632 (31%)"/>
+<rect x="395.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-07 so far, to 05:59 UTC · created 284 · verified 41 (14%)"/>
+</svg><div class="sub">Hourly, 2026-12-06 00 → 2026-12-07 04 UTC (dashed = baseline hourly rate)</div><svg viewBox="0 0 470 150" class="chart" role="img" aria-labelledby="ph0-t">
+<title id="ph0-t">Hourly sessions created vs verified</title>
+<line x1="48" x2="412" y1="126.0" y2="126.0" class="grid"/>
+<text x="42" y="130.0" class="axis" text-anchor="end">0</text>
+<line x1="48" x2="412" y1="77.3" y2="77.3" class="grid"/>
+<text x="42" y="81.3" class="axis" text-anchor="end">146</text>
+<line x1="48" x2="412" y1="28.6" y2="28.6" class="grid"/>
+<text x="42" y="32.6" class="axis" text-anchor="end">292</text>
+<line x1="48.0" x2="48.0" y1="14" y2="126" class="grid"/>
+<text x="48.0" y="144" class="axis" text-anchor="middle">12-06</text>
+<line x1="321.0" x2="321.0" y1="14" y2="126" class="grid"/>
+<text x="321.0" y="144" class="axis" text-anchor="middle">12-07</text>
+<polyline points="48.0,123.3 70.8,125.3 93.5,124.7 116.2,125.0 139.0,126.0 161.8,126.0 184.5,124.0 207.2,124.0 230.0,114.0 252.8,66.6 275.5,28.6 298.2,104.7 321.0,120.3 343.8,111.0 366.5,55.3 389.2,126.0 412.0,125.3" class="line s1"/>
+<polyline points="48.0,123.7 70.8,125.3 93.5,124.7 116.2,125.0 139.0,126.0 161.8,126.0 184.5,124.0 207.2,124.0 230.0,120.3 252.8,100.3 275.5,116.3 298.2,125.0 321.0,120.3 343.8,124.0 366.5,123.3 389.2,126.0 412.0,125.3" class="line s2"/>
+<text x="418.0" y="129.3" class="axis">created</text>
+<text x="418.0" y="141.3" class="axis">verified</text>
+<rect x="36.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 00:00 UTC · created 8 · verified 7"/>
+<rect x="59.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 01:00 UTC · created 2 · verified 2"/>
+<rect x="82.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 02:00 UTC · created 4 · verified 4"/>
+<rect x="104.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 03:00 UTC · created 3 · verified 3"/>
+<rect x="127.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 04:00 UTC · created 0 · verified 0"/>
+<rect x="150.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 05:00 UTC · created 0 · verified 0"/>
+<rect x="173.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 06:00 UTC · created 6 · verified 6"/>
+<rect x="195.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 07:00 UTC · created 6 · verified 6"/>
+<rect x="218.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 08:00 UTC · created 36 · verified 17"/>
+<rect x="241.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 09:00 UTC · created 178 · verified 77"/>
+<rect x="264.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 10:00 UTC · created 292 · verified 29"/>
+<rect x="286.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 11:00 UTC · created 64 · verified 3"/>
+<rect x="309.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 00:00 UTC · created 17 · verified 17"/>
+<rect x="332.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 01:00 UTC · created 45 · verified 6"/>
+<rect x="355.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 02:00 UTC · created 212 · verified 8"/>
+<rect x="377.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 03:00 UTC · created 0 · verified 0"/>
+<rect x="400.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 04:00 UTC · created 2 · verified 2"/>
+</svg></div>
+<div class="kcard"><h3>Uber - SMS - Production - Key 1<span class="tag ongoing">ongoing</span><span class="tag">mostly blocked</span></h3><div class="kstats">Uber Inc · <code>30000F36-CADF-490C-929A-C6A7DD8B33C4</code></div><div class="kstats">baseline 52.1k/day · window 199.7k/day · peak 589k (11×)</div><div class="kstats">window verified: <b>27,236 of 798,691 (3%)</b> · last 24h: <b>495.2k</b> · last 6h: 34.8k/h vs baseline 2.2k/h</div><svg viewBox="0 0 470 200" class="chart" role="img" aria-labelledby="pp1-t">
+<title id="pp1-t">Sessions created vs verified per day</title>
+<rect x="263.1" y="18" width="148.9" height="156" class="win"/>
+<line x1="48" x2="412" y1="174.0" y2="174.0" class="grid"/>
+<text x="42" y="178.0" class="axis" text-anchor="end">0</text>
+<line x1="48" x2="412" y1="106.2" y2="106.2" class="grid"/>
+<text x="42" y="110.2" class="axis" text-anchor="end">294.5k</text>
+<line x1="48" x2="412" y1="38.3" y2="38.3" class="grid"/>
+<text x="42" y="42.3" class="axis" text-anchor="end">589k</text>
+<text x="81.1" y="192" class="axis" text-anchor="middle">11-27</text>
+<text x="147.3" y="192" class="axis" text-anchor="middle">11-29</text>
+<text x="213.5" y="192" class="axis" text-anchor="middle">12-01</text>
+<text x="279.6" y="192" class="axis" text-anchor="middle">12-03</text>
+<text x="345.8" y="192" class="axis" text-anchor="middle">12-05</text>
+<text x="412.0" y="192" class="axis" text-anchor="middle">12-07</text>
+<line x1="48" x2="412" y1="162.0" y2="162.0" class="baseline"/>
+<text x="52" y="158.0" class="axis">baseline avg 52.1k</text>
+<polyline points="48.0,162.5 81.1,162.7 114.2,156.9 147.3,159.0 180.4,163.4 213.5,164.9 246.5,164.5 279.6,147.4 312.7,162.5 345.8,163.8 378.9,38.3" class="line s1"/>
+<polyline points="378.9,38.3 412.0,116.8" class="line s1 partial"/>
+<circle cx="48.0" cy="162.5" r="3.5" class="dot s1"/>
+<circle cx="81.1" cy="162.7" r="3.5" class="dot s1"/>
+<circle cx="114.2" cy="156.9" r="3.5" class="dot s1"/>
+<circle cx="147.3" cy="159.0" r="3.5" class="dot s1"/>
+<circle cx="180.4" cy="163.4" r="3.5" class="dot s1"/>
+<circle cx="213.5" cy="164.9" r="3.5" class="dot s1"/>
+<circle cx="246.5" cy="164.5" r="3.5" class="dot s1"/>
+<circle cx="279.6" cy="147.4" r="3.5" class="dot s1"/>
+<circle cx="312.7" cy="162.5" r="3.5" class="dot s1"/>
+<circle cx="345.8" cy="163.8" r="3.5" class="dot s1"/>
+<circle cx="378.9" cy="38.3" r="3.5" class="dot s1"/>
+<circle cx="412.0" cy="116.8" r="3.5" class="dot s1 hollow"/>
+<polyline points="48.0,172.7 81.1,172.4 114.2,172.6 147.3,172.7 180.4,173.1 213.5,173.1 246.5,172.7 279.6,172.4 312.7,172.7 345.8,172.3 378.9,172.3" class="line s2"/>
+<polyline points="378.9,172.3 412.0,173.7" class="line s2 partial"/>
+<circle cx="48.0" cy="172.7" r="3.5" class="dot s2"/>
+<circle cx="81.1" cy="172.4" r="3.5" class="dot s2"/>
+<circle cx="114.2" cy="172.6" r="3.5" class="dot s2"/>
+<circle cx="147.3" cy="172.7" r="3.5" class="dot s2"/>
+<circle cx="180.4" cy="173.1" r="3.5" class="dot s2"/>
+<circle cx="213.5" cy="173.1" r="3.5" class="dot s2"/>
+<circle cx="246.5" cy="172.7" r="3.5" class="dot s2"/>
+<circle cx="279.6" cy="172.4" r="3.5" class="dot s2"/>
+<circle cx="312.7" cy="172.7" r="3.5" class="dot s2"/>
+<circle cx="345.8" cy="172.3" r="3.5" class="dot s2"/>
+<circle cx="378.9" cy="172.3" r="3.5" class="dot s2"/>
+<circle cx="412.0" cy="173.7" r="3.5" class="dot s2 hollow"/>
+<text x="412.0" y="28" class="axis" text-anchor="middle">so far</text>
+<text x="418.0" y="120.8" class="axis">created</text>
+<text x="418.0" y="177.7" class="axis">verified</text>
+<rect x="31.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-26 · created 49,808 · verified 5,445 (11%)"/>
+<rect x="64.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-27 · created 48,997 · verified 6,737 (14%)"/>
+<rect x="97.6" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-28 · created 74,215 · verified 6,157 (8%)"/>
+<rect x="130.7" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-29 · created 65,211 · verified 5,837 (9%)"/>
+<rect x="163.8" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-30 · created 46,037 · verified 3,888 (8%)"/>
+<rect x="196.9" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-01 · created 39,388 · verified 3,743 (10%)"/>
+<rect x="230.0" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-02 · created 41,295 · verified 5,830 (14%)"/>
+<rect x="263.1" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-03 · created 115,659 · verified 7,109 (6%)"/>
+<rect x="296.2" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-04 · created 49,812 · verified 5,543 (11%)"/>
+<rect x="329.3" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-05 · created 44,264 · verified 7,211 (16%)"/>
+<rect x="362.4" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-06 · created 588,956 · verified 7,373 (1%)"/>
+<rect x="395.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-07 so far, to 05:59 UTC · created 248,458 · verified 1,170 (0%)"/>
+</svg><div class="sub">Hourly, 2026-12-06 00 → 2026-12-07 04 UTC (dashed = baseline hourly rate)</div><svg viewBox="0 0 470 150" class="chart" role="img" aria-labelledby="ph1-t">
+<title id="ph1-t">Hourly sessions created vs verified</title>
+<line x1="48" x2="412" y1="126.0" y2="126.0" class="grid"/>
+<text x="42" y="130.0" class="axis" text-anchor="end">0</text>
+<line x1="48" x2="412" y1="77.3" y2="77.3" class="grid"/>
+<text x="42" y="81.3" class="axis" text-anchor="end">35.6k</text>
+<line x1="48" x2="412" y1="28.6" y2="28.6" class="grid"/>
+<text x="42" y="32.6" class="axis" text-anchor="end">71.2k</text>
+<line x1="48.0" x2="48.0" y1="14" y2="126" class="grid"/>
+<text x="48.0" y="144" class="axis" text-anchor="middle">12-06</text>
+<line x1="321.0" x2="321.0" y1="14" y2="126" class="grid"/>
+<text x="321.0" y="144" class="axis" text-anchor="middle">12-07</text>
+<line x1="48" x2="412" y1="123.0" y2="123.0" class="baseline"/>
+<polyline points="48.0,123.6 70.8,123.5 93.5,123.5 116.2,123.9 139.0,123.4 161.8,123.7 184.5,28.6 207.2,69.1 230.0,105.3 252.8,123.5 275.5,123.9 298.2,123.6 321.0,70.0 343.8,69.6 366.5,68.8 389.2,68.6 412.0,69.9" class="line s1"/>
+<polyline points="48.0,125.5 70.8,125.6 93.5,125.4 116.2,125.7 139.0,125.4 161.8,125.7 184.5,125.8 207.2,125.4 230.0,125.8 252.8,125.5 275.5,125.7 298.2,125.5 321.0,125.8 343.8,125.7 366.5,125.7 389.2,125.8 412.0,125.7" class="line s2"/>
+<text x="418.0" y="73.9" class="axis">created</text>
+<text x="418.0" y="129.7" class="axis">verified</text>
+<rect x="36.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 00:00 UTC · created 1,738 · verified 342"/>
+<rect x="59.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 01:00 UTC · created 1,841 · verified 291"/>
+<rect x="82.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 02:00 UTC · created 1,820 · verified 428"/>
+<rect x="104.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 03:00 UTC · created 1,504 · verified 240"/>
+<rect x="127.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 04:00 UTC · created 1,927 · verified 407"/>
+<rect x="150.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 05:00 UTC · created 1,701 · verified 207"/>
+<rect x="173.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 06:00 UTC · created 71,225 · verified 176"/>
+<rect x="195.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 07:00 UTC · created 41,613 · verified 472"/>
+<rect x="218.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 08:00 UTC · created 15,167 · verified 182"/>
+<rect x="241.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 09:00 UTC · created 1,814 · verified 372"/>
+<rect x="264.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 10:00 UTC · created 1,521 · verified 232"/>
+<rect x="286.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 11:00 UTC · created 1,767 · verified 339"/>
+<rect x="309.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 00:00 UTC · created 40,990 · verified 177"/>
+<rect x="332.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 01:00 UTC · created 41,248 · verified 210"/>
+<rect x="355.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 02:00 UTC · created 41,835 · verified 185"/>
+<rect x="377.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 03:00 UTC · created 41,980 · verified 164"/>
+<rect x="400.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 04:00 UTC · created 41,064 · verified 233"/>
+</svg></div>
+<div class="kcard"><h3>Microsoft - Identity - Account Signup - Production - Key 2<span class="tag ongoing">ongoing</span><span class="tag">partly blocked</span></h3><div class="kstats">Microsoft - Identity · <code>B7D8911C-5CC8-A9A3-35B0-554ACEE604DA</code></div><div class="kstats">baseline 618/day · window 960/day · peak 2.2k (3×)</div><div class="kstats">window verified: <b>1,253 of 3,842 (33%)</b> · last 24h: <b>4.9k</b> · last 6h: 538/h vs baseline 25/h</div><svg viewBox="0 0 470 200" class="chart" role="img" aria-labelledby="pp2-t">
+<title id="pp2-t">Sessions created vs verified per day</title>
+<rect x="263.1" y="18" width="148.9" height="156" class="win"/>
+<line x1="48" x2="412" y1="174.0" y2="174.0" class="grid"/>
+<text x="42" y="178.0" class="axis" text-anchor="end">0</text>
+<line x1="48" x2="412" y1="106.2" y2="106.2" class="grid"/>
+<text x="42" y="110.2" class="axis" text-anchor="end">1.5k</text>
+<line x1="48" x2="412" y1="38.3" y2="38.3" class="grid"/>
+<text x="42" y="42.3" class="axis" text-anchor="end">3.1k</text>
+<text x="81.1" y="192" class="axis" text-anchor="middle">11-27</text>
+<text x="147.3" y="192" class="axis" text-anchor="middle">11-29</text>
+<text x="213.5" y="192" class="axis" text-anchor="middle">12-01</text>
+<text x="279.6" y="192" class="axis" text-anchor="middle">12-03</text>
+<text x="345.8" y="192" class="axis" text-anchor="middle">12-05</text>
+<text x="412.0" y="192" class="axis" text-anchor="middle">12-07</text>
+<line x1="48" x2="412" y1="146.8" y2="146.8" class="baseline"/>
+<text x="52" y="142.8" class="axis">baseline avg 618</text>
+<polyline points="48.0,137.6 81.1,144.3 114.2,149.6 147.3,149.0 180.4,148.1 213.5,149.2 246.5,150.0 279.6,153.5 312.7,145.9 345.8,148.9 378.9,79.1" class="line s1"/>
+<polyline points="378.9,79.1 412.0,38.3" class="line s1 partial"/>
+<circle cx="48.0" cy="137.6" r="3.5" class="dot s1"/>
+<circle cx="81.1" cy="144.3" r="3.5" class="dot s1"/>
+<circle cx="114.2" cy="149.6" r="3.5" class="dot s1"/>
+<circle cx="147.3" cy="149.0" r="3.5" class="dot s1"/>
+<circle cx="180.4" cy="148.1" r="3.5" class="dot s1"/>
+<circle cx="213.5" cy="149.2" r="3.5" class="dot s1"/>
+<circle cx="246.5" cy="150.0" r="3.5" class="dot s1"/>
+<circle cx="279.6" cy="153.5" r="3.5" class="dot s1"/>
+<circle cx="312.7" cy="145.9" r="3.5" class="dot s1"/>
+<circle cx="345.8" cy="148.9" r="3.5" class="dot s1"/>
+<circle cx="378.9" cy="79.1" r="3.5" class="dot s1"/>
+<circle cx="412.0" cy="38.3" r="3.5" class="dot s1 hollow"/>
+<polyline points="48.0,161.8 81.1,165.5 114.2,163.6 147.3,165.4 180.4,161.4 213.5,162.2 246.5,162.5 279.6,165.4 312.7,164.6 345.8,163.2 378.9,147.9" class="line s2"/>
+<polyline points="378.9,147.9 412.0,150.1" class="line s2 partial"/>
+<circle cx="48.0" cy="161.8" r="3.5" class="dot s2"/>
+<circle cx="81.1" cy="165.5" r="3.5" class="dot s2"/>
+<circle cx="114.2" cy="163.6" r="3.5" class="dot s2"/>
+<circle cx="147.3" cy="165.4" r="3.5" class="dot s2"/>
+<circle cx="180.4" cy="161.4" r="3.5" class="dot s2"/>
+<circle cx="213.5" cy="162.2" r="3.5" class="dot s2"/>
+<circle cx="246.5" cy="162.5" r="3.5" class="dot s2"/>
+<circle cx="279.6" cy="165.4" r="3.5" class="dot s2"/>
+<circle cx="312.7" cy="164.6" r="3.5" class="dot s2"/>
+<circle cx="345.8" cy="163.2" r="3.5" class="dot s2"/>
+<circle cx="378.9" cy="147.9" r="3.5" class="dot s2"/>
+<circle cx="412.0" cy="150.1" r="3.5" class="dot s2 hollow"/>
+<text x="412.0" y="28" class="axis" text-anchor="middle">so far</text>
+<text x="418.0" y="42.3" class="axis">created</text>
+<text x="418.0" y="154.1" class="axis">verified</text>
+<rect x="31.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-26 · created 829 · verified 278 (34%)"/>
+<rect x="64.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-27 · created 676 · verified 194 (29%)"/>
+<rect x="97.6" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-28 · created 555 · verified 237 (43%)"/>
+<rect x="130.7" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-29 · created 569 · verified 196 (34%)"/>
+<rect x="163.8" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-30 · created 589 · verified 287 (49%)"/>
+<rect x="196.9" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-01 · created 565 · verified 269 (48%)"/>
+<rect x="230.0" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-02 · created 547 · verified 263 (48%)"/>
+<rect x="263.1" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-03 · created 468 · verified 196 (42%)"/>
+<rect x="296.2" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-04 · created 640 · verified 215 (34%)"/>
+<rect x="329.3" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-05 · created 572 · verified 247 (43%)"/>
+<rect x="362.4" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-06 · created 2,162 · verified 595 (28%)"/>
+<rect x="395.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-07 so far, to 05:59 UTC · created 3,090 · verified 545 (18%)"/>
+</svg><div class="sub">Hourly, 2026-12-06 00 → 2026-12-07 04 UTC (dashed = baseline hourly rate)</div><svg viewBox="0 0 470 150" class="chart" role="img" aria-labelledby="ph2-t">
+<title id="ph2-t">Hourly sessions created vs verified</title>
+<line x1="48" x2="412" y1="126.0" y2="126.0" class="grid"/>
+<text x="42" y="130.0" class="axis" text-anchor="end">0</text>
+<line x1="48" x2="412" y1="77.3" y2="77.3" class="grid"/>
+<text x="42" y="81.3" class="axis" text-anchor="end">1k</text>
+<line x1="48" x2="412" y1="28.6" y2="28.6" class="grid"/>
+<text x="42" y="32.6" class="axis" text-anchor="end">2.1k</text>
+<line x1="48.0" x2="48.0" y1="14" y2="126" class="grid"/>
+<text x="48.0" y="144" class="axis" text-anchor="middle">12-06</text>
+<line x1="321.0" x2="321.0" y1="14" y2="126" class="grid"/>
+<text x="321.0" y="144" class="axis" text-anchor="middle">12-07</text>
+<line x1="48" x2="412" y1="124.8" y2="124.8" class="baseline"/>
+<polyline points="48.0,125.5 70.8,126.0 93.5,124.8 116.2,124.9 139.0,124.8 161.8,124.7 184.5,125.2 207.2,124.9 230.0,124.4 252.8,124.7 275.5,124.7 298.2,118.3 321.0,28.6 343.8,83.3 366.5,124.3 389.2,124.7 412.0,125.0" class="line s1"/>
+<polyline points="48.0,125.6 70.8,126.0 93.5,125.2 116.2,125.4 139.0,125.4 161.8,125.1 184.5,125.7 207.2,125.7 230.0,125.7 252.8,125.6 275.5,125.7 298.2,124.6 321.0,109.4 343.8,118.9 366.5,125.2 389.2,125.6 412.0,125.7" class="line s2"/>
+<text x="418.0" y="129.0" class="axis">created</text>
+<text x="418.0" y="141.0" class="axis">verified</text>
+<rect x="36.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 00:00 UTC · created 11 · verified 9"/>
+<rect x="59.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 01:00 UTC · created 0 · verified 0"/>
+<rect x="82.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 02:00 UTC · created 25 · verified 17"/>
+<rect x="104.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 03:00 UTC · created 24 · verified 13"/>
+<rect x="127.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 04:00 UTC · created 26 · verified 12"/>
+<rect x="150.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 05:00 UTC · created 27 · verified 19"/>
+<rect x="173.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 06:00 UTC · created 16 · verified 6"/>
+<rect x="195.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 07:00 UTC · created 24 · verified 7"/>
+<rect x="218.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 08:00 UTC · created 34 · verified 7"/>
+<rect x="241.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 09:00 UTC · created 28 · verified 9"/>
+<rect x="264.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 10:00 UTC · created 27 · verified 6"/>
+<rect x="286.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 11:00 UTC · created 163 · verified 30"/>
+<rect x="309.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 00:00 UTC · created 2,073 · verified 354"/>
+<rect x="332.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 01:00 UTC · created 909 · verified 151"/>
+<rect x="355.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 02:00 UTC · created 37 · verified 16"/>
+<rect x="377.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 03:00 UTC · created 28 · verified 8"/>
+<rect x="400.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 04:00 UTC · created 22 · verified 7"/>
+</svg></div>
+<div class="kcard"><h3>Adobe - Commerce - Production - Key 3<span class="tag ongoing">ongoing</span><span class="tag">mostly blocked</span></h3><div class="kstats">Adobe · <code>AD73B601-F0A9-459E-B619-838E01BA7EDB</code></div><div class="kstats">baseline 6.7k/day · window 19.8k/day · peak 20.2k (3×)</div><div class="kstats">window verified: <b>45 of 79,156 (0%)</b> · last 24h: <b>23k</b> · last 6h: 791/h vs baseline 280/h</div><svg viewBox="0 0 470 200" class="chart" role="img" aria-labelledby="pp3-t">
+<title id="pp3-t">Sessions created vs verified per day</title>
+<rect x="263.1" y="18" width="148.9" height="156" class="win"/>
+<line x1="48" x2="412" y1="174.0" y2="174.0" class="grid"/>
+<text x="42" y="178.0" class="axis" text-anchor="end">0</text>
+<line x1="48" x2="412" y1="106.2" y2="106.2" class="grid"/>
+<text x="42" y="110.2" class="axis" text-anchor="end">10.1k</text>
+<line x1="48" x2="412" y1="38.3" y2="38.3" class="grid"/>
+<text x="42" y="42.3" class="axis" text-anchor="end">20.2k</text>
+<text x="81.1" y="192" class="axis" text-anchor="middle">11-27</text>
+<text x="147.3" y="192" class="axis" text-anchor="middle">11-29</text>
+<text x="213.5" y="192" class="axis" text-anchor="middle">12-01</text>
+<text x="279.6" y="192" class="axis" text-anchor="middle">12-03</text>
+<text x="345.8" y="192" class="axis" text-anchor="middle">12-05</text>
+<text x="412.0" y="192" class="axis" text-anchor="middle">12-07</text>
+<line x1="48" x2="412" y1="128.8" y2="128.8" class="baseline"/>
+<text x="52" y="124.8" class="axis">baseline avg 6.7k</text>
+<polyline points="48.0,162.0 81.1,164.0 114.2,170.1 147.3,170.9 180.4,153.6 213.5,40.8 246.5,40.4 279.6,38.3 312.7,40.5 345.8,43.6 378.9,43.3" class="line s1"/>
+<polyline points="378.9,43.3 412.0,143.2" class="line s1 partial"/>
+<circle cx="48.0" cy="162.0" r="3.5" class="dot s1"/>
+<circle cx="81.1" cy="164.0" r="3.5" class="dot s1"/>
+<circle cx="114.2" cy="170.1" r="3.5" class="dot s1"/>
+<circle cx="147.3" cy="170.9" r="3.5" class="dot s1"/>
+<circle cx="180.4" cy="153.6" r="3.5" class="dot s1"/>
+<circle cx="213.5" cy="40.8" r="3.5" class="dot s1"/>
+<circle cx="246.5" cy="40.4" r="3.5" class="dot s1"/>
+<circle cx="279.6" cy="38.3" r="3.5" class="dot s1"/>
+<circle cx="312.7" cy="40.5" r="3.5" class="dot s1"/>
+<circle cx="345.8" cy="43.6" r="3.5" class="dot s1"/>
+<circle cx="378.9" cy="43.3" r="3.5" class="dot s1"/>
+<circle cx="412.0" cy="143.2" r="3.5" class="dot s1 hollow"/>
+<polyline points="48.0,168.8 81.1,171.1 114.2,173.9 147.3,174.0 180.4,174.0 213.5,173.9 246.5,173.9 279.6,173.9 312.7,173.9 345.8,173.9 378.9,173.9" class="line s2"/>
+<polyline points="378.9,173.9 412.0,174.0" class="line s2 partial"/>
+<circle cx="48.0" cy="168.8" r="3.5" class="dot s2"/>
+<circle cx="81.1" cy="171.1" r="3.5" class="dot s2"/>
+<circle cx="114.2" cy="173.9" r="3.5" class="dot s2"/>
+<circle cx="147.3" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="180.4" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="213.5" cy="173.9" r="3.5" class="dot s2"/>
+<circle cx="246.5" cy="173.9" r="3.5" class="dot s2"/>
+<circle cx="279.6" cy="173.9" r="3.5" class="dot s2"/>
+<circle cx="312.7" cy="173.9" r="3.5" class="dot s2"/>
+<circle cx="345.8" cy="173.9" r="3.5" class="dot s2"/>
+<circle cx="378.9" cy="173.9" r="3.5" class="dot s2"/>
+<circle cx="412.0" cy="174.0" r="3.5" class="dot s2 hollow"/>
+<text x="412.0" y="28" class="axis" text-anchor="middle">so far</text>
+<text x="418.0" y="147.2" class="axis">created</text>
+<text x="418.0" y="178.0" class="axis">verified</text>
+<rect x="31.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-26 · created 1,791 · verified 775 (43%)"/>
+<rect x="64.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-27 · created 1,491 · verified 433 (29%)"/>
+<rect x="97.6" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-28 · created 576 · verified 18 (3%)"/>
+<rect x="130.7" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-29 · created 464 · verified 4 (1%)"/>
+<rect x="163.8" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-30 · created 3,050 · verified 5 (0%)"/>
+<rect x="196.9" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-01 · created 19,882 · verified 10 (0%)"/>
+<rect x="230.0" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-02 · created 19,940 · verified 8 (0%)"/>
+<rect x="263.1" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-03 · created 20,249 · verified 19 (0%)"/>
+<rect x="296.2" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-04 · created 19,934 · verified 10 (0%)"/>
+<rect x="329.3" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-05 · created 19,461 · verified 8 (0%)"/>
+<rect x="362.4" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-06 · created 19,512 · verified 8 (0%)"/>
+<rect x="395.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-07 so far, to 05:59 UTC · created 4,597 · verified 2 (0%)"/>
+</svg><div class="sub">Hourly, 2026-12-06 00 → 2026-12-07 04 UTC (dashed = baseline hourly rate)</div><svg viewBox="0 0 470 150" class="chart" role="img" aria-labelledby="ph3-t">
+<title id="ph3-t">Hourly sessions created vs verified</title>
+<line x1="48" x2="412" y1="126.0" y2="126.0" class="grid"/>
+<text x="42" y="130.0" class="axis" text-anchor="end">0</text>
+<line x1="48" x2="412" y1="77.3" y2="77.3" class="grid"/>
+<text x="42" y="81.3" class="axis" text-anchor="end">1.5k</text>
+<line x1="48" x2="412" y1="28.6" y2="28.6" class="grid"/>
+<text x="42" y="32.6" class="axis" text-anchor="end">2.9k</text>
+<line x1="48.0" x2="48.0" y1="14" y2="126" class="grid"/>
+<text x="48.0" y="144" class="axis" text-anchor="middle">12-06</text>
+<line x1="321.0" x2="321.0" y1="14" y2="126" class="grid"/>
+<text x="321.0" y="144" class="axis" text-anchor="middle">12-07</text>
+<line x1="48" x2="412" y1="116.7" y2="116.7" class="baseline"/>
+<polyline points="48.0,108.3 70.8,86.2 93.5,92.5 116.2,120.1 139.0,119.9 161.8,77.7 184.5,77.7 207.2,61.8 230.0,28.6 252.8,103.4 275.5,126.0 298.2,71.8 321.0,108.9 343.8,88.0 366.5,91.2 389.2,119.1 412.0,119.2" class="line s1"/>
+<polyline points="48.0,126.0 70.8,126.0 93.5,126.0 116.2,126.0 139.0,126.0 161.8,126.0 184.5,126.0 207.2,126.0 230.0,126.0 252.8,126.0 275.5,126.0 298.2,126.0 321.0,126.0 343.8,126.0 366.5,126.0 389.2,125.9 412.0,126.0" class="line s2"/>
+<text x="418.0" y="123.2" class="axis">created</text>
+<text x="418.0" y="135.2" class="axis">verified</text>
+<rect x="36.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 00:00 UTC · created 531 · verified 0"/>
+<rect x="59.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 01:00 UTC · created 1,196 · verified 1"/>
+<rect x="82.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 02:00 UTC · created 1,009 · verified 1"/>
+<rect x="104.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 03:00 UTC · created 176 · verified 1"/>
+<rect x="127.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 04:00 UTC · created 183 · verified 1"/>
+<rect x="150.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 05:00 UTC · created 1,452 · verified 1"/>
+<rect x="173.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 06:00 UTC · created 1,454 · verified 0"/>
+<rect x="195.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 07:00 UTC · created 1,931 · verified 0"/>
+<rect x="218.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 08:00 UTC · created 2,930 · verified 0"/>
+<rect x="241.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 09:00 UTC · created 680 · verified 0"/>
+<rect x="264.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 10:00 UTC · created 0 · verified 0"/>
+<rect x="286.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 11:00 UTC · created 1,631 · verified 0"/>
+<rect x="309.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 00:00 UTC · created 513 · verified 0"/>
+<rect x="332.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 01:00 UTC · created 1,144 · verified 0"/>
+<rect x="355.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 02:00 UTC · created 1,048 · verified 0"/>
+<rect x="377.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 03:00 UTC · created 209 · verified 2"/>
+<rect x="400.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 04:00 UTC · created 205 · verified 0"/>
+</svg></div>
+<div class="kcard"><h3>Olo - Payments - Production - Key 3<span class="tag subsided">subsided</span><span class="tag">partly blocked</span></h3><div class="kstats">Olo · <code>F82162A1-2E05-485A-BD5E-C4DF6F7486FC</code></div><div class="kstats">baseline 14/day · window 938/day · peak 3.3k (226×)</div><div class="kstats">window verified: <b>2,006 of 3,755 (53%)</b> · last 24h: <b>1</b> · last 6h: 0/h vs baseline 0/h</div><svg viewBox="0 0 470 200" class="chart" role="img" aria-labelledby="pp4-t">
+<title id="pp4-t">Sessions created vs verified per day</title>
+<rect x="263.1" y="18" width="148.9" height="156" class="win"/>
+<line x1="48" x2="412" y1="174.0" y2="174.0" class="grid"/>
+<text x="42" y="178.0" class="axis" text-anchor="end">0</text>
+<line x1="48" x2="412" y1="106.2" y2="106.2" class="grid"/>
+<text x="42" y="110.2" class="axis" text-anchor="end">1.6k</text>
+<line x1="48" x2="412" y1="38.3" y2="38.3" class="grid"/>
+<text x="42" y="42.3" class="axis" text-anchor="end">3.3k</text>
+<text x="81.1" y="192" class="axis" text-anchor="middle">11-27</text>
+<text x="147.3" y="192" class="axis" text-anchor="middle">11-29</text>
+<text x="213.5" y="192" class="axis" text-anchor="middle">12-01</text>
+<text x="279.6" y="192" class="axis" text-anchor="middle">12-03</text>
+<text x="345.8" y="192" class="axis" text-anchor="middle">12-05</text>
+<text x="412.0" y="192" class="axis" text-anchor="middle">12-07</text>
+<line x1="48" x2="412" y1="173.4" y2="173.4" class="baseline"/>
+<text x="52" y="169.4" class="axis">baseline avg 14</text>
+<polyline points="48.0,174.0 81.1,174.0 114.2,173.8 147.3,174.0 180.4,174.0 213.5,174.0 246.5,170.1 279.6,38.3 312.7,155.4 345.8,174.0 378.9,173.9" class="line s1"/>
+<polyline points="378.9,173.9 412.0,174.0" class="line s1 partial"/>
+<circle cx="48.0" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="81.1" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="114.2" cy="173.8" r="3.5" class="dot s1"/>
+<circle cx="147.3" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="180.4" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="213.5" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="246.5" cy="170.1" r="3.5" class="dot s1"/>
+<circle cx="279.6" cy="38.3" r="3.5" class="dot s1"/>
+<circle cx="312.7" cy="155.4" r="3.5" class="dot s1"/>
+<circle cx="345.8" cy="174.0" r="3.5" class="dot s1"/>
+<circle cx="378.9" cy="173.9" r="3.5" class="dot s1"/>
+<circle cx="412.0" cy="174.0" r="3.5" class="dot s1 hollow"/>
+<polyline points="48.0,174.0 81.1,174.0 114.2,173.8 147.3,174.0 180.4,174.0 213.5,174.0 246.5,170.9 279.6,91.7 312.7,173.9 345.8,174.0 378.9,173.9" class="line s2"/>
+<polyline points="378.9,173.9 412.0,174.0" class="line s2 partial"/>
+<circle cx="48.0" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="81.1" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="114.2" cy="173.8" r="3.5" class="dot s2"/>
+<circle cx="147.3" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="180.4" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="213.5" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="246.5" cy="170.9" r="3.5" class="dot s2"/>
+<circle cx="279.6" cy="91.7" r="3.5" class="dot s2"/>
+<circle cx="312.7" cy="173.9" r="3.5" class="dot s2"/>
+<circle cx="345.8" cy="174.0" r="3.5" class="dot s2"/>
+<circle cx="378.9" cy="173.9" r="3.5" class="dot s2"/>
+<circle cx="412.0" cy="174.0" r="3.5" class="dot s2 hollow"/>
+<text x="412.0" y="28" class="axis" text-anchor="middle">so far</text>
+<text x="418.0" y="178.0" class="axis">created</text>
+<text x="418.0" y="190.0" class="axis">verified</text>
+<rect x="31.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-26 · created 0 · verified 0 (–)"/>
+<rect x="64.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-27 · created 0 · verified 0 (–)"/>
+<rect x="97.6" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-28 · created 5 · verified 5 (100%)"/>
+<rect x="130.7" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-29 · created 1 · verified 1 (100%)"/>
+<rect x="163.8" y="18" width="33.1" height="156" class="hit" data-tip="2026-11-30 · created 1 · verified 1 (100%)"/>
+<rect x="196.9" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-01 · created 0 · verified 0 (–)"/>
+<rect x="230.0" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-02 · created 95 · verified 76 (80%)"/>
+<rect x="263.1" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-03 · created 3,300 · verified 2,002 (61%)"/>
+<rect x="296.2" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-04 · created 453 · verified 2 (0%)"/>
+<rect x="329.3" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-05 · created 0 · verified 0 (–)"/>
+<rect x="362.4" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-06 · created 2 · verified 2 (100%)"/>
+<rect x="395.5" y="18" width="33.1" height="156" class="hit" data-tip="2026-12-07 so far, to 05:59 UTC · created 1 · verified 1 (100%)"/>
+</svg><div class="sub">Hourly, 2026-12-06 00 → 2026-12-07 04 UTC (dashed = baseline hourly rate)</div><svg viewBox="0 0 470 150" class="chart" role="img" aria-labelledby="ph4-t">
+<title id="ph4-t">Hourly sessions created vs verified</title>
+<line x1="48" x2="412" y1="126.0" y2="126.0" class="grid"/>
+<text x="42" y="130.0" class="axis" text-anchor="end">0</text>
+<line x1="48" x2="412" y1="77.3" y2="77.3" class="grid"/>
+<text x="42" y="81.3" class="axis" text-anchor="end">0</text>
+<line x1="48" x2="412" y1="28.6" y2="28.6" class="grid"/>
+<text x="42" y="32.6" class="axis" text-anchor="end">1</text>
+<line x1="48.0" x2="48.0" y1="14" y2="126" class="grid"/>
+<text x="48.0" y="144" class="axis" text-anchor="middle">12-06</text>
+<line x1="321.0" x2="321.0" y1="14" y2="126" class="grid"/>
+<text x="321.0" y="144" class="axis" text-anchor="middle">12-07</text>
+<line x1="48" x2="412" y1="66.9" y2="66.9" class="baseline"/>
+<polyline points="48.0,126.0 70.8,126.0 93.5,126.0 116.2,126.0 139.0,126.0 161.8,126.0 184.5,126.0 207.2,126.0 230.0,126.0 252.8,126.0 275.5,126.0 298.2,126.0 321.0,28.6 343.8,126.0 366.5,126.0 389.2,126.0 412.0,126.0" class="line s1"/>
+<polyline points="48.0,126.0 70.8,126.0 93.5,126.0 116.2,126.0 139.0,126.0 161.8,126.0 184.5,126.0 207.2,126.0 230.0,126.0 252.8,126.0 275.5,126.0 298.2,126.0 321.0,28.6 343.8,126.0 366.5,126.0 389.2,126.0 412.0,126.0" class="line s2"/>
+<text x="418.0" y="130.0" class="axis">created</text>
+<text x="418.0" y="142.0" class="axis">verified</text>
+<rect x="36.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 00:00 UTC · created 0 · verified 0"/>
+<rect x="59.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 01:00 UTC · created 0 · verified 0"/>
+<rect x="82.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 02:00 UTC · created 0 · verified 0"/>
+<rect x="104.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 03:00 UTC · created 0 · verified 0"/>
+<rect x="127.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 04:00 UTC · created 0 · verified 0"/>
+<rect x="150.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 05:00 UTC · created 0 · verified 0"/>
+<rect x="173.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 06:00 UTC · created 0 · verified 0"/>
+<rect x="195.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 07:00 UTC · created 0 · verified 0"/>
+<rect x="218.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 08:00 UTC · created 0 · verified 0"/>
+<rect x="241.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 09:00 UTC · created 0 · verified 0"/>
+<rect x="264.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 10:00 UTC · created 0 · verified 0"/>
+<rect x="286.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-06 11:00 UTC · created 0 · verified 0"/>
+<rect x="309.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 00:00 UTC · created 1 · verified 1"/>
+<rect x="332.4" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 01:00 UTC · created 0 · verified 0"/>
+<rect x="355.1" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 02:00 UTC · created 0 · verified 0"/>
+<rect x="377.9" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 03:00 UTC · created 0 · verified 0"/>
+<rect x="400.6" y="14" width="22.8" height="112" class="hit" data-tip="2026-12-07 04:00 UTC · created 0 · verified 0"/>
+</svg></div>
+</div>
+<div id="tip"></div><script>
+const tip=document.getElementById('tip');
+document.querySelectorAll('[data-tip]').forEach(el=>{
+ el.addEventListener('mousemove',e=>{tip.textContent=el.dataset.tip;tip.style.display='block';tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY+12)+'px'});
+ el.addEventListener('mouseleave',()=>tip.style.display='none')});
+</script></div></body></html>
