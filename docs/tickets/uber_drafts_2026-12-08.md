@@ -23,5 +23,5 @@ Update on Uber SMS Key 1 (Zendesk 147572): a second wave started on Dec 4 that t
 • Real Firefox users on the same JA4 (v159+, ~400–500/hr): 0 hit by either flag.
 • FP proxy (`risk_band_assessments` is_fp; truth tables are still down, ESM-7238): 0 of 16,209 FP sessions matched, across Nov 15, Dec 6 and Dec 7 sample hours.
 
-*Next:* if verified climbs again on flag 1, attach pressure to it. It doesn't depend on the Firefox UA version; the version filter only excludes real users.
+*Next:* if verified climbs again on flag 1, attach pressure to it. Flag 1 is pinned to Firefox 138/157/158, so if the attacker moves to another version, the version list needs updating.
 ---
