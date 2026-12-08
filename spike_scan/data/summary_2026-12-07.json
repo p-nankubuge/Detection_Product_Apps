@@ -1,0 +1,19 @@
+{
+ "title": "Daily run 2026-12-07 (exact Nov 25 - Dec 6; hourly Dec 6-7; Roblox excluded - churned)",
+ "sections": [
+  {"h": "Uber SMS Key 1 - telltale check (uber3000-h-no-acclang-sus-header-order-ct-before-cl)",
+   "items": [
+    "Prior to the attack (Oct 23 - Nov 24) it fired 0-2.5k/day on bot-like traffic; Oct 17-22 8k-85k/day. Attack days: Nov 28 ~3.4M, Nov 30 ~178M, Dec 1 ~91M, Dec 2-3 ~0, Dec 7 ~27k.",
+    "FP: 20 of 305,974 legit truth labels (0.007%); those checked were spoofed Firefox, so the validated version excludes Firefox. Safe to keep, but it does NOT catch the current wave (Accept-Language is present since Dec 4).",
+    "New wave from Dec 4: Firefox UA on a Chromium TLS stack (JA4 cipher 8daaf6152771). ~1.7M/day Dec 4-6, ~10M on Dec 7. Residential ASNs BR/TR/AR/MX/MA/VN, ~100 sessions/IP, 93% timezone mismatch, null-cache-control-gs + CT-before-CL + canvas-lack-of-init-load.",
+    "Firefox+8daaf alone is NOT safe (1.1% of legit labels; FF159-161 benign, tz mismatch 2-3%). FF158 (27% solve, 210k verified over Dec 6-7) and FF138 (258k verified, all transparent, 100% tz mismatch) are the risky cohorts.",
+    "Validated (not created): uber3000-h-ff-old-chromium-ja4-tz-mismatch = Firefox 138/157/158 + JA4 cipher 8daaf + #INCLUDE country-match-timezone-mismatch-no-vpn. Run a truth-label FP check once the Athena truth view is back before adding pressure."
+   ]},
+  {"h": "Scan",
+   "items": [
+    "Discovery: no new combinations. g-rfc-sec-ch-ua-webgl-device-param-spoofing spiking on 7BA04117, DE24F792, BBCC314C, FAD1C7FA, 32FBE3BC.",
+    "Drops: Pinterest Transparent Key 4 ~0 since Dec 3 (base 13.7k); AppFolio Login ~0 (base 96k); theLott Registration down Dec 6 and in the latest hours. Check with CS whether these are integration changes.",
+    "Caveats: chart counts filled from the exact daily counts (chart queries timed out); hourly data for Dec 6-7 only; Athena truth view broken (INVALID_VIEW)."
+   ]}
+ ]
+}
