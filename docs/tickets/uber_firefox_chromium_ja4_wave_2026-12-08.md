@@ -41,3 +41,16 @@ The truth tables moved to Snowflake and Superset has no grants yet (ESM-7238), s
 ## Earlier evidence
 - Pre-Dec 4, Firefox + 8daaf ran at 10k–1.15M/day and never carried null-cache-control-gs.
 - Firefox + 8daaf alone matched 12 of 1,072 legit truth labels (1.1%; versions 153, 156, 158×2, 159×4, 160×4). Hence the version and timezone limits in TT1.
+
+## Created (Dec 8, by Patricia, ticket DETCORE-4466)
+- 15753540 `uber3000-h-ff-old-chromium-ja4-tz-mismatch-session-setup-the-main-one`: suspicion flag, session setup, created 03:54 UTC
+- 15753931 `ber3000-h-gs-null-cache-control-ff-chromium-ja4`: suspicion flag, game setup, created 04:10 UTC
+- Both definitions match the validated drafts. The names differ from the drafts: a suffix was added to flag 1, and the leading "u" is missing from flag 2.
+
+Live check from `vw_mini_events`, Dec 8 04:10–04:14 UTC:
+- Flag 1 hit 39,069 of 39,069 expected sessions.
+- Flag 2 hit 16,935 of 41,575 expected, still ramping up after creation.
+- No hits outside Firefox 138/157/158, and 0 on Firefox 159+.
+- The event data shows null-cache-control-gs still present on this cohort. The drop seen in session summary from Dec 7 21:00 looks like a summary artefact, not the attacker adding the header.
+
+The Slack reply is saved as a draft in Sebastian's thread.
