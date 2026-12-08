@@ -1,1 +1,52 @@
-{"telltale_name": "uber3000-h-gs-null-cache-control-ff-chromium-ja4", "ticket": "ESM-7212", "telltale_type": "telltale", "life_cycle_management": "M", "manual_life_cycle_details": "Specified TTL - Review after 14 days", "owner_category": "User", "location": "GAME_SETUP", "telltale_active": false, "risk_category": "CUSTOM", "risk_score": 0, "telltale_description": "Uber SMS Key 1, game setup: no Cache-Control header on a canvas game setup (null-cache-control-gs; the Arkose client always sends no-cache) from a Firefox UA on a Chromium TLS stack (JA4 cipher 8daaf6152771). Dec 4+ wave: FF158 with ncc 6.37M sessions over Dec 6-7, 93% tz mismatch. Firefox+8daaf showed no ncc before Dec 4.", "telltale_definition": [{"key": "public_key", "operator": "TS_EQ", "value": "30000F36-CADF-490C-929A-C6A7DD8B33C4", "type": "string"}, {"key": "location", "operator": "TS_EQ", "value": "game_setup", "type": "string"}, {"operator": "#INCLUDE", "value": "null-cache-control-gs"}, {"key": "browser_name", "operator": "TS_IN", "value": ["Firefox"], "type": "list[string]"}, {"key": "cdn__ja4_hash", "operator": "TS_REGEX", "value": "/^[^_]+_8daaf6152771_/", "type": "string"}], "_validated": {"valid": true, "errors": [], "date": "2026-12-08"}}
+{
+ "telltale_name": "uber3000-h-gs-null-cache-control-ff-chromium-ja4",
+ "ticket": "ESM-7212",
+ "telltale_type": "suspicion_flags",
+ "life_cycle_management": "M",
+ "manual_life_cycle_details": "Specified TTL - Review after 14 days",
+ "owner_category": "User",
+ "location": "GAME_SETUP",
+ "telltale_active": true,
+ "risk_category": "CUSTOM",
+ "risk_score": 0,
+ "telltale_description": "Uber SMS Key 1, game setup: no Cache-Control header on a canvas game setup (null-cache-control-gs; the Arkose client always sends no-cache) from a Firefox UA on a Chromium TLS stack (JA4 cipher 8daaf6152771). Dec 4+ wave: FF158 with ncc 6.37M sessions over Dec 6-7, 93% tz mismatch. Firefox+8daaf showed no ncc before Dec 4.",
+ "telltale_definition": [
+  {
+   "key": "public_key",
+   "operator": "TS_EQ",
+   "value": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "type": "string"
+  },
+  {
+   "key": "location",
+   "operator": "TS_EQ",
+   "value": "game_setup",
+   "type": "string"
+  },
+  {
+   "operator": "#INCLUDE",
+   "value": "null-cache-control-gs"
+  },
+  {
+   "key": "browser_name",
+   "operator": "TS_IN",
+   "value": [
+    "Firefox"
+   ],
+   "type": "list[string]"
+  },
+  {
+   "key": "cdn__ja4_hash",
+   "operator": "TS_REGEX",
+   "value": "/^[^_]+_8daaf6152771_/",
+   "type": "string"
+  }
+ ],
+ "_validated": {
+  "valid": true,
+  "errors": [],
+  "date": "2026-12-08",
+  "as": "suspicion_flags"
+ },
+ "cohort_category": "Suspicious"
+}
