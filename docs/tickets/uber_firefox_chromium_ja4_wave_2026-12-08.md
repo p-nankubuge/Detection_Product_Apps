@@ -45,7 +45,7 @@ The truth tables moved to Snowflake and Superset has no grants yet (ESM-7238), s
 ## Created (Dec 8, by Patricia, ticket DETCORE-4466)
 - 15753540 `uber3000-h-ff-old-chromium-ja4-tz-mismatch-session-setup-the-main-one`: suspicion flag, session setup, created 03:54 UTC
 - 15753931 `ber3000-h-gs-null-cache-control-ff-chromium-ja4`: suspicion flag, game setup, created 04:10 UTC
-- Both definitions match the validated drafts. The names differ from the drafts: a suffix was added to flag 1, and the leading "u" is missing from flag 2.
+- Both definitions match the validated drafts. Renamed at 04:21–04:23 UTC to `uber3000-h-ff-old-chromium-ja4-tz-mismatch` and `uber3000-h-gs-null-cache-control-ff-chromium-ja4`.
 
 Live check from `vw_mini_events`, Dec 8 04:10–04:14 UTC:
 - Flag 1 hit 39,069 of 39,069 expected sessions.
