@@ -1,5 +1,5 @@
 {
- "title": "Daily run 2026-12-07 (exact Nov 25 - Dec 6; hourly Dec 6-7; Roblox excluded - churned)",
+ "title": "Daily run 2026-12-07 (exact Nov 25 - Dec 6; hourly Dec 6-7 complete; Roblox excluded - churned)",
  "sections": [
   {"h": "Uber SMS Key 1 - telltale check (uber3000-h-no-acclang-sus-header-order-ct-before-cl)",
    "items": [
@@ -13,7 +13,7 @@
    "items": [
     "Discovery: no new combinations. g-rfc-sec-ch-ua-webgl-device-param-spoofing spiking on 7BA04117, DE24F792, BBCC314C, FAD1C7FA, 32FBE3BC.",
     "Drops: Pinterest Transparent Key 4 ~0 since Dec 3 (base 13.7k); AppFolio Login ~0 (base 96k); theLott Registration down Dec 6 and in the latest hours. Check with CS whether these are integration changes.",
-    "Caveats: chart counts filled from the exact daily counts (chart queries timed out); hourly data for Dec 6-7 only; Athena truth view broken (INVALID_VIEW)."
+    "Caveats: chart counts filled from the exact daily counts (chart queries timed out); hourly data for Dec 6-7 only (complete); Athena truth view broken (INVALID_VIEW)."
    ]}
  ]
 }
