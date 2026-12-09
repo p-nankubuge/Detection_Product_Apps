@@ -27,4 +27,4 @@
 - **Feedback loop:** Uber's SMS-cost spikes by hour shared back to us, so we can match them to waves and confirm impact.
 
 ## Ask for the meeting
-Agree the NOW items (pressure and harder challenge tier on flagged traffic) and put server-side verification on Uber's roadmap.
+Agree the NOW items (pressure and harder challenge tier on flagged traffic) and put API SV on Uber's roadmap.
