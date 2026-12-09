@@ -22,7 +22,7 @@
 - Catch slow-ramping waves (the Firefox wave built up over 3 days before it was large).
 
 ## LATER: with Uber
-- **Server-side token verification:** verify each token once before sending the SMS. This stops farmed tokens from being used. It is our strongest lever and has been offered since early 2024.
+- **API SV:** the integration upgrade Uber has been offered since at least January 2024 (Liam: "a way to fully stop these attacks"). Confirm with Liam exactly what it adds over Uber's current token check before presenting it.
 - **Destination signal:** pass the phone number's country/prefix with the session, so risk can reflect premium-rate and high-fraud ranges.
 - **Feedback loop:** Uber's SMS-cost spikes by hour shared back to us, so we can match them to waves and confirm impact.
 
