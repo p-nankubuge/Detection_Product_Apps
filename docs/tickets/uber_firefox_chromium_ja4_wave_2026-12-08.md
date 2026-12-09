@@ -80,3 +80,16 @@ The Slack reply is saved as a draft in Sebastian's thread.
 | 15h | 88,927 | 83,427 | 88,719 |
 
 From 18h, Firefox + 8daaf dropped to about 1.6k sessions an hour.
+
+## Status check, Dec 9 00:50 UTC
+Session summary, Key 1, per hour (FF8 = Firefox + JA4 8daaf; W1 = no-acclang + sus header order + CT before CL, not Firefox):
+
+| Hour | FF8 | FF8 verified | Flag 1 | Flag 2 | W1 | W1 verified |
+|---|---|---|---|---|---|---|
+| Dec 8 16h | 2,744,192 | 627 | 2,435,823 | 2,800 | 5 | 0 |
+| Dec 8 17h | 2,237,928 | 268 | 1,974,106 | 2,688 | 3 | 0 |
+| Dec 8 18h–23h | 1.5–1.8k/hr | 154–195/hr | 619–778/hr | 707–862/hr | 7–19/hr | 0 |
+
+- Both waves are quiet. Live events show Firefox + 8daaf at 151–466 sessions per 15 minutes through Dec 9 00:45.
+- The 16–17h burst (Mode A) was blocked by existing pressure: under 0.03% verified.
+- Zendesk pressure request text: `docs/tickets/uber_zendesk_pressure_request_2026-12-09.md`.
