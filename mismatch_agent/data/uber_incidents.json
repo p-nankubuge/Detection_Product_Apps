@@ -1,0 +1,6 @@
+[
+ {"name": "Direct3D on non-Windows UA wave", "wave_start": "2026-11-21T00:00", "complaint": "2026-11-25T06:56", "ticket": "ZD 145745, ours", "match": ["android UA with Direct3D", "linux UA with Direct3D"]},
+ {"name": "Nov 28 no-Accept-Language wave", "wave_start": "2026-11-28T00:00", "complaint": "2026-11-29T04:12", "ticket": "ZD 146327, customer", "match": ["no Accept-Language", "Content-Type before"]},
+ {"name": "Nov 30 no-Accept-Language wave (13M/hr)", "wave_start": "2026-11-30T00:00", "complaint": "2026-12-01T02:30", "ticket": "ZD 146591, customer", "match": ["no Accept-Language", "Content-Type before"]},
+ {"name": "Dec 4-8 Firefox on Chrome TLS wave", "wave_start": "2026-12-03T00:00", "complaint": "2026-12-07T22:20", "ticket": "ZD 147572, alert", "match": ["8daaf6152771", "firefox sends Content-Type"]}
+]
