@@ -1,0 +1,17 @@
+[
+  {"operator": "#INCLUDE", "value": "g-global-telltales-enabled"},
+  {"key": "location", "operator": "TS_EQ", "value": "session_setup", "type": "string"},
+  {"key": "os", "operator": "TS_NOT_IN", "value": ["iOS", "iPadOS"], "type": "list[string]"},
+  {"key": "cdn__ja4_hash", "operator": "TS_REGEX", "value": "/^t/", "type": "string"},
+  {"operator": "OR", "conditions": [
+    {"operator": "AND", "conditions": [
+      {"key": "browser_name", "operator": "TS_IN", "value": ["Firefox", "Firefox Mobile"], "type": "list[string]"},
+      {"key": "cdn__ja4_hash", "operator": "TS_REGEX", "value": "/_8daaf6152771_/", "type": "string"}]},
+    {"operator": "AND", "conditions": [
+      {"key": "browser_name", "operator": "TS_IN", "value": ["Chrome", "Chrome Mobile", "Microsoft Edge", "Chrome Webview"], "type": "list[string]"},
+      {"key": "cdn__ja4_hash", "operator": "TS_REGEX", "value": "/_5b57614c22b0_/", "type": "string"}]},
+    {"operator": "AND", "conditions": [
+      {"key": "browser_name", "operator": "TS_NOT_IN", "value": ["Safari", "Mobile Safari"], "type": "list[string]"},
+      {"key": "cdn__ja4_hash", "operator": "TS_REGEX", "value": "/_a09f3c656075_/", "type": "string"}]}
+  ]}
+]
