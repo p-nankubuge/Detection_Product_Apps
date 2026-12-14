@@ -1,0 +1,23 @@
+{"title": "Daily run 2026-12-10 (exact Dec 6-9; hourly Dec 9 06h to Dec 10 05h UTC; Roblox excluded - churned)",
+ "sections": [
+  {"h": "Getting through / ongoing", "items": [
+   "Microsoft Identity Account Signup: new burst Dec 9 19-20h UTC on ends_te_dp_spoof (33.3k, 36% verified), single_click_dp_spoof (29k, 31%), dishort300_didict7_hrsig (9.6k, 25%), ct_before_cl_dp_spoof_di_dict3 (3.6k, 26%). Baseline ~0-116/day.",
+   "Adobe ARP FF Key 8: pagebio_ends_cl_tz_novpn_ct_before_cl 74.5k in 24h (baseline 15.8k/day), 23% verified; ends_cl_ct_before_cl_tz_grease 92k, 19%.",
+   "Wells Fargo Login: hrsig_lt_ipintel_med_pagebio 9.8k, 83% verified (Dec 9 pm); dishort300_rfc_cl_secchua 24k, 25% (elevated).",
+   "Uber SMS: dishort300_dp_spoof_ja4_dict1 111.7k in one hour (Dec 9 09h), 62% verified - built on the ja4-dict-1 challenger, so no pressure; pragma_secchua_upcoming_chrome 6.8k, 38%.",
+   "Uber SMS, Safari cipher a09f3c656075 with a non-Safari UA (mismatch card): EG Dec 9, BD and SA Dec 6 - challenges hold, never-challenged sessions get tokens. Flag 15795292 covers it; 0 hits since creation because the waves stopped."]},
+  {"h": "Mitigated or ended", "items": [
+   "Mitigated (0-7% verified): Highlight AI 68-75k, Uber Account Mgmt 37-40k, Uber SMS single_click 79k, Amazon IDS 52k/186k, Tinder PreSMS 28k, Adobe Commerce K3 35k, Suno Registration (new key) 633k+286k on Dec 9.",
+   "Ended: Adobe Sign-in K5 burst (70-75k/h, 88-91% verified, real users) ended Dec 9 21h; Uber SMS ends_te_dp_spoof 1.98M Dec 8 12-18h at 1.5% verified."]},
+  {"h": "2 new candidate combinations - both HOLD", "items": [
+   "ipvel_st4x_lt4x_ipintel_med (7 keys, share 0.56) and ipvel_st4x_lt4x_tz_novpn (8 keys, share 0.51): same IP-velocity family as the hosting combos already on hold; DoorDash ATM PoV 91% and Adobe Sign-in 100% verified on them. Validated, not created."]},
+  {"h": "Traffic drops (not attacks)", "items": [
+   "AppFolio Login Key 1 ~0/day since Dec 3 (median 66.7k). theLott Registration 2.3-2.6k/day vs 6.8k. Olo Network Key 5 low in the last 6h.",
+   "Uber SMS total 13.0M on Dec 9 vs 27.9M / 29.7M on Dec 7-8 (46%, just above the 40% drop line)."]},
+  {"h": "NEW check - claimed vs real (mismatch, from the Uber SMS work)", "items": [
+   "Browser the session claims vs its TLS cipher set, WebGL GPU and headers, across the largest keys + Uber SMS: 20 episodes on 7 keys, 6 to act on or watch (see the card below).",
+   "Proposed global flag g-thr-desktop-ua-tls-cipher-mismatch (validated, not created): ~0.5% of production traffic, ~70% verified.",
+   "Caution for this pack: Content-Type-before-Content-Length is normal for 99% of Firefox and 97% of Safari. Several tracked combos include the susp-rfc-violation ...content-type-before-content-length flag; where they show high verified rates (e.g. Adobe Sign-in K5 88%), treat as likely real users."]},
+  {"h": "Data notes", "items": [
+   "Hourly charts have a gap Dec 8 00h - Dec 9 05h; small key x combo pairs were dropped from hourly slices and read as 'subsided'. Discovery used a 0.3% sample (1% timed out). New candidates have no baseline yet, so their 'ongoing' status is not meaningful."]}
+ ]}

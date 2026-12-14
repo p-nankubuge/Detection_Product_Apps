@@ -13,7 +13,7 @@
     "country-match-timezone-mismatch-no-vpn"
    ],
    "action": "keep live + review action",
-   "action_detail": "Weekend, Oct 16-18: NOT mitigated. Adobe ARP grew to 959k (Oct 16), 1.42M (Oct 17) and 902k (Oct 18), with 59-75% verified. The TT fires, but most of the traffic still gets through. It peaked at 168k/h on Oct 18 12:00 UTC (83% verified) and was down to ~3-4k/h by midnight. This is the top ask: change the action on this key. New keys: WBD Account Lookup (Key 20) 435k on Oct 18 (23% verified; bursts at 06h, 08-09h and 18-20h with a 188k/h peak). WBD Login (Key 8) 203k on Oct 18 (39% verified; 40k/h at 18h and 54k/h at 21-22h). Olo Payments 10k (5% verified, still running). Roblox Signup is steady at ~40k/day."
+   "action_detail": "2026-12-10 run: ongoing (last 24h to Dec 10 04:00) on Adobe ARP FF Key 8 74.5k at 23% verified (base 15.8k/day), Highlight AI Chat Prompt 68k at 0% (mitigated), Uber Account Mgmt 37.5k at 6%. Amazon IDS 85-194k per half-day Dec 8-9 at 7-14% verified. FP-risk >=30% verified: Olo Payments K3 (4%, 75% ver), GitLab Sign Up (4%, 57%), MS Outlook K1 (10.7%, 30%), MS Identity Signup (0.8%, 71%), Adobe ARP FF (1.4%, 35%). Weekend, Oct 16-18: NOT mitigated. Adobe ARP grew to 959k (Oct 16), 1.42M (Oct 17) and 902k (Oct 18), with 59-75% verified. The TT fires, but most of the traffic still gets through. It peaked at 168k/h on Oct 18 12:00 UTC (83% verified) and was down to ~3-4k/h by midnight. This is the top ask: change the action on this key. New keys: WBD Account Lookup (Key 20) 435k on Oct 18 (23% verified; bursts at 06h, 08-09h and 18-20h with a 188k/h peak). WBD Login (Key 8) 203k on Oct 18 (39% verified; 40k/h at 18h and 54k/h at 21-22h). Olo Payments 10k (5% verified, still running). Roblox Signup is steady at ~40k/day."
   },
   {
    "id": "ends_cl_ct_before_cl_tz_grease",
@@ -27,8 +27,8 @@
     "client-hints-has-not-a-brand-grease"
    ],
    "draft": "telltales/g-cdn-ends-cl-rfc-ct-before-cl-tz-mismatch-grease.json",
-   "action": "keep live + add pressure",
-   "action_detail": "LIVE since 2026-10-19 03:2x UTC (Dataswan id 14768610, Suspicious flag, risk 0, no action on its own). Pressure first on Adobe ARP, WBD Account Lookup (Key 20) and WBD Login (Key 8); not on Adobe Sign-in (normal ~400k/day at 97% verified). Tracking continues: watch whether verified share drops on the keys where pressure is added. Weekend before creation: same actor as the live TT, and still ongoing. Adobe ARP 965k / 1.43M / 907k on Oct 16-18 (59-75% verified). New keys on Oct 18: WBD Login (Key 8) 103k (77% verified) and WBD Account Lookup (Key 20) 79k (22% verified). Uber SMS is steady at ~90-110k/day (3-4% verified, so mostly blocked). gtop100 is back at 27k (61% verified). Adobe Sign-in (~400k/day at 97% verified, its normal level) dropped to ~40k/day on Oct 17-18, so exclude that key or watch it.",
+   "action": "keep live (no pressure on Adobe Sign-in)",
+   "action_detail": "2026-12-10 run: Adobe Sign-in Key 5 burst ~70-75k/hour Dec 8-9 at 88-91% verified, ended Dec 9 21:00 UTC (50% of key traffic in window, FP-risk, 88% verified - real users, no pressure there). Ongoing: Adobe ARP FF 92k/24h at 19% (elevated), Highlight AI 75k at 0%, Uber Account Mgmt 40.5k at 6%. LIVE since 2026-10-19 03:2x UTC (Dataswan id 14768610, Suspicious flag, risk 0, no action on its own). Pressure first on Adobe ARP, WBD Account Lookup (Key 20) and WBD Login (Key 8); not on Adobe Sign-in (normal ~400k/day at 97% verified). Tracking continues: watch whether verified share drops on the keys where pressure is added. Weekend before creation: same actor as the live TT, and still ongoing. Adobe ARP 965k / 1.43M / 907k on Oct 16-18 (59-75% verified). New keys on Oct 18: WBD Login (Key 8) 103k (77% verified) and WBD Account Lookup (Key 20) 79k (22% verified). Uber SMS is steady at ~90-110k/day (3-4% verified, so mostly blocked). gtop100 is back at 27k (61% verified). Adobe Sign-in (~400k/day at 97% verified, its normal level) dropped to ~40k/day on Oct 17-18, so exclude that key or watch it.",
    "dataswan_id": 14768610,
    "created": "2026-10-19",
    "ticket": "DETCORE-4466"
@@ -45,7 +45,7 @@
    ],
    "draft": "telltales/g-rfc-ct-before-cl-device-param-spoofing-di-dict3-st-1x.json",
    "action": "keep live + add pressure",
-   "action_detail": "LIVE since 2026-10-19 03:2x UTC (Dataswan id 14768848, Suspicious flag, risk 0, no action on its own). Pressure first on Adobe ARP, Roblox Signup/Login, AT&T SDK Android and Olo Payments; not on Adobe Sign-in (99% verified, likely benign). Tracking continues: watch whether verified share drops on the keys where pressure is added. Weekend before creation: Adobe ARP came back to its highest level yet, 251k on Oct 18 (74% verified; 103k/h at 12h). New key: AT&T Consumer SDK Android, 30k on Oct 18 at 0% verified (a 2-hour burst at 09-10h UTC). Roblox Signup 115k on Oct 16 (0% verified), then ~35-45k/day. Wells Fargo Login is steady at 13-31k/day (~73% verified, getting through). Olo Payments is new from Oct 17 (12k on Oct 18, 0% verified, ongoing). Adobe Sign-in 17-20k/day at 99% verified (likely benign).",
+   "action_detail": "2026-12-10 run: only MS Identity Signup 3.6k/24h at 26% verified (from 0). LIVE since 2026-10-19 03:2x UTC (Dataswan id 14768848, Suspicious flag, risk 0, no action on its own). Pressure first on Adobe ARP, Roblox Signup/Login, AT&T SDK Android and Olo Payments; not on Adobe Sign-in (99% verified, likely benign). Tracking continues: watch whether verified share drops on the keys where pressure is added. Weekend before creation: Adobe ARP came back to its highest level yet, 251k on Oct 18 (74% verified; 103k/h at 12h). New key: AT&T Consumer SDK Android, 30k on Oct 18 at 0% verified (a 2-hour burst at 09-10h UTC). Roblox Signup 115k on Oct 16 (0% verified), then ~35-45k/day. Wells Fargo Login is steady at 13-31k/day (~73% verified, getting through). Olo Payments is new from Oct 17 (12k on Oct 18, 0% verified, ongoing). Adobe Sign-in 17-20k/day at 99% verified (likely benign).",
    "dataswan_id": 14768848,
    "created": "2026-10-19",
    "ticket": "DETCORE-4466",
@@ -78,7 +78,7 @@
    ],
    "draft": "telltales/g-cdn-ends-te-device-param-spoofing.json",
    "action": "keep live (pressure scoped)",
-   "action_detail": "LIVE since 2026-10-19 03:2x UTC (Dataswan id 14769092, Suspicious flag, risk 0, no action on its own). Created GLOBAL (flag only); limit any pressure to Roblox Signup and Roblox Game Join. Tracking continues: watch whether verified share drops on the keys where pressure is added. Weekend before creation: Roblox Signup had its biggest wave so far, 209k on Oct 18 (19% verified). It ran 19-39k/h from 08 to 13h and again 6-12k/h from 18 to 23h UTC: its 6th burst since Sep 29. New key: Tinder PreSMS, 19k on Oct 17 and 3.7k on Oct 18, 0% verified. Roblox Game Join is quiet since its Oct 15 burst. Microsoft Signup is fading (2.5k, 0% verified). Scope to Roblox Signup + Game Join first.",
+   "action_detail": "2026-12-10 run: Uber SMS 1.98M Dec 8 12-18h at 1.5% verified, fell to ~1.7k after 18h. NEW: Microsoft Identity Account Signup burst Dec 9 19-20h, 33.3k/24h at 36% verified (base 116/day) - getting through; candidate for scoped pressure on that key. LIVE since 2026-10-19 03:2x UTC (Dataswan id 14769092, Suspicious flag, risk 0, no action on its own). Created GLOBAL (flag only); limit any pressure to Roblox Signup and Roblox Game Join. Tracking continues: watch whether verified share drops on the keys where pressure is added. Weekend before creation: Roblox Signup had its biggest wave so far, 209k on Oct 18 (19% verified). It ran 19-39k/h from 08 to 13h and again 6-12k/h from 18 to 23h UTC: its 6th burst since Sep 29. New key: Tinder PreSMS, 19k on Oct 17 and 3.7k on Oct 18, 0% verified. Roblox Game Join is quiet since its Oct 15 burst. Microsoft Signup is fading (2.5k, 0% verified). Scope to Roblox Signup + Game Join first.",
    "dataswan_id": 14769092,
    "created": "2026-10-19",
    "ticket": "DETCORE-4466"
@@ -94,7 +94,7 @@
    ],
    "draft": "telltales/g-bio-mouse-single-click-device-param-spoofing.json",
    "action": "keep live + add pressure",
-   "action_detail": "LIVE since 2026-10-19 03:2x UTC (Dataswan id 14769203, Suspicious flag, risk 0, no action on its own). Pressure first on Roblox Signup, Roblox Game Join and Roblox Login. Tracking continues: watch whether verified share drops on the keys where pressure is added. Weekend before creation: Roblox Signup's Oct 15 wave (135k) faded to 30k on Oct 16 and 1.8k on Oct 17, then came back at 21k on Oct 18 (20% verified). Uber SMS is back to ~50k/day, but only 4% verified now (was 42% on Oct 15), so it is being stopped. New on Oct 18: Roblox Login 14k (1% verified) and Amazon IDS 11k (18% verified). gtop100 is steady at ~20k (83% verified).",
+   "action_detail": "2026-12-10 run: Uber SMS 661k Dec 8 12-18h (5% ver), now 79k/24h at 7% (elevated); Amazon IDS 51.6k/24h at 4% (ongoing); MS Identity Signup burst Dec 9 19-20h (29k, 31% ver); Adobe Sign Up 5.4k at 64% verified (FP-risk, 63%). LIVE since 2026-10-19 03:2x UTC (Dataswan id 14769203, Suspicious flag, risk 0, no action on its own). Pressure first on Roblox Signup, Roblox Game Join and Roblox Login. Tracking continues: watch whether verified share drops on the keys where pressure is added. Weekend before creation: Roblox Signup's Oct 15 wave (135k) faded to 30k on Oct 16 and 1.8k on Oct 17, then came back at 21k on Oct 18 (20% verified). Uber SMS is back to ~50k/day, but only 4% verified now (was 42% on Oct 15), so it is being stopped. New on Oct 18: Roblox Login 14k (1% verified) and Amazon IDS 11k (18% verified). gtop100 is steady at ~20k (83% verified).",
    "dataswan_id": 14769203,
    "created": "2026-10-19",
    "ticket": "DETCORE-4466"
@@ -112,7 +112,7 @@
    "draft": "telltales/g-di-short-300-pxr1-device-param-spoofing-ja4-dict1.json",
    "history_note": "Daily history before 2026-10-11 for this combination is a 1% sample x100 (estimate); Oct 11 onward is exact.",
    "action": "keep live (no pressure) - replace challenger",
-   "action_detail": "Uses ja4-dict-1-challenger (13957758), which has known issues: do not add pressure on it. Validated replacement on the champion dict-1 flag: telltales/g-di-short-300-pxr1-device-param-spoofing-di-dict1.json (not created). gtop100 cohort on it (Nov 20-23): HTTP/1.1-only non-browser JA4, ~680 sessions/IP, 90% hosting, 83% verified - attack getting through; act on gtop100 via the cohort evidence, not this flag. LIVE since 2026-10-19 03:2x UTC (Dataswan id 14769325, Suspicious flag, risk 0, no action on its own). Created GLOBAL with no Pinterest exclusion; Pinterest stopped matching Oct 16, but do not put pressure on Pinterest Login/Registration. Pressure first on Adobe Commerce and GitLab. Tracking continu",
+   "action_detail": "2026-12-10 run: Uber SMS one-hour burst Dec 9 09:00 UTC: 111.7k created, 69.5k verified (62%) - getting through; nothing since. Still on ja4-dict-1-challenger: no pressure; the champion-dict replacement draft stands. Uses ja4-dict-1-challenger (13957758), which has known issues: do not add pressure on it. Validated replacement on the champion dict-1 flag: telltales/g-di-short-300-pxr1-device-param-spoofing-di-dict1.json (not created). gtop100 cohort on it (Nov 20-23): HTTP/1.1-only non-browser JA4, ~680 sessions/IP, 90% hosting, 83% verified - attack getting through; act on gtop100 via the cohort evidence, not this flag. LIVE since 2026-10-19 03:2x UTC (Dataswan id 14769325, Suspicious flag, risk 0, no action on its own). Created GLOBAL with no Pinterest exclusion; Pinterest stopped matching Oct 16, but do not put pressure on Pinterest Login/Registration. Pressure first on Adobe Commerce and GitLab. Tracking continu",
    "dataswan_id": 14769325,
    "created": "2026-10-19",
    "ticket": "DETCORE-4466"
@@ -130,7 +130,7 @@
    "draft": "telltales/g-di-short-300-pxr1-di-dict7-st-1x-high-risk-sig-st.json",
    "history_note": "Daily history before 2026-10-19 for this combination is a 1% block sample x100 (rough estimate, clumpy); Oct 19 is exact for the charted keys.",
    "action": "keep live (pressure scoped)",
-   "action_detail": "LIVE since 2026-10-20 04:0x UTC (Dataswan id 14795685, Suspicious flag, risk 0, no action on its own). Pressure: Roblox Signup + Roblox Login only. Before creation: Recurs on Roblox Signup (Oct 1, 3, 5-6, 10-11, 15-19) and Roblox Login (Oct 5-6, Oct 12, Oct 18-19). Oct 19: Roblox Signup 93k (0% verified; 24k/h peak at 11h UTC), Roblox Login 9k (0% verified). Already ~0% verified, so it is being stopped. The value is a precise, recurring signal for these 2 keys: create and scope pressure to Roblox Signup + Login.",
+   "action_detail": "2026-12-10 run: MS Identity Signup 9.6k/24h at 25% verified (Dec 9 19-20h burst, base 0). LIVE since 2026-10-20 04:0x UTC (Dataswan id 14795685, Suspicious flag, risk 0, no action on its own). Pressure: Roblox Signup + Roblox Login only. Before creation: Recurs on Roblox Signup (Oct 1, 3, 5-6, 10-11, 15-19) and Roblox Login (Oct 5-6, Oct 12, Oct 18-19). Oct 19: Roblox Signup 93k (0% verified; 24k/h peak at 11h UTC), Roblox Login 9k (0% verified). Already ~0% verified, so it is being stopped. The value is a precise, recurring signal for these 2 keys: create and scope pressure to Roblox Signup + Login.",
    "hourly_keys": [
     "A2A14B1D-1AF3-C791-9BBC-EE33CC7A0A6F",
     "476068BF-9607-4799-B53D-966BE98E2B81",
@@ -159,7 +159,7 @@
    "draft": "telltales/g-rfc-sec-ch-ua-webgl-device-param-spoofing.json",
    "history_note": "Daily history before 2026-10-19 for this combination is a 1% block sample x100 (rough estimate, clumpy); Oct 19 is exact for the charted keys.",
    "action": "keep live + add pressure",
-   "action_detail": "LIVE since 2026-10-20 04:0x UTC (Dataswan id 14795716, Suspicious flag, risk 0, no action on its own). Created GLOBAL with no exclusion: do not put pressure on Adobe Sign-in (~2k/day at 100% verified, benign). Pressure first on Uber SMS (mostly verified in its Oct 9-18 bursts), then Roblox Signup. Before creation: Uber SMS had bursts on Oct 9-11 (peak ~940k/day sampled, 67% verified), Oct 14, and Oct 16-18 (~100-300k/day, 20-70% verified): it gets through. Oct 19: Roblox Signup 186k (1% verified, new), Adobe ARP 60k (41% verified, dropping to ~0% from 17h UTC Oct 19), gtop100 45k/day steady (0% verified), Roblox Game Join 12k, Amazon IDS 8k. Adobe Sign-in matches ~2k/day at 100% verified (benign): exclude it. Pressure first on Uber SMS.",
+   "action_detail": "2026-12-10 run: Tinder PreSMS K3 27.9k/24h at 0% (ongoing, mitigated); Blizzard ROW Support 10.1k at 2%; Adobe ARP FF 28k Dec 9 am at 18%. FP-risk >=30% verified: DoorDash Website (0.8%, 78%), Adobe Sign Up (0.8%, 42%), Match Registration (1.8%, 39%). LIVE since 2026-10-20 04:0x UTC (Dataswan id 14795716, Suspicious flag, risk 0, no action on its own). Created GLOBAL with no exclusion: do not put pressure on Adobe Sign-in (~2k/day at 100% verified, benign). Pressure first on Uber SMS (mostly verified in its Oct 9-18 bursts), then Roblox Signup. Before creation: Uber SMS had bursts on Oct 9-11 (peak ~940k/day sampled, 67% verified), Oct 14, and Oct 16-18 (~100-300k/day, 20-70% verified): it gets through. Oct 19: Roblox Signup 186k (1% verified, new), Adobe ARP 60k (41% verified, dropping to ~0% from 17h UTC Oct 19), gtop100 45k/day steady (0% verified), Roblox Game Join 12k, Amazon IDS 8k. Adobe Sign-in matches ~2k/day at 100% verified (benign): exclude it. Pressure first on Uber SMS.",
    "hourly_keys": [
     "A2A14B1D-1AF3-C791-9BBC-EE33CC7A0A6F",
     "476068BF-9607-4799-B53D-966BE98E2B81",
@@ -233,7 +233,7 @@
    "draft": "telltales/g-os-spoofing-pagebio-null.json",
    "history_note": "Added 2026-10-23; exact history from 2026-10-12.",
    "action": "keep live",
-   "action_detail": "Created 2026-11-06 as CHNGE-6738 parent D (15144836) with 8 key-level TTs. Steady: Uber SMS ~100k/day at 10-19%, Amazon IDS ~85k at 13-14%, DoorDash 24-84k at 41-59%.",
+   "action_detail": "2026-12-10 run: Amazon IDS 100-150k per half-day at 8-13%; DoorDash ATM PoV 36k at 67% verified (FP-risk 1.5% share, 71% ver); Adobe ARP FF 8.2k/24h at 52% (elevated). Created 2026-11-06 as CHNGE-6738 parent D (15144836) with 8 key-level TTs. Steady: Uber SMS ~100k/day at 10-19%, Amazon IDS ~85k at 13-14%, DoorDash 24-84k at 41-59%.",
    "change_ticket": "CHNGE-6738"
   },
   {
@@ -248,7 +248,7 @@
    "draft": "telltales/g-cdn-pragma-sec-ch-ua-upcoming-chrome.json",
    "history_note": "Added 2026-10-29; exact history from 2026-10-22.",
    "action": "keep live",
-   "action_detail": "Created 2026-11-06 as CHNGE-6738 parent A (15144777) with 6 no-pressure key-level TTs (Nov 10). Amazon IDS wave from Nov 13: 241k/352k/302k per day at 13-17% verified - SOC: consider pressure on amazon5693-h-g-cdn-pragma-sec-ch-ua-upcoming-chrome.",
+   "action_detail": "2026-12-10 run: Uber SMS 6.8k/24h at 38% (elevated); Amazon IDS ~2.3-2.7k/hour at 15-17%. Created 2026-11-06 as CHNGE-6738 parent A (15144777) with 6 no-pressure key-level TTs (Nov 10). Amazon IDS wave from Nov 13: 241k/352k/302k per day at 13-17% verified - SOC: consider pressure on amazon5693-h-g-cdn-pragma-sec-ch-ua-upcoming-chrome.",
    "change_ticket": "CHNGE-6738"
   },
   {
@@ -264,7 +264,7 @@
    "draft": "telltales/g-spoofed-os-mismatch-pagebio-null-grease.json",
    "history_note": "Added 2026-10-29; exact history from 2026-10-22.",
    "action": "keep live",
-   "action_detail": "Created 2026-11-06 as CHNGE-6738 parent B (15144778) with 6 key-level TTs. Roblox Game Join climbed to 48-109k/day at 33-41% verified (Nov 12-15) - Game Join Key 6 (CC30DB96) is NOT one of the B keys; consider adding a key-level TT + pressure.",
+   "action_detail": "2026-12-10 run: Amazon IDS 130-157k per half-day at 13-19%; Adobe Sign-in 13.7k/24h at 100% ver and Adobe ARP FF 7.3k at 60% (elevated, real users). Created 2026-11-06 as CHNGE-6738 parent B (15144778) with 6 key-level TTs. Roblox Game Join climbed to 48-109k/day at 33-41% verified (Nov 12-15) - Game Join Key 6 (CC30DB96) is NOT one of the B keys; consider adding a key-level TT + pressure.",
    "change_ticket": "CHNGE-6738"
   },
   {
@@ -322,7 +322,7 @@
    "draft": "telltales/g-ip-conn-hosting-ip-velocity-st-4x.json",
    "history_note": "No exact history yet: backfill 11 days with 03 using a temporary combos file holding only the 2026-11-25 entries.",
    "action": "hold",
-   "action_detail": "hold - flags 2-9% of Adobe Sign Up, GitLab, EG Taap, AppFolio and 72361606 (EG Taap / 72361606 are 100% verified): hosting + IP velocity is not attack-specific. Do not create globally."
+   "action_detail": "2026-12-10 run: ongoing on Uber SMS 183k/24h at 7% verified (base 15k), DoorDash ATM PoV 31.8k at 80% verified (FP-ish), Chime Login 10.3k at 1%, Coinbase Email Verif 8.7k at 0%. FP-risk: EG EPC UPL K13 (4.2%, 100% ver), CNN Lookup K29 (6.7%, 100%), Adobe Sign Up (1.9%, 46%). Still hold. hold - flags 2-9% of Adobe Sign Up, GitLab, EG Taap, AppFolio and 72361606 (EG Taap / 72361606 are 100% verified): hosting + IP velocity is not attack-specific. Do not create globally."
   },
   {
    "id": "ipconn_hosting_ipvel_lt4x",
@@ -336,7 +336,7 @@
    "draft": "telltales/g-ip-conn-hosting-ip-velocity-lt-4x.json",
    "history_note": "No exact history yet: backfill 11 days with 03 using a temporary combos file holding only the 2026-11-25 entries.",
    "action": "hold",
-   "action_detail": "hold - same as the short-term variant; 72361606 at 44% of its traffic and 100% verified, AT&T BIAM 97% verified. Do not create."
+   "action_detail": "2026-12-10 run: Uber SMS 184k/24h at 6%, DoorDash ATM PoV 36k at 92% verified. FP-risk: CNN Lookup K29 49% of traffic at 100% verified, Pinterest Reg K2 (5.6%, 98%), Coinbase Sign In K3 (5.5%, 95%), CTMUK (3.7%, 86%). Do not create. hold - same as the short-term variant; 72361606 at 44% of its traffic and 100% verified, AT&T BIAM 97% verified. Do not create."
   },
   {
    "id": "pagebio_touch_null_sensors_null",
@@ -350,7 +350,7 @@
    "draft": "telltales/g-pagebio-touch-null-sensors-null-canvas.json",
    "history_note": "No exact history yet: backfill 11 days with 03 using a temporary combos file holding only the 2026-11-25 entries.",
    "action": "hold",
-   "action_detail": "hold - DoorDash Website / DoorDash ATM PoV 95-98% verified, Microsoft Learn 22% of traffic and 80% verified: null touch + null sensors is normal for desktop/headless-less clients. Do not create."
+   "action_detail": "2026-12-10 run: Adobe Sign-in K5 50% of traffic at 88% verified (burst ended Dec 9 21h), DoorDash Website 8.6% at 94%, DoorDash ATM PoV 3% at 97%: normal-user signal, do not create. hold - DoorDash Website / DoorDash ATM PoV 95-98% verified, Microsoft Learn 22% of traffic and 80% verified: null touch + null sensors is normal for desktop/headless-less clients. Do not create."
   },
   {
    "id": "dishort300_rfc_cl_secchua",
@@ -364,7 +364,7 @@
    "draft": "telltales/g-di-short-300-pxr1-rfc-cl-before-sec-ch-ua.json",
    "history_note": "No exact history yet: backfill 11 days with 03 using a temporary combos file holding only the 2026-11-25 entries.",
    "action": "hold",
-   "action_detail": "hold globally - Uber SMS carries 8M/day (21% of the key, 12% verified) and rides the surge, but Adobe Sign-in (100% verified), Dropbox Login (99%) and Customer Dashboard (95%) are hit too. For Uber SMS use the scoped key-level drafts (uber3000-h-webgl-direct3d-non-windows-os, uber3000-h-ja4-http1-library-1d37bd780c83)."
+   "action_detail": "2026-12-10 run: Suno Registration K1 (new key, live from Dec 8) 633k Dec 9 am + 286k pm at 0% verified - mitigated; Uber SMS 628k Dec 8 18-24h; Adobe Commerce K3 35k/24h at 0%; Wells Fargo Login 24k at 25% (elevated). FP-risk on Coinbase Sign In K3 (6.6%, 100% ver), EG EPC UPL K13 (4.2%, 100%), Adobe Sign-in (2.3%, 100%). Hold. hold globally - Uber SMS carries 8M/day (21% of the key, 12% verified) and rides the surge, but Adobe Sign-in (100% verified), Dropbox Login (99%) and Customer Dashboard (95%) are hit too. For Uber SMS use the scoped key-level drafts (uber3000-h-webgl-direct3d-non-windows-os, uber3000-h-ja4-http1-library-1d37bd780c83)."
   },
   {
    "id": "spoofed_os_rfc_cl_secchua",
@@ -378,7 +378,7 @@
    "draft": "telltales/g-spoofed-os-mismatch-rfc-cl-before-sec-ch-ua.json",
    "history_note": "No exact history yet: backfill 11 days with 03 using a temporary combos file holding only the 2026-11-25 entries.",
    "action": "hold",
-   "action_detail": "hold - volumetric on Uber SMS (2M/day, 27% peak) and Coinbase Email Verification (45% peak, 21% verified - review), FP-risk on Adobe Sign-in (100% verified) and Amazon Client (97%)."
+   "action_detail": "2026-12-10 run: no Uber surge this window (0.3%); FP-risk with high verified on Adobe Sign-in (99%), MS Commerce K2 (83%), Match Reg (75%), Coinbase Sign In (73%). Hold. hold - volumetric on Uber SMS (2M/day, 27% peak) and Coinbase Email Verification (45% peak, 21% verified - review), FP-risk on Adobe Sign-in (100% verified) and Amazon Client (97%)."
   },
   {
    "id": "spoofed_os_ipintel_med",
@@ -392,7 +392,37 @@
    "draft": "telltales/g-spoofed-os-mismatch-ip-intel-medium.json",
    "history_note": "No exact history yet: backfill 11 days with 03 using a temporary combos file holding only the 2026-11-25 entries.",
    "action": "hold",
-   "action_detail": "hold - Uber SMS 1.3M/day (9% verified) and Amazon IDS 7.7% of traffic (17% verified, the long-standing Amazon cohort - on HOLD pending the customer); Adobe Sign-in 100% verified. Do not create."
+   "action_detail": "2026-12-10 run: Amazon IDS 186k/24h at 5% (13.9% of key traffic, FP-risk low-verified); Uber SMS 207k Dec 8 12-18h at 16%. FP-risk Adobe Sign-in 100% verified. Hold. hold - Uber SMS 1.3M/day (9% verified) and Amazon IDS 7.7% of traffic (17% verified, the long-standing Amazon cohort - on HOLD pending the customer); Adobe Sign-in 100% verified. Do not create."
+  },
+  {
+   "id": "ipvel_st4x_lt4x_ipintel_med",
+   "telltale_name": "g-ip-velocity-st-4x-lt-4x-ip-intel-medium",
+   "status": "candidate",
+   "found": "2026-12-10",
+   "flags": [
+    "g-ip-velocity-short-term-abuse-4x",
+    "g-ip-velocity-long-term-abuse-4x",
+    "g-ip-intel-asn-intel-reputation-medium-risk"
+   ],
+   "draft": "telltales/g-ip-velocity-st-4x-lt-4x-ip-intel-medium.json",
+   "history_note": "No exact history yet: the 11-day all-key backfill (03 with a temporary combos file holding only the 2026-12-10 entries) timed out twice on 2026-12-10.",
+   "action": "hold",
+   "action_detail": "hold - same IP-velocity family as ipconn_hosting_ipvel_st4x/lt4x (held: not attack-specific); spiking keys include A3FCC6D6 and 9FB8A1A8 which are 80-100% verified on the velocity combos. Needs an FP/share check before any create."
+  },
+  {
+   "id": "ipvel_st4x_lt4x_tz_novpn",
+   "telltale_name": "g-ip-velocity-st-4x-lt-4x-tz-mismatch-no-vpn",
+   "status": "candidate",
+   "found": "2026-12-10",
+   "flags": [
+    "g-ip-velocity-short-term-abuse-4x",
+    "g-ip-velocity-long-term-abuse-4x",
+    "country-match-timezone-mismatch-no-vpn"
+   ],
+   "draft": "telltales/g-ip-velocity-st-4x-lt-4x-tz-mismatch-no-vpn.json",
+   "history_note": "No exact history yet: the 11-day all-key backfill (03 with a temporary combos file holding only the 2026-12-10 entries) timed out twice on 2026-12-10.",
+   "action": "hold",
+   "action_detail": "hold - same IP-velocity family as ipconn_hosting_ipvel_st4x/lt4x (held: not attack-specific); spiking keys include A3FCC6D6 and 9FB8A1A8 which are 80-100% verified on the velocity combos. Needs an FP/share check before any create."
   }
  ],
  "retired": [

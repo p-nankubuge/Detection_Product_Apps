@@ -1,0 +1,8 @@
+{
+ "window": "2026-12-06 00:00 -> 2026-12-10 00:00 UTC vs 2026-11-29..12-05 (0.3% SYSTEM sample - 1% timed out 3x; Roblox keys excluded)",
+ "summary": "Daily run 2026-12-10, window Dec 6 - Dec 9 vs Nov 29 - Dec 5, 0.3% SYSTEM sample (warehouse under load; thresholds scaled), Roblox excluded. ARTIFACT DROPPED (step 3): g-exclusion-detect-only-keys (key-list helper created 2026-12-03). STEP 1 top survivors: g-ip-velocity-short-term-abuse-4x (10 keys), g-ip-velocity-long-term-abuse-4x (9), wifi velocity (7), di-short-count-300-fp-pixel-ratio-1 (5), g-email-login-risk-signals (5), user-language-changes-to-en (5), cdn-header-order-ends-with-sec-fetch-site (5). STEP 2 (16-flag vocab): two new combos meet >=5 keys and share >=0.5 - st4x+lt4x+ip-intel-medium (7 keys, 0.56, +157k/day) and st4x+lt4x+tz-mismatch-no-vpn (8 keys, 0.51, +64k/day); st4x+hosting (6 keys, 0.67) is tracked combo ipconn_hosting_ipvel_st4x. Both new combos added as candidates (hold), drafts validated, NOT created; 11-day backfill for them timed out twice. Data notes: exact daily counts Dec 7-9 from all-key 03 query (12h/6h slices); chart_key_counts Dec 7-9 copied from those (>=150/day rows); hourly rows only Dec 9 06:00 -> Dec 10 05:00 (Dec 8 00 - Dec 9 05 gap in the hourly chart), status = last 24 complete hours. Uber SMS total traffic Dec 9 13.0M vs 27.9M/29.7M Dec 7/8.",
+ "candidates": [
+  "ipvel_st4x_lt4x_ipintel_med",
+  "ipvel_st4x_lt4x_tz_novpn"
+ ]
+}

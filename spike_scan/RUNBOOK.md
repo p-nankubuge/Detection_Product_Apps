@@ -228,13 +228,26 @@ Work from the repo root, `cd spike_scan`.
    E3EFEFBF) - precise - but 0-7% on labelled fraud (Blizzard ROW Reg 2, Bumble SMS, Grab, Figma): they catch automation stacks, not
    the sweatshop / manual fraud customers label. HTTP/1.1 is key-relative: E3EFEFBF (Payoneer) is 100% HTTP/1.1 because it is a proxy URL
    integration (the JA4 is Payoneer's proxy), Figma legit 23% - never call an h1 JA4 non-browser without checking the rest of the key.
+7i. **Claimed vs real — mismatch checks (from 2026-12-10, built on the Uber SMS investigation).** Runs from `../mismatch_agent`:
+   `python3 render.py sql/04_detect_mismatch_all_keys.sql keys="<quoted list from data/keys_scan.txt>" ts_from='<D-4> 00:00' ts_to='<D> <HH>:00'
+   sample_pct=1 min_n=10 min_share=0.05 min_lift=10` (strip `--` comments before sending) -> `execute_sql` (~5s) -> save as
+   `data/daily_allkeys_<D>_win.tsv` (`public_key<TAB>packed`). Checks: UA browser vs TLS cipher family (Chrome 8daaf6152771 / 55b375c5d22e,
+   Safari a09f3c656075, Firefox 5b57614c22b0 pinned; iOS skipped), OS vs WebGL GPU, real browser with no Accept-Language. An episode = pair >=5% of
+   the key's hour and >=10x its 7-day hourly level. Profile every episode that is >=20% verified on session-time evidence
+   (`sql/05_profile_episode.sql`, or a per-episode breakdown: country/ASN concentration, hosting, UA mix, verified-without-challenge vs challenge
+   pass rate) and write the verdict + action into `data/mismatch_notes_<D>.json` (getting through / suspicious / monitor / mostly blocked / benign).
+   Then `python3 mismatch_pack.py --tsv ... --keys data/keys_scan.txt --notes data/mismatch_notes_<D>.json --win "..." --today <D-1>
+   --out ../spike_scan/data/mismatch_<D>.json` and pass `--mismatch data/mismatch_<D>.json` to step 8b.
+   **Do not use Content-Type-before-Content-Length as a mismatch**: it is normal for 99% of Firefox and 97% of Safari sessions (removed 2026-12-10).
+   **Never let the reference slice learn a browser cipher from one key**: on 2026-12-10 an Uber attack taught it 5b57614c22b0 = Chrome, hence the
+   pins and the >=5-keys rule for learned ciphers.
 8. **Report.** Save the shortlist as `data/discovery_<Y>.json` (same shape as the existing files),
    then `python3 spike_report.py report --win-start <D-4> --win-end <D> --discovery data/discovery_<Y>.json`.
    Screenshot `reports/latest.html` (Playwright, `executablePath: '/opt/pw-browsers/chromium'`)
    and look at it before committing.
 8b. **SOC action pack (the deliverable to share).** Set `action` (keep live / create / create (scoped) / hold) and
    `action_detail` on each combo in `combos.json` from the recurrence and status findings, then
-   `python3 spike_report.py soc --win-start <D-4> --win-end <D> --recur-start <D-25> --discovery data/discovery_<Y>.json`
+   `python3 spike_report.py soc --win-start <D-4> --win-end <D> --recur-start <D-25> --discovery data/discovery_<Y>.json --mismatch data/mismatch_<D>.json`
    -> `reports/soc_<D>.html` + `reports/soc_latest.html`: one self-contained file with the action summary and, per TT
    combination (live and candidates), the signals, TT definition, recurrence table and per-key time series.
    Send this file to SOC; the other reports are working views.

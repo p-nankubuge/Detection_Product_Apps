@@ -990,6 +990,51 @@ def drops_card(run, names):
             '<table><tr><th>Key</th><th>Drop</th><th>Same customer</th></tr>%s</table></div>' % "".join(tr))
 
 
+# ---- claimed vs real (mismatch checks, from the Uber SMS work) --------------------------------------
+MISMATCH_VERDICT = {"getting through": "create", "suspicious": "create", "monitor": "keep", "not profiled": "",
+                    "mostly blocked": "", "benign": ""}
+
+
+def mismatch_card(path):
+    """Card for ../mismatch_agent output (mismatch_pack.py): where what the browser claims contradicts its connection."""
+    d = json.loads(pathlib.Path(path).read_text())
+    eps = d.get("episodes", [])
+    def row(e):
+        cls = MISMATCH_VERDICT.get(e["verdict"], "")
+        return ('<tr><td>%s</td><td>%s → %s<br><span class="muted">%d alert hour%s%s</span></td><td><code>%s</code><br><span class="muted">%s</span></td>'
+                '<td class="n">%s</td><td class="n">%.0f%%</td><td><span class="pill %s">%s</span></td><td>%s%s</td></tr>'
+                % (html.escape(e["key_name"]), e["start"][5:], e["end"][11:], e["hours"], "" if e["hours"] == 1 else "s", ", last 24h" if e.get("recent") else "",
+                   html.escape(e["pair"]), html.escape(e["check"]), fmt(e["est_sessions"]), 100 * e["verified"], cls, html.escape(e["verdict"]),
+                   html.escape(e.get("evidence", "")), ('<br><b>Action:</b> ' + html.escape(e["action"])) if e.get("action") else ""))
+    act = [e for e in eps if e["verdict"] in ("getting through", "suspicious", "monitor")]
+    rest = [e for e in eps if e not in act]
+    hdr = ('<tr><th>Key</th><th>When (UTC)</th><th>Claimed vs real</th><th class="n">Est. sessions</th><th class="n">Verified</th>'
+           '<th>Verdict</th><th>Session-time evidence</th></tr>')
+    flags = "".join('<tr><td><code>%s</code></td><td>%s</td><td>%s</td><td>%s</td><td class="muted">%s</td></tr>'
+                    % tuple(html.escape(f.get(k, "")) for k in ("name", "status", "scope", "what", "note")) for f in d.get("flags", []))
+    keys_hit = sorted({e["key_name"] for e in act})
+    out = ['<div class="card" id="mismatch"><h2 style="margin-top:0">Claimed vs real — browser/connection mismatch checks</h2>',
+           '<p class="muted">Window %s, %d Production keys: the largest by volume plus Uber SMS Key 1 (Roblox excluded). Checks built on the Uber SMS investigation: '
+           'the browser the session <i>claims</i> (UA, OS) against what its connection and device <i>show</i> (TLS cipher set, WebGL GPU, headers). '
+           'An episode is a pair that jumped from ~0 to ≥5%% of a key\'s hour and ≥10× its 7-day level. '
+           '<b>%d episodes on %d keys; %d need action or a watch</b>%s.</p>'
+           % (html.escape(d.get("window", "")), d.get("keys_scanned", 0), len(eps), len({e["key"] for e in eps}), len(act),
+              (" (" + html.escape(", ".join(keys_hit)) + ")") if keys_hit else "")]
+    if act:
+        out.append('<h3>Getting through / to watch</h3><table>%s%s</table>' % (hdr, "".join(row(e) for e in act)))
+    if rest:
+        out.append('<details><summary>%d more episodes: already blocked or benign</summary><table>%s%s</table></details>'
+                   % (len(rest), hdr, "".join(row(e) for e in rest)))
+    if flags:
+        out.append('<h3>Mismatch telltales</h3><table><tr><th>Telltale</th><th>Status</th><th>Scope</th><th>Matches</th><th>Note</th></tr>%s</table>' % flags)
+    if d.get("method") or d.get("changes"):
+        out.append('<details><summary>How the checks work, and what changed in this run</summary><ul>%s</ul>%s</details>'
+                   % ("".join("<li>%s</li>" % html.escape(m) for m in d.get("method", [])),
+                      ('<p><b>Changed:</b></p><ul>%s</ul>' % "".join("<li>%s</li>" % html.escape(m) for m in d["changes"])) if d.get("changes") else ""))
+    out.append("</div>")
+    return "\n".join(out)
+
+
 # ---- claimed UA vs JA4 ------------------------------------------------------------------------------
 CHROMIUM_NAMES = ("chrom", "edge", "opera", "samsung", "brave", "yandex", "vivaldi", "whale", "baidu", "spark", "qq", "uc browser",
                   "360", "sogou", "maxthon", "coc coc", "silk", "avast", "avg", "duckduckgo", "huawei", "miui", "vivo", "oppo", "headless")
@@ -1654,6 +1699,8 @@ def cmd_soc(a):
                     '<p class="muted">Highlighted flags make up each proposed telltale. <code class="newflag fresh">Darker</code> = a flag that no live telltale here uses yet; '
                     '<code class="newflag">lighter</code> = already part of a live combination. Full definition, recurrence and per-key charts are in each section below.</p>'
                     '<table><tr><th>Proposed telltale</th><th>Suspicion flags (all must be present)</th><th>Action</th><th>Why</th><th>Share of key traffic</th></tr>%s</table></div>' % rows_)
+    if a.mismatch:
+        head.insert(len(head) - 1, mismatch_card(a.mismatch))
     dcard = drops_card(today, names)
     if dcard:
         head.insert(3, dcard)
@@ -1705,6 +1752,7 @@ def main():
     so = sp.add_parser("soc"); so.add_argument("--win-start", required=True); so.add_argument("--win-end", required=True, help="today (exclusive end of full days)")
     so.add_argument("--recur-start", required=True, help="first day of the recurrence history"); so.add_argument("--discovery")
     so.add_argument("--chart-start", help="first day of the per-key daily charts (default: 7 days before --win-start)")
+    so.add_argument("--mismatch", help="data/mismatch_<D>.json from ../mismatch_agent/mismatch_pack.py (claimed-vs-real card)")
     so.add_argument("--summary", help="JSON {title, sections: [{h, items: [text]}]} shown as a card above the action table")
     a = p.parse_args()
     {"ingest": cmd_ingest, "keys": cmd_keys, "missing": cmd_missing, "report": cmd_report, "perkey": cmd_perkey, "hourly": cmd_hourly, "recurrence": cmd_recurrence, "soc": cmd_soc, "totals": cmd_totals, "totals-keys": cmd_totals_keys, "share": cmd_share, "drops": cmd_drops, "uaja4": cmd_uaja4, "uaja4-targets": cmd_uaja4_targets, "anomaly": cmd_anomaly, "focus": cmd_focus, "cohort": cmd_cohort}[a.cmd](a)

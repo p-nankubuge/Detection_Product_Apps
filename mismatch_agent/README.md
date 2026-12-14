@@ -27,7 +27,7 @@ draft and the summary. The thresholds stay in code so they are testable.
 |---|---|---|
 | `ua_tls` | UA browser family ≠ the family that TLS cipher belongs to across all production keys (≥ 75%); iOS skipped | Firefox UA on Chrome TLS `8daaf6152771` |
 | `os_gpu` | Direct3D off Windows, Apple GPU on Windows/Android, phone GPU on desktop, software renderer | Android UA with Direct3D |
-| `headers` | Real browser with no Accept-Language; Content-Type before Content-Length | Nov 28/30 waves |
+| `headers` | Real browser with no Accept-Language (Content-Type before Content-Length removed 2026-12-10: normal for 99% of Firefox, 97% of Safari) | Nov 28/30 waves |
 | `tz` | Browser timezone region ≠ IP timezone region | (never alerted alone: too common) |
 
 ## Versions (what changed and why)
@@ -35,7 +35,10 @@ draft and the summary. The thresholds stay in code so they are testable.
   header orders look "new". Lesson: novelty ≠ attack.
 - **v2**: only *impossible* pairs. Missed Firefox-on-8daaf because 8daaf is only 82% Chromium globally (UA switchers
   everywhere) with a 90% cut; flagged Chrome-on-iPhone as impossible (all iOS browsers use WebKit).
-- **v3** (current): 75% cut, iOS skipped, repeatable sample (`SEED`).
+- **v3**: 75% cut, iOS skipped, repeatable sample (`SEED`).
+- **v4** (2026-12-10, current): Content-Type-first check removed (normal Firefox/Safari behaviour); the four browser cipher sets are pinned and a
+  learned cipher must appear on >=5 keys (an Uber attack had taught the reference slice that Firefox's 5b57614c22b0 is Chrome).
+  Daily all-keys run is part of the spike-scan SOC pack: `mismatch_pack.py` -> `spike_report.py soc --mismatch` (RUNBOOK step 7i).
 
 ## Backtest, Uber Key 1, Nov 14 – Dec 8 (`reports/backtest_uber.md`)
 - 168 hourly alerts → 50 episodes (~2/day on a heavily attacked key).
@@ -46,7 +49,7 @@ draft and the summary. The thresholds stay in code so they are testable.
 | Direct3D on non-Windows UA | Nov 25 06:56 (ZD 145745, ours) | Nov 21 21:00, Android UA with Direct3D | ~82h |
 | Nov 28 no-Accept-Language | Nov 29 04:12 (ZD 146327, customer) | Nov 28 09:00 | 19h |
 | Nov 30 no-Accept-Language (13M/hr) | Dec 1 02:30 (ZD 146591, customer) | Nov 30 08:00 | 18h |
-| Firefox on Chrome TLS | Dec 7 22:20 (ZD 147572, alert) | Dec 4 06:00 (Firefox sends Content-Type first) | 88h |
+| Firefox on Chrome TLS | Dec 7 22:20 (ZD 147572, alert) | ~~Dec 4 06:00 (Firefox sends Content-Type first)~~ | ~~88h~~ not valid: that pair is normal Firefox, so the alert measured Firefox volume. Re-score with the `ua_tls` pair only. |
 
 Known gaps:
 - **Slow ramps**: after one alert on Dec 4, the Firefox wave grew gradually and the 10× rule stayed quiet until Dec 7.

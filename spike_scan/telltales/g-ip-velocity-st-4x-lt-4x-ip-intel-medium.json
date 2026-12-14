@@ -1,0 +1,37 @@
+{
+ "ticket": "DETCORE-4466",
+ "telltale_type": "suspicion_flags",
+ "cohort_category": "Suspicious",
+ "owner": "p.nankubuge@arkoselabs.com",
+ "owner_category": "User",
+ "risk_category": "CUSTOM",
+ "risk_score": 0,
+ "telltale_active": false,
+ "allow_others_to_include": true,
+ "life_cycle_management": "M",
+ "manual_life_cycle_details": "Spike-scan candidate; review after 14 days",
+ "location": "SESSION_SETUP",
+ "telltale_name": "g-ip-velocity-st-4x-lt-4x-ip-intel-medium",
+ "telltale_definition": [
+  {
+   "key": "location",
+   "operator": "TS_EQ",
+   "value": "session_setup",
+   "type": "string"
+  },
+  {
+   "operator": "#INCLUDE",
+   "value": "g-ip-velocity-short-term-abuse-4x"
+  },
+  {
+   "operator": "#INCLUDE",
+   "value": "g-ip-velocity-long-term-abuse-4x"
+  },
+  {
+   "operator": "#INCLUDE",
+   "value": "g-ip-intel-asn-intel-reputation-medium-risk"
+  }
+ ],
+ "telltale_description": "Spike-scan 2026-12-10 (window Dec 6-9 vs Nov 29-Dec 5, 0.3% SYSTEM sample, Roblox keys excluded): IP short-term velocity >4x + long-term velocity >4x + ASN reputation medium risk. Spiked on 7 keys (9FB8A1A8, 1BE2475D, 7BA04117, 06A0678C, FDED3FA5, A3FCC6D6, 436DD567), sampled share 0.56, ~157k/day excess.",
+ "_validated": "validate_telltale 2026-12-10: valid, no errors (NOT created)"
+}
