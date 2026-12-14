@@ -1,0 +1,33 @@
+{"title": "Daily run 2026-12-14 (window Dec 10-13; baseline Dec 3-9; recurrence since Nov 19; Roblox excluded - churned)",
+ "sections": [
+  {"h": "Getting through / ongoing", "items": [
+   "Uber SMS Key 1, Edge UA + Microsoft Basic Render Driver (no GPU) on Firefox TLS cipher 5b57614c22b0, Dec 11 00-01h: EG (Telecom Egypt) + AU (TPG/Telstra/Optus), the same cohorts as the Dec 8-9 Safari-cipher waves. 67% verified, all without a challenge. The live global flag 15796751 matched 100% of it. From Dec 12 almost all challenged, 34% passed; Dec 13 0 verified.",
+   "Chime Login K1, Windows Chrome with Microsoft Basic Render Driver from hosting/proxy IPs (Datacamp, M247), Dec 13 08-21h: g-bot-headless-navigator-webdriver-faked fires on 97% yet 81% verify (63% with no challenge). Low level all week.",
+   "Coinbase Email Verification / ends_cl_tz_grease: 23.6k, 1% verified, 3rd episode (Dec 9-13); 23% of key traffic vs 0% at baseline.",
+   "BofA Beacon ATM K7 (F181C513) / dishort300_dp_spoof_ja4_dict1: 80k, 0% verified (17.9k Dec 12, 62k Dec 13) - new on this key."]},
+  {"h": "Mitigated (flagged, <10% verified)", "items": [
+   "Uber SMS: ends_te_dp_spoof 22.25M in the window (21.8M on Dec 13 vs 476k baseline), 0% verified, 4th episode since Nov 29; rta_isp_velocity_pagebio 274k, 2%.",
+   "Suno Registration (new key, traffic 202k -> 1.6M/day since Dec 8): secchua_webgl_dp_spoof 526k, os_spoof_pagebio 175k, spoofed_os_pagebio_grease 112k, dishort300 79k - all 0% verified.",
+   "Amazon IDS single_click_dp_spoof 170k (0%, 3rd episode); Adobe Sign Up os_spoof 33k (3%) / spoofed_os 31k (0%); Chime dishort300 8.3k (0%); Highlight AI 7k (0%).",
+   "MS Identity Signup: pagebio_ends_cl_tz_novpn_ct_before_cl 210k and ends_cl_ct_before_cl_tz_grease 218k at 61% verified, peak Dec 12, subsided."]},
+  {"h": "Ongoing but mostly verified (likely real users)", "items": [
+   "gtop100 dishort300 52.5k (85%) and ends_cl_tz_grease 19k (86%); Adobe ARP FF ends_te_dp_spoof 21.7k (84%); Tinder PreSMS 2 combos ~7k each (~70%); Bumble SMS Web traffic 102k -> 541k/day at 87-89% verified."]},
+  {"h": "Ended since Dec 10", "items": [
+   "dishort300_rfc_cl_secchua on Suno (1.19M, 0%), Tinder (203k, 2%), EG UPL (66k, 99%); LinkTree pagebio_touch_null 44k (35%); Adobe ARP FF hrsig_lt_ipintel_med 24.6k (3%); Expedia test automation ~30k ended Dec 13."]},
+  {"h": "4 new candidate combinations - all HOLD (validated, not created)", "items": [
+   "dishort300_dp_spoof (12 keys): Uber SMS 22.4M 0%, Suno 1.64M 0%, BofA 80k 0% - but DoorDash ATM 51% and gtop100 82% verified.",
+   "tz_novpn_dp_spoof (11 keys): Uber SMS peak 19.6M/day 2%, but a 462k/day median baseline on Uber and 87% verified on Bumble.",
+   "didict15_4x_dp_spoof (9 keys): Suno 352k/day 0%; 1BE2475D 33%, Bumble 90% verified.",
+   "sec_fetch_ipintel_med (11 keys): Wells Fargo 141k 86%, Meta Login 99%, AT&T 86% verified - FP risk, ramping since Dec 8.",
+   "The two Dec 10 candidates (ipvel_st4x_lt4x_*) stay on hold: Adobe Sign-in 99% and Bumble 85-88% verified on them."]},
+  {"h": "Claimed vs real (mismatch)", "items": [
+   "22 episodes on 6 keys; 3 getting through (Uber Dec 11 Edge wave, Chime Dec 13 x2), 3 to monitor, rest blocked. See the card below.",
+   "Both Dec 10 flags are live and firing: global g-thr-desktop-ua-tls-cipher-mismatch (15796751) and Uber uberinc3000-h-ja4-a09f3c656075-non-safari-ua (15795292, first hits Dec 11-12). Suspicion flags only - Uber still needs pressure on them.",
+   "Caution: Content-Type-before-Content-Length is normal for 99% of Firefox and 97% of Safari. Combos containing ct_before_cl with high verified (Adobe Sign-in 89%, EG Taap 74-95%, MS Identity 61%) are likely real users."]},
+  {"h": "Traffic drops (not attacks)", "items": [
+   "ResearchForGood Login 0 since Dec 11 (14.2k/day); GroupMe Registration 40.6k on Dec 12 vs 107.6k median.",
+   "Last 6h (Sun Dec 13 18-24h): Wells Fargo Vantage/Enhanced, BofA CashPro, Docusign, TriNet, Dropbox, Citizens Commercial - B2B Sunday dip."]},
+  {"h": "Data notes", "items": [
+   "Hourly data has a gap Dec 10 12h - Dec 12 23h (and the earlier Dec 8 00h - Dec 9 05h gap); last-24h status is sound but window charts have holes. secchua_webgl_dp_spoof has no hourly keys.",
+   "Mismatch scan: Windows 'Microsoft Basic Render Driver' is now labelled software renderer, not Direct3D."]}
+ ]}

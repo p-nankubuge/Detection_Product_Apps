@@ -1,0 +1,10 @@
+{
+ "window": "2026-12-10 00:00 -> 2026-12-14 00:00 UTC vs 2026-12-03..12-09 (exact counts; Roblox keys excluded)",
+ "summary": "Daily run 2026-12-14, window Dec 10 - Dec 13 vs Dec 3 - Dec 9, exact counts, Roblox excluded. ARTIFACTS (step 3, list_telltales last_edited): g-spoofing-builtin-ai-chrome / -android / -ios created 2026-12-11 (THR-1497) and g-thr-desktop-ua-tls-cipher-mismatch created 2026-12-10 (DETCORE-4062) - definition changes, not attacks; g--e-g-ja4 is an Ensemble flag re-dated daily. The UA-spoofing jump (+5.95M/day) and the sec-fetch-site jump are real traffic changes (Uber SMS 30000F36 device-param-spoofing volume, and a multi-key sec-fetch-site + ip-intel-medium ramp from Dec 8). STEP 2: four new combos meet >=5 keys and share >=0.5 and were added as candidates (hold), drafts validated, NOT created: sec_fetch_ipintel_med (11 keys spiking, mostly 80-99% verified - FP review), dishort300_dp_spoof (12 keys; Uber SMS 21.8M on Dec 13, 1% verified), didict15_4x_dp_spoof (9 keys; Suno A8BF11E6 352k, 0% verified), tz_novpn_dp_spoof (11 keys; Uber SMS 19.6M Dec 13). The two 2026-12-10 candidates now have Dec 3-13 history: ipvel_st4x_lt4x_ipintel_med 11 keys spiking, ipvel_st4x_lt4x_tz_novpn 11 keys, both dominated by verified traffic (A3FCC6D6/430FF2C3 100%, Bumble 717C7D7F 85-89%) except Uber SMS and Chime. Data notes: exact daily counts Dec 10-13 from all-key 03 query (6h slices); new-combo history key-filtered to 23 discovery keys; chart_key_counts Dec 10-13 copied from daily rows (HAVING >=40); hourly rows Dec 10 06-11h and Dec 13 00h -> Dec 14 00h (gap Dec 10 12h - Dec 12 23h); status = last 24 complete hours.",
+ "candidates": [
+  "sec_fetch_ipintel_med",
+  "dishort300_dp_spoof",
+  "didict15_4x_dp_spoof",
+  "tz_novpn_dp_spoof"
+ ]
+}

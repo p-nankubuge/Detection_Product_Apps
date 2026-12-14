@@ -1,0 +1,33 @@
+{
+ "ticket": "DETCORE-4466",
+ "telltale_type": "suspicion_flags",
+ "cohort_category": "Suspicious",
+ "owner": "p.nankubuge@arkoselabs.com",
+ "owner_category": "User",
+ "risk_category": "CUSTOM",
+ "risk_score": 0,
+ "telltale_active": false,
+ "allow_others_to_include": true,
+ "life_cycle_management": "M",
+ "manual_life_cycle_details": "Spike-scan candidate; review after 14 days",
+ "location": "SESSION_SETUP",
+ "telltale_name": "g-cdn-ends-sec-fetch-site-ip-intel-medium",
+ "telltale_definition": [
+  {
+   "key": "location",
+   "operator": "TS_EQ",
+   "value": "session_setup",
+   "type": "string"
+  },
+  {
+   "operator": "#INCLUDE",
+   "value": "cdn-header-order-ends-with-sec-fetch-site"
+  },
+  {
+   "operator": "#INCLUDE",
+   "value": "g-ip-intel-asn-intel-reputation-medium-risk"
+  }
+ ],
+ "telltale_description": "Spike-scan 2026-12-14 (window Dec 10-13 vs Dec 3-9, 1% SYSTEM sample, Roblox keys excluded): header order ends with sec-fetch-site + ASN reputation medium risk. Spiked on 11 keys (A0C1F8BD, 9B8ED233, 9FB8A1A8, FAD1C7FA, 4455454D, 717C7D7F, 519C70B3, B7D8911C, 2BF0FE95, BBCC314C, 9C3260E3), sampled share 0.87, ~85k/day excess.",
+ "_validated": "validate_telltale 2026-12-14: valid, no errors (NOT created)"
+}

@@ -1,0 +1,33 @@
+{
+ "ticket": "DETCORE-4466",
+ "telltale_type": "suspicion_flags",
+ "cohort_category": "Suspicious",
+ "owner": "p.nankubuge@arkoselabs.com",
+ "owner_category": "User",
+ "risk_category": "CUSTOM",
+ "risk_score": 0,
+ "telltale_active": false,
+ "allow_others_to_include": true,
+ "life_cycle_management": "M",
+ "manual_life_cycle_details": "Spike-scan candidate; review after 14 days",
+ "location": "SESSION_SETUP",
+ "telltale_name": "g-di-dict-15-st-4x-device-param-spoofing",
+ "telltale_definition": [
+  {
+   "key": "location",
+   "operator": "TS_EQ",
+   "value": "session_setup",
+   "type": "string"
+  },
+  {
+   "operator": "#INCLUDE",
+   "value": "g-di-dict-15-match-short-term-threshold-exceeded-4x"
+  },
+  {
+   "operator": "#INCLUDE",
+   "value": "g-device-parameter-spoofing"
+  }
+ ],
+ "telltale_description": "Spike-scan 2026-12-14 (window Dec 10-13 vs Dec 3-9, 1% SYSTEM sample, Roblox keys excluded): DI dict 15 short-term threshold 4x + device parameter spoofing. Spiked on 8 keys (A8BF11E6, 717C7D7F, 9C3260E3, 2B5F1335, FB98C7DB, 1BE2475D, EE844FC3, 56938EF5), sampled share 0.82, ~267k/day excess.",
+ "_validated": "validate_telltale 2026-12-14: valid, no errors (NOT created)"
+}

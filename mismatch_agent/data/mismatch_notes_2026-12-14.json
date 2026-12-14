@@ -17,7 +17,7 @@
    "start": "12-11 00",
    "verdict": "getting through",
    "evidence": "Dec 11 00-01 UTC: 99% Microsoft Edge UA, 99% 'Microsoft Basic Render Driver' (no GPU), and on Firefox TLS cipher 5b57614c22b0 (73%), which Edge cannot produce. 49% Egypt (AS8452 Telecom Egypt) + 46% Australia (TPG 7545 / Telstra 1221 / Optus 4804): the same cohorts as the Dec 9 EG and Dec 8 AU Safari-cipher waves. 1,243 of 1,852 sampled verified (67%), every one without a challenge; 592 challenged, 0 passed. Not new: the same Edge+software-renderer pair verified ~170-1,040 sampled/day all of Dec 4-10 (x100).",
-   "action": "Leak is transparent tokens again. Top telltale uberinc3000-h-sentinel-wave-shield hits 485 with 0 verified, but most sessions miss it. Candidate: Uber flag for Chrome/Edge UA on Firefox cipher 5b57614c22b0 (also condition B of the drafted g-thr-desktop-ua-tls-cipher-mismatch). Not created; validate on request."
+   "action": "The global flag g-thr-desktop-ua-tls-cipher-mismatch (15796751, live since Dec 10 05:13) matched 100% of this wave (2,983 of 2,983 sampled Edge/Chrome-on-5b57614c22b0 on Dec 11), but a suspicion flag alone doesn't add challenges: 1,352 verified without one. From Dec 12 nearly all of it was challenged (1,280 of 1,286; 4 verified unchallenged), but 34% passed the challenge (436). Dec 13: 424 sampled, all challenged, 0 verified. Next: pressure on 15796751 for Uber SMS Key 1, or a harder challenge for this cohort."
   },
   {
    "key": "30000F36",
@@ -110,14 +110,14 @@
    "status": "live (15795292, DETCORE-4062)",
    "scope": "Uber SMS Key 1",
    "what": "Non-Safari, non-iOS UA on Safari TLS cipher a09f3c656075.",
-   "note": "No a09f3c656075 wave on Uber in Dec 10-13. The same EG/AU cohort came back on Dec 11 with Edge UA on Firefox cipher 5b57614c22b0, which this flag does not cover."
+   "note": "First real hits: Dec 11 345 sampled (61% verified, 122 without a challenge), Dec 12 1,294 (1,291 challenged, 40% passed), Dec 13 4. Below the 10x alert line, so not in the episode list."
   },
   {
    "name": "g-thr-desktop-ua-tls-cipher-mismatch",
-   "status": "drafted, validated, not created",
+   "status": "live (15796751, created Dec 10 05:13 UTC, DETCORE-4062)",
    "scope": "global (g-global-telltales-enabled)",
    "what": "TCP, non-iOS: Firefox UA on Chrome cipher 8daaf6152771, Chrome/Edge UA on Firefox cipher 5b57614c22b0, or non-Safari UA on Safari cipher a09f3c656075.",
-   "note": "Condition B would have caught the Uber Dec 11 Edge wave (73% of it)."
+   "note": "All production, sampled: Dec 10 3,392 hits (51% verified), Dec 11 8,152 (54%), Dec 12 9,518 (26%), Dec 13 378,853 (0.9%, 99% of it the Uber Firefox-on-Chrome-TLS flood). Caught 100% of the Uber Dec 11 Edge wave. Flags are read from SUSPICION_FLAGS, not TELLTALE_LIST_*."
   }
  ]
 }

@@ -1,0 +1,9331 @@
+{
+ "pagebio_ends_cl_tz_novpn_ct_before_cl": [
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 67903,
+   "threshold": 203709,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-20",
+     "days": 2,
+     "peak": 2810882,
+     "peak_day": "2026-11-20",
+     "sessions": 4801707,
+     "verified": 384009
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-24",
+     "days": 2,
+     "peak": 757937,
+     "peak_day": "2026-11-23",
+     "sessions": 1189092,
+     "verified": 2610
+    },
+    {
+     "start": "2026-11-26",
+     "end": "2026-11-26",
+     "days": 1,
+     "peak": 313511,
+     "peak_day": "2026-11-26",
+     "sessions": 313511,
+     "verified": 3290
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-01",
+     "days": 2,
+     "peak": 168495355,
+     "peak_day": "2026-11-30",
+     "sessions": 250490475,
+     "verified": 8734
+    },
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-05",
+     "days": 1,
+     "peak": 210564,
+     "peak_day": "2026-12-05",
+     "sessions": 210564,
+     "verified": 92238
+    }
+   ],
+   "gaps_days": [
+    4,
+    3,
+    4,
+    5
+   ],
+   "today": [
+    171,
+    73
+   ],
+   "today_burst": false,
+   "n_episodes": 5,
+   "kind": "recurring"
+  },
+  {
+   "key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA",
+   "median": 96,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-23",
+     "days": 1,
+     "peak": 6807,
+     "peak_day": "2026-11-23",
+     "sessions": 6807,
+     "verified": 6332
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-08",
+     "days": 3,
+     "peak": 32307,
+     "peak_day": "2026-12-07",
+     "sessions": 47127,
+     "verified": 33352
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "days": 1,
+     "peak": 208960,
+     "peak_day": "2026-12-12",
+     "sessions": 208960,
+     "verified": 129994
+    }
+   ],
+   "gaps_days": [
+    13,
+    6
+   ],
+   "today": [
+    49,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C",
+   "median": 19000,
+   "threshold": 57000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 63841,
+     "peak_day": "2026-11-19",
+     "sessions": 63841,
+     "verified": 42588
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-12",
+     "days": 5,
+     "peak": 82973,
+     "peak_day": "2026-12-10",
+     "sessions": 372985,
+     "verified": 88045
+    }
+   ],
+   "gaps_days": [
+    19
+   ],
+   "today": [
+    2130,
+    150
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 710,
+   "threshold": 2130,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 15106,
+     "peak_day": "2026-11-19",
+     "sessions": 15106,
+     "verified": 13142
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-23",
+     "days": 1,
+     "peak": 52748,
+     "peak_day": "2026-11-23",
+     "sessions": 52748,
+     "verified": 42854
+    },
+    {
+     "start": "2026-11-26",
+     "end": "2026-11-27",
+     "days": 2,
+     "peak": 23939,
+     "peak_day": "2026-11-26",
+     "sessions": 34421,
+     "verified": 18213
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 5629,
+     "peak_day": "2026-11-29",
+     "sessions": 5629,
+     "verified": 5151
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-10",
+     "days": 2,
+     "peak": 37516,
+     "peak_day": "2026-12-09",
+     "sessions": 46229,
+     "verified": 9927
+    }
+   ],
+   "gaps_days": [
+    4,
+    3,
+    3,
+    10
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 5,
+   "kind": "recurring"
+  },
+  {
+   "key": "F82162A1-2E05-485A-BD5E-C4DF6F7486FC",
+   "median": 40,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-24",
+     "days": 1,
+     "peak": 3357,
+     "peak_day": "2026-11-24",
+     "sessions": 3357,
+     "verified": 3095
+    },
+    {
+     "start": "2026-11-28",
+     "end": "2026-11-29",
+     "days": 2,
+     "peak": 1738,
+     "peak_day": "2026-11-29",
+     "sessions": 3062,
+     "verified": 3047
+    },
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-03",
+     "days": 2,
+     "peak": 4627,
+     "peak_day": "2026-12-03",
+     "sessions": 5947,
+     "verified": 3895
+    },
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-08",
+     "days": 4,
+     "peak": 10092,
+     "peak_day": "2026-12-08",
+     "sessions": 23398,
+     "verified": 17647
+    }
+   ],
+   "gaps_days": [
+    4,
+    4,
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "2F1CD804-FE45-F12B-9723-240962EBA6F8",
+   "median": 356,
+   "threshold": 1068,
+   "episodes": [
+    {
+     "start": "2026-11-20",
+     "end": "2026-11-20",
+     "days": 1,
+     "peak": 1462,
+     "peak_day": "2026-11-20",
+     "sessions": 1462,
+     "verified": 0
+    },
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-25",
+     "days": 1,
+     "peak": 1296,
+     "peak_day": "2026-11-25",
+     "sessions": 1296,
+     "verified": 1254
+    },
+    {
+     "start": "2026-11-28",
+     "end": "2026-11-28",
+     "days": 1,
+     "peak": 7456,
+     "peak_day": "2026-11-28",
+     "sessions": 7456,
+     "verified": 6971
+    },
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 1527,
+     "peak_day": "2026-12-03",
+     "sessions": 1527,
+     "verified": 1441
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 1288,
+     "peak_day": "2026-12-13",
+     "sessions": 1288,
+     "verified": 1127
+    }
+   ],
+   "gaps_days": [
+    5,
+    3,
+    5,
+    10
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 5,
+   "kind": "recurring"
+  },
+  {
+   "key": "7A946A46-88B6-40F4-9A8E-7286D122B384",
+   "median": 124,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-23",
+     "days": 2,
+     "peak": 1591,
+     "peak_day": "2026-11-22",
+     "sessions": 2664,
+     "verified": 578
+    },
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-25",
+     "days": 1,
+     "peak": 2185,
+     "peak_day": "2026-11-25",
+     "sessions": 2185,
+     "verified": 122
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "days": 1,
+     "peak": 3559,
+     "peak_day": "2026-12-06",
+     "sessions": 3559,
+     "verified": 134
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-08",
+     "days": 1,
+     "peak": 2127,
+     "peak_day": "2026-12-08",
+     "sessions": 2127,
+     "verified": 95
+    }
+   ],
+   "gaps_days": [
+    3,
+    11,
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "513F48D7-3DCD-468D-8557-EFF418CF794D",
+   "median": 59,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-02",
+     "days": 2,
+     "peak": 3397,
+     "peak_day": "2026-12-02",
+     "sessions": 5332,
+     "verified": 3021
+    },
+    {
+     "start": "2026-12-04",
+     "end": "2026-12-04",
+     "days": 1,
+     "peak": 1229,
+     "peak_day": "2026-12-04",
+     "sessions": 1229,
+     "verified": 340
+    }
+   ],
+   "gaps_days": [
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 220294,
+   "threshold": 660882,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    9508,
+    228
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "54B78A70-0DD3-455D-BA99-AB5CB14276CF",
+   "median": 4305,
+   "threshold": 12915,
+   "episodes": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-13",
+     "days": 9,
+     "peak": 76445,
+     "peak_day": "2026-12-11",
+     "sessions": 611486,
+     "verified": 1700
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    1911,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "persistent"
+  },
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 7333,
+   "threshold": 21999,
+   "episodes": [
+    {
+     "start": "2026-11-26",
+     "end": "2026-11-27",
+     "days": 2,
+     "peak": 30971,
+     "peak_day": "2026-11-26",
+     "sessions": 53405,
+     "verified": 2678
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "persistent"
+  },
+  {
+   "key": "CC3F2AEA-6C11-493B-A83B-7BA702D7525F",
+   "median": 13025,
+   "threshold": 39075,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    438,
+    8
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "2BF0FE95-9FB3-45E0-9CB9-3F5B5A8465B1",
+   "median": 2221,
+   "threshold": 6663,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "430FF2C3-1AB1-40B7-8BE7-44FC683FE02C",
+   "median": 132,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 17469,
+     "peak_day": "2026-11-19",
+     "sessions": 17469,
+     "verified": 13058
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B5B07C8C-F93F-44A8-A353-4A47B8AD5238",
+   "median": 92,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 4241,
+     "peak_day": "2026-12-12",
+     "sessions": 6345,
+     "verified": 4565
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD",
+   "median": 7,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 1856,
+     "peak_day": "2026-12-13",
+     "sessions": 1856,
+     "verified": 1086
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B0217B00-2CA4-41CC-925D-1EEB57BFFC2F",
+   "median": 82,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-25",
+     "days": 1,
+     "peak": 1074,
+     "peak_day": "2026-11-25",
+     "sessions": 1074,
+     "verified": 83
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "FAD1C7FA-A58F-4D30-93D5-87D1A4E3C641",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "ends_cl_ct_before_cl_tz_grease": [
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 148307,
+   "threshold": 444921,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-24",
+     "days": 6,
+     "peak": 9110719,
+     "peak_day": "2026-11-20",
+     "sessions": 23302618,
+     "verified": 665266
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-12-01",
+     "days": 3,
+     "peak": 170024703,
+     "peak_day": "2026-11-30",
+     "sessions": 252691572,
+     "verified": 15251
+    }
+   ],
+   "gaps_days": [
+    10
+   ],
+   "today": [
+    171,
+    73
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA",
+   "median": 106,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-23",
+     "days": 1,
+     "peak": 7069,
+     "peak_day": "2026-11-23",
+     "sessions": 7069,
+     "verified": 6518
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-08",
+     "days": 3,
+     "peak": 33851,
+     "peak_day": "2026-12-07",
+     "sessions": 50076,
+     "verified": 35083
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "days": 1,
+     "peak": 216991,
+     "peak_day": "2026-12-12",
+     "sessions": 216991,
+     "verified": 134599
+    }
+   ],
+   "gaps_days": [
+    13,
+    6
+   ],
+   "today": [
+    49,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 1246,
+   "threshold": 3738,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 16983,
+     "peak_day": "2026-11-19",
+     "sessions": 16983,
+     "verified": 13272
+    },
+    {
+     "start": "2026-11-21",
+     "end": "2026-11-21",
+     "days": 1,
+     "peak": 5945,
+     "peak_day": "2026-11-21",
+     "sessions": 5945,
+     "verified": 449
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-24",
+     "days": 2,
+     "peak": 60826,
+     "peak_day": "2026-11-23",
+     "sessions": 70060,
+     "verified": 51005
+    },
+    {
+     "start": "2026-11-26",
+     "end": "2026-11-27",
+     "days": 2,
+     "peak": 30657,
+     "peak_day": "2026-11-27",
+     "sessions": 56013,
+     "verified": 18646
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 5764,
+     "peak_day": "2026-11-29",
+     "sessions": 5764,
+     "verified": 5254
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-01",
+     "days": 1,
+     "peak": 65312,
+     "peak_day": "2026-12-01",
+     "sessions": 65312,
+     "verified": 158
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-10",
+     "days": 2,
+     "peak": 40297,
+     "peak_day": "2026-12-09",
+     "sessions": 49113,
+     "verified": 10015
+    }
+   ],
+   "gaps_days": [
+    2,
+    2,
+    3,
+    3,
+    2,
+    8
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 7,
+   "kind": "recurring"
+  },
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 1288,
+   "threshold": 3864,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 9417,
+     "peak_day": "2026-11-19",
+     "sessions": 9417,
+     "verified": 9279
+    },
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 23781,
+     "peak_day": "2026-11-22",
+     "sessions": 23781,
+     "verified": 22409
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 14074,
+     "peak_day": "2026-11-29",
+     "sessions": 14074,
+     "verified": 13339
+    },
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-02",
+     "days": 1,
+     "peak": 8598,
+     "peak_day": "2026-12-02",
+     "sessions": 8598,
+     "verified": 8163
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "days": 1,
+     "peak": 21498,
+     "peak_day": "2026-12-06",
+     "sessions": 21498,
+     "verified": 16311
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 17278,
+     "peak_day": "2026-12-13",
+     "sessions": 17278,
+     "verified": 14678
+    }
+   ],
+   "gaps_days": [
+    3,
+    7,
+    3,
+    4,
+    7
+   ],
+   "today": [
+    44,
+    44
+   ],
+   "today_burst": false,
+   "n_episodes": 6,
+   "kind": "recurring"
+  },
+  {
+   "key": "F82162A1-2E05-485A-BD5E-C4DF6F7486FC",
+   "median": 41,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-24",
+     "days": 1,
+     "peak": 3257,
+     "peak_day": "2026-11-24",
+     "sessions": 3257,
+     "verified": 3221
+    },
+    {
+     "start": "2026-11-28",
+     "end": "2026-11-29",
+     "days": 2,
+     "peak": 1807,
+     "peak_day": "2026-11-29",
+     "sessions": 3190,
+     "verified": 3159
+    },
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-03",
+     "days": 2,
+     "peak": 4697,
+     "peak_day": "2026-12-03",
+     "sessions": 6044,
+     "verified": 3959
+    },
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-08",
+     "days": 4,
+     "peak": 10187,
+     "peak_day": "2026-12-08",
+     "sessions": 23760,
+     "verified": 17923
+    }
+   ],
+   "gaps_days": [
+    4,
+    4,
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "12D76D4C-5EDF-4EB4-A84D-042C497A9610",
+   "median": 94,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-07",
+     "days": 1,
+     "peak": 3505,
+     "peak_day": "2026-12-07",
+     "sessions": 3505,
+     "verified": 2236
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-12",
+     "days": 2,
+     "peak": 9489,
+     "peak_day": "2026-12-11",
+     "sessions": 18334,
+     "verified": 6
+    }
+   ],
+   "gaps_days": [
+    4
+   ],
+   "today": [
+    5929,
+    0
+   ],
+   "today_burst": true,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "7A946A46-88B6-40F4-9A8E-7286D122B384",
+   "median": 34,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-02",
+     "days": 1,
+     "peak": 6584,
+     "peak_day": "2026-12-02",
+     "sessions": 6584,
+     "verified": 14
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-09",
+     "days": 2,
+     "peak": 1546,
+     "peak_day": "2026-12-08",
+     "sessions": 3057,
+     "verified": 37
+    }
+   ],
+   "gaps_days": [
+    6
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "E191DADD-00A4-46D9-BC38-89721CB34BC7",
+   "median": 582,
+   "threshold": 1746,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 5061,
+     "peak_day": "2026-11-22",
+     "sessions": 5061,
+     "verified": 4984
+    },
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-25",
+     "days": 2,
+     "peak": 4992,
+     "peak_day": "2026-11-24",
+     "sessions": 6799,
+     "verified": 4723
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 5980,
+     "peak_day": "2026-12-10",
+     "sessions": 27787,
+     "verified": 256
+    }
+   ],
+   "gaps_days": [
+    2,
+    15
+   ],
+   "today": [
+    205,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "513F48D7-3DCD-468D-8557-EFF418CF794D",
+   "median": 88,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-02",
+     "days": 2,
+     "peak": 3523,
+     "peak_day": "2026-12-02",
+     "sessions": 5499,
+     "verified": 3050
+    },
+    {
+     "start": "2026-12-04",
+     "end": "2026-12-04",
+     "days": 1,
+     "peak": 1239,
+     "peak_day": "2026-12-04",
+     "sessions": 1239,
+     "verified": 345
+    }
+   ],
+   "gaps_days": [
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "430FF2C3-1AB1-40B7-8BE7-44FC683FE02C",
+   "median": 856404,
+   "threshold": 2569212,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 216711,
+   "threshold": 650133,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    9701,
+    262
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C",
+   "median": 39241,
+   "threshold": 117723,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    2757,
+    176
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "54B78A70-0DD3-455D-BA99-AB5CB14276CF",
+   "median": 4386,
+   "threshold": 13158,
+   "episodes": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-13",
+     "days": 9,
+     "peak": 86011,
+     "peak_day": "2026-12-07",
+     "sessions": 680017,
+     "verified": 2866
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    1911,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "persistent"
+  },
+  {
+   "key": "2BF0FE95-9FB3-45E0-9CB9-3F5B5A8465B1",
+   "median": 3054,
+   "threshold": 9162,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    29,
+    26
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "EEE19E8E-9269-2EBD-7AD5-EE149237BA46",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 10880,
+     "peak_day": "2026-12-11",
+     "sessions": 10880,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B5B07C8C-F93F-44A8-A353-4A47B8AD5238",
+   "median": 98,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 4248,
+     "peak_day": "2026-12-12",
+     "sessions": 6379,
+     "verified": 4557
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD",
+   "median": 30,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 1954,
+     "peak_day": "2026-12-13",
+     "sessions": 1954,
+     "verified": 1149
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "AD73B601-F0A9-459E-B619-838E01BA7EDB",
+   "median": 142,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-08",
+     "days": 1,
+     "peak": 1194,
+     "peak_day": "2026-12-08",
+     "sessions": 1194,
+     "verified": 191
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "12542EDB-1782-4932-A841-D2D21B6BBB9C",
+   "median": 11,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-26",
+     "end": "2026-11-27",
+     "days": 2,
+     "peak": 1132,
+     "peak_day": "2026-11-26",
+     "sessions": 2183,
+     "verified": 1637
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B0217B00-2CA4-41CC-925D-1EEB57BFFC2F",
+   "median": 26,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-02",
+     "days": 1,
+     "peak": 1094,
+     "peak_day": "2026-12-02",
+     "sessions": 1094,
+     "verified": 22
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "FAD1C7FA-A58F-4D30-93D5-87D1A4E3C641",
+   "median": 23,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "CF5C61EE-F062-45DF-A32F-E9398E2B4E0D",
+   "median": 2,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "D4EC8D04-608C-483B-8841-5D69FA1A7001",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "8BAAFE0D-A867-4813-96D5-ABAF2C0D9B93",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "ct_before_cl_dp_spoof_di_dict3": [
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-22",
+     "days": 4,
+     "peak": 12382,
+     "peak_day": "2026-11-21",
+     "sessions": 20933,
+     "verified": 6818
+    },
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-24",
+     "days": 1,
+     "peak": 2684,
+     "peak_day": "2026-11-24",
+     "sessions": 2684,
+     "verified": 1141
+    }
+   ],
+   "gaps_days": [
+    5
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 123,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 1195,
+     "peak_day": "2026-11-19",
+     "sessions": 1195,
+     "verified": 1188
+    },
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 1716,
+     "peak_day": "2026-11-22",
+     "sessions": 1716,
+     "verified": 1650
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 1520,
+     "peak_day": "2026-11-29",
+     "sessions": 1520,
+     "verified": 1422
+    },
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-02",
+     "days": 1,
+     "peak": 1786,
+     "peak_day": "2026-12-02",
+     "sessions": 1786,
+     "verified": 1682
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "days": 1,
+     "peak": 2449,
+     "peak_day": "2026-12-06",
+     "sessions": 2449,
+     "verified": 2321
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 4684,
+     "peak_day": "2026-12-13",
+     "sessions": 4684,
+     "verified": 3900
+    }
+   ],
+   "gaps_days": [
+    3,
+    7,
+    3,
+    4,
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 6,
+   "kind": "recurring"
+  },
+  {
+   "key": "430FF2C3-1AB1-40B7-8BE7-44FC683FE02C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 1162,
+     "peak_day": "2026-11-29",
+     "sessions": 1162,
+     "verified": 975
+    },
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-04",
+     "days": 2,
+     "peak": 1119,
+     "peak_day": "2026-12-03",
+     "sessions": 2188,
+     "verified": 2062
+    }
+   ],
+   "gaps_days": [
+    4
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "9B8ED233-984B-4DE5-A7B6-3A370D9FF48B",
+   "median": 3389,
+   "threshold": 10167,
+   "episodes": [
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-01",
+     "days": 1,
+     "peak": 11259,
+     "peak_day": "2026-12-01",
+     "sessions": 11259,
+     "verified": 9433
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "persistent"
+  },
+  {
+   "key": "BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C",
+   "median": 2610,
+   "threshold": 7830,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    107,
+    67
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-12",
+     "days": 4,
+     "peak": 4791,
+     "peak_day": "2026-12-09",
+     "sessions": 12674,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    46,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "FAD1C7FA-A58F-4D30-93D5-87D1A4E3C641",
+   "median": 772,
+   "threshold": 2316,
+   "episodes": [
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-30",
+     "days": 2,
+     "peak": 4245,
+     "peak_day": "2026-11-29",
+     "sessions": 7278,
+     "verified": 1332
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09",
+     "days": 1,
+     "peak": 3621,
+     "peak_day": "2026-12-09",
+     "sessions": 3621,
+     "verified": 938
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 770,
+   "threshold": 2310,
+   "episodes": [
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-24",
+     "days": 1,
+     "peak": 2312,
+     "peak_day": "2026-11-24",
+     "sessions": 2312,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-12",
+     "days": 2,
+     "peak": 1862,
+     "peak_day": "2026-12-11",
+     "sessions": 3098,
+     "verified": 2820
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 58,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-24",
+     "days": 1,
+     "peak": 1149,
+     "peak_day": "2026-11-24",
+     "sessions": 1149,
+     "verified": 835
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "AD73B601-F0A9-459E-B619-838E01BA7EDB",
+   "median": 78,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "B5B07C8C-F93F-44A8-A353-4A47B8AD5238",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "513F48D7-3DCD-468D-8557-EFF418CF794D",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "4DD22AF2-94A7-4F86-8A2B-C91DEB011C24",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD",
+   "median": 4,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "F82162A1-2E05-485A-BD5E-C4DF6F7486FC",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "942A102E-8D3A-4F0F-9ED3-13CA6D754952",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "8F5905D7-1435-4252-87B2-F902B2C7FD74",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "54B78A70-0DD3-455D-BA99-AB5CB14276CF",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "rta_isp_velocity_pagebio": [
+  {
+   "key": "DE24F792-2F8A-4CDC-BF2D-70F94BF1660A",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-30",
+     "end": "2026-11-30",
+     "days": 1,
+     "peak": 3638,
+     "peak_day": "2026-11-30",
+     "sessions": 3638,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 3261,
+     "peak_day": "2026-12-13",
+     "sessions": 3261,
+     "verified": 732
+    }
+   ],
+   "gaps_days": [
+    13
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "CDB38584-ABDB-4342-BCED-6F5067CBC8DC",
+   "median": 761,
+   "threshold": 2283,
+   "episodes": [
+    {
+     "start": "2026-11-26",
+     "end": "2026-11-26",
+     "days": 1,
+     "peak": 3492,
+     "peak_day": "2026-11-26",
+     "sessions": 3492,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-01",
+     "days": 1,
+     "peak": 2424,
+     "peak_day": "2026-12-01",
+     "sessions": 2424,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-10",
+     "days": 2,
+     "peak": 2981,
+     "peak_day": "2026-12-10",
+     "sessions": 5804,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [
+    5,
+    8
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 273546,
+     "peak_day": "2026-12-13",
+     "sessions": 273546,
+     "verified": 7036
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "2BF0FE95-9FB3-45E0-9CB9-3F5B5A8465B1",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 11960,
+     "peak_day": "2026-11-29",
+     "sessions": 11960,
+     "verified": 11517
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "FB98C7DB-7AFF-DD4C-A55B-6CF11267BC91",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 8588,
+     "peak_day": "2026-12-10",
+     "sessions": 8588,
+     "verified": 1142
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "54B78A70-0DD3-455D-BA99-AB5CB14276CF",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 4367,
+     "peak_day": "2026-12-12",
+     "sessions": 7056,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "430FF2C3-1AB1-40B7-8BE7-44FC683FE02C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "4D297134-67EC-B943-E0E9-79E2E0D9F8DB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "513F48D7-3DCD-468D-8557-EFF418CF794D",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "CF5C61EE-F062-45DF-A32F-E9398E2B4E0D",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "ends_te_dp_spoof": [
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 119524,
+   "threshold": 358572,
+   "episodes": [
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-30",
+     "days": 2,
+     "peak": 748134,
+     "peak_day": "2026-11-29",
+     "sessions": 1344810,
+     "verified": 289627
+    },
+    {
+     "start": "2026-12-04",
+     "end": "2026-12-04",
+     "days": 1,
+     "peak": 872657,
+     "peak_day": "2026-12-04",
+     "sessions": 872657,
+     "verified": 51106
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-08",
+     "days": 3,
+     "peak": 2826532,
+     "peak_day": "2026-12-08",
+     "sessions": 3868976,
+     "verified": 34093
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 21797744,
+     "peak_day": "2026-12-13",
+     "sessions": 22209242,
+     "verified": 110019
+    }
+   ],
+   "gaps_days": [
+    5,
+    2,
+    6
+   ],
+   "today": [
+    801907,
+    0
+   ],
+   "today_burst": true,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C",
+   "median": 592,
+   "threshold": 1776,
+   "episodes": [
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-02",
+     "days": 1,
+     "peak": 2024,
+     "peak_day": "2026-12-02",
+     "sessions": 2024,
+     "verified": 637
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 11847,
+     "peak_day": "2026-12-13",
+     "sessions": 20109,
+     "verified": 18099
+    }
+   ],
+   "gaps_days": [
+    10
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "FAD1C7FA-A58F-4D30-93D5-87D1A4E3C641",
+   "median": 127,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-26",
+     "end": "2026-11-26",
+     "days": 1,
+     "peak": 5202,
+     "peak_day": "2026-11-26",
+     "sessions": 5202,
+     "verified": 6
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-02",
+     "days": 3,
+     "peak": 9370,
+     "peak_day": "2026-12-01",
+     "sessions": 16607,
+     "verified": 57
+    },
+    {
+     "start": "2026-12-04",
+     "end": "2026-12-04",
+     "days": 1,
+     "peak": 3910,
+     "peak_day": "2026-12-04",
+     "sessions": 3910,
+     "verified": 16
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09",
+     "days": 1,
+     "peak": 1453,
+     "peak_day": "2026-12-09",
+     "sessions": 1453,
+     "verified": 375
+    }
+   ],
+   "gaps_days": [
+    4,
+    4,
+    5
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 3,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-21",
+     "end": "2026-11-21",
+     "days": 1,
+     "peak": 9130,
+     "peak_day": "2026-11-21",
+     "sessions": 9130,
+     "verified": 9123
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "days": 1,
+     "peak": 3715,
+     "peak_day": "2026-12-06",
+     "sessions": 3715,
+     "verified": 3436
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-11",
+     "days": 2,
+     "peak": 2290,
+     "peak_day": "2026-12-10",
+     "sessions": 3609,
+     "verified": 2579
+    }
+   ],
+   "gaps_days": [
+    15,
+    4
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "2BF0FE95-9FB3-45E0-9CB9-3F5B5A8465B1",
+   "median": 705,
+   "threshold": 2115,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09",
+     "days": 1,
+     "peak": 3699,
+     "peak_day": "2026-12-09",
+     "sessions": 3699,
+     "verified": 217
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 2926,
+     "peak_day": "2026-12-13",
+     "sessions": 5348,
+     "verified": 233
+    }
+   ],
+   "gaps_days": [
+    3
+   ],
+   "today": [
+    100,
+    6
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "DE24F792-2F8A-4CDC-BF2D-70F94BF1660A",
+   "median": 1666,
+   "threshold": 4998,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    98,
+    95
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA",
+   "median": 85,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-10",
+     "days": 2,
+     "peak": 33366,
+     "peak_day": "2026-12-09",
+     "sessions": 35908,
+     "verified": 13543
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-12",
+     "days": 4,
+     "peak": 3955,
+     "peak_day": "2026-12-12",
+     "sessions": 10735,
+     "verified": 10062
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B5B07C8C-F93F-44A8-A353-4A47B8AD5238",
+   "median": 3,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 1183,
+     "peak_day": "2026-12-11",
+     "sessions": 1183,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 2,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "8F5905D7-1435-4252-87B2-F902B2C7FD74",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "513F48D7-3DCD-468D-8557-EFF418CF794D",
+   "median": 4,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "AD73B601-F0A9-459E-B619-838E01BA7EDB",
+   "median": 5,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "DB4DC857-0913-46C5-8D96-E7EF9FBB83B2",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "B81C9A69-A838-48B2-8720-BCD00A823A94",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "942A102E-8D3A-4F0F-9ED3-13CA6D754952",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "single_click_dp_spoof": [
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 29153,
+   "threshold": 87459,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 98855,
+     "peak_day": "2026-12-03",
+     "sessions": 98855,
+     "verified": 9863
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-09",
+     "days": 2,
+     "peak": 1474898,
+     "peak_day": "2026-12-08",
+     "sessions": 1592179,
+     "verified": 52873
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 192804,
+     "peak_day": "2026-12-13",
+     "sessions": 192804,
+     "verified": 90061
+    }
+   ],
+   "gaps_days": [
+    5,
+    5
+   ],
+   "today": [
+    163,
+    34
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 15915,
+   "threshold": 47745,
+   "episodes": [
+    {
+     "start": "2026-11-20",
+     "end": "2026-11-21",
+     "days": 2,
+     "peak": 85751,
+     "peak_day": "2026-11-20",
+     "sessions": 150643,
+     "verified": 108222
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 75843,
+     "peak_day": "2026-12-10",
+     "sessions": 75843,
+     "verified": 577
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 72812,
+     "peak_day": "2026-12-13",
+     "sessions": 72812,
+     "verified": 111
+    }
+   ],
+   "gaps_days": [
+    20,
+    3
+   ],
+   "today": [
+    2592,
+    1
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 1249,
+   "threshold": 3747,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 9728,
+     "peak_day": "2026-11-19",
+     "sessions": 9728,
+     "verified": 9560
+    },
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 21834,
+     "peak_day": "2026-11-22",
+     "sessions": 21834,
+     "verified": 21082
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 13939,
+     "peak_day": "2026-11-29",
+     "sessions": 13939,
+     "verified": 13326
+    },
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-02",
+     "days": 1,
+     "peak": 8220,
+     "peak_day": "2026-12-02",
+     "sessions": 8220,
+     "verified": 7881
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "days": 1,
+     "peak": 8053,
+     "peak_day": "2026-12-06",
+     "sessions": 8053,
+     "verified": 7652
+    }
+   ],
+   "gaps_days": [
+    3,
+    7,
+    3,
+    4
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 5,
+   "kind": "recurring"
+  },
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 33,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-01",
+     "days": 1,
+     "peak": 1099,
+     "peak_day": "2026-12-01",
+     "sessions": 1099,
+     "verified": 876
+    },
+    {
+     "start": "2026-12-04",
+     "end": "2026-12-04",
+     "days": 1,
+     "peak": 1013,
+     "peak_day": "2026-12-04",
+     "sessions": 1013,
+     "verified": 783
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-07",
+     "days": 1,
+     "peak": 3430,
+     "peak_day": "2026-12-07",
+     "sessions": 3430,
+     "verified": 2781
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 14858,
+     "peak_day": "2026-12-11",
+     "sessions": 14858,
+     "verified": 1585
+    }
+   ],
+   "gaps_days": [
+    3,
+    3,
+    4
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD",
+   "median": 55,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-20",
+     "days": 2,
+     "peak": 7107,
+     "peak_day": "2026-11-20",
+     "sessions": 10690,
+     "verified": 1264
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-08",
+     "days": 1,
+     "peak": 4057,
+     "peak_day": "2026-12-08",
+     "sessions": 4057,
+     "verified": 46
+    }
+   ],
+   "gaps_days": [
+    19
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "FB98C7DB-7AFF-DD4C-A55B-6CF11267BC91",
+   "median": 64,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-20",
+     "end": "2026-11-20",
+     "days": 1,
+     "peak": 5322,
+     "peak_day": "2026-11-20",
+     "sessions": 5322,
+     "verified": 2489
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 2328,
+     "peak_day": "2026-12-10",
+     "sessions": 2328,
+     "verified": 381
+    }
+   ],
+   "gaps_days": [
+    20
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 2105,
+   "threshold": 6315,
+   "episodes": [
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-09",
+     "days": 3,
+     "peak": 13054,
+     "peak_day": "2026-12-08",
+     "sessions": 29014,
+     "verified": 18360
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    137,
+    131
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "persistent"
+  },
+  {
+   "key": "CC3F2AEA-6C11-493B-A83B-7BA702D7525F",
+   "median": 3128,
+   "threshold": 9384,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    107,
+    10
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "8A1EAD4C-ABA1-4A1D-87DD-87521C761AF4",
+   "median": 1643,
+   "threshold": 4929,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    37,
+    27
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "EEE19E8E-9269-2EBD-7AD5-EE149237BA46",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 7165,
+     "peak_day": "2026-12-11",
+     "sessions": 7165,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "2BF0FE95-9FB3-45E0-9CB9-3F5B5A8465B1",
+   "median": 602,
+   "threshold": 1806,
+   "episodes": [
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-24",
+     "days": 1,
+     "peak": 3853,
+     "peak_day": "2026-11-24",
+     "sessions": 3853,
+     "verified": 140
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-12",
+     "days": 2,
+     "peak": 2381,
+     "peak_day": "2026-12-11",
+     "sessions": 3847,
+     "verified": 3696
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "F82162A1-2E05-485A-BD5E-C4DF6F7486FC",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 2116,
+     "peak_day": "2026-12-03",
+     "sessions": 2116,
+     "verified": 1676
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "12D76D4C-5EDF-4EB4-A84D-042C497A9610",
+   "median": 39,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 1273,
+     "peak_day": "2026-12-11",
+     "sessions": 1273,
+     "verified": 19
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    106,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B5B07C8C-F93F-44A8-A353-4A47B8AD5238",
+   "median": 7,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "12542EDB-1782-4932-A841-D2D21B6BBB9C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "8BAAFE0D-A867-4813-96D5-ABAF2C0D9B93",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "dishort300_dp_spoof_ja4_dict1": [
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 1109,
+   "threshold": 3327,
+   "episodes": [
+    {
+     "start": "2026-11-21",
+     "end": "2026-11-22",
+     "days": 2,
+     "peak": 2922329,
+     "peak_day": "2026-11-22",
+     "sessions": 4168853,
+     "verified": 453569
+    },
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-26",
+     "days": 2,
+     "peak": 1081245,
+     "peak_day": "2026-11-25",
+     "sessions": 1526267,
+     "verified": 139363
+    },
+    {
+     "start": "2026-11-28",
+     "end": "2026-11-28",
+     "days": 1,
+     "peak": 26416,
+     "peak_day": "2026-11-28",
+     "sessions": 26416,
+     "verified": 7
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "days": 1,
+     "peak": 57648,
+     "peak_day": "2026-12-06",
+     "sessions": 57648,
+     "verified": 50254
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-13",
+     "days": 6,
+     "peak": 115211,
+     "peak_day": "2026-12-09",
+     "sessions": 217149,
+     "verified": 112649
+    }
+   ],
+   "gaps_days": [
+    4,
+    3,
+    8,
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 5,
+   "kind": "recurring"
+  },
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-23",
+     "days": 2,
+     "peak": 44701,
+     "peak_day": "2026-11-22",
+     "sessions": 51395,
+     "verified": 41417
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 49322,
+     "peak_day": "2026-11-29",
+     "sessions": 49322,
+     "verified": 39858
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-07",
+     "days": 2,
+     "peak": 46875,
+     "peak_day": "2026-12-06",
+     "sessions": 56581,
+     "verified": 45016
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 52542,
+     "peak_day": "2026-12-13",
+     "sessions": 52542,
+     "verified": 45004
+    }
+   ],
+   "gaps_days": [
+    7,
+    7,
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-20",
+     "days": 2,
+     "peak": 2006,
+     "peak_day": "2026-11-19",
+     "sessions": 3511,
+     "verified": 0
+    },
+    {
+     "start": "2026-11-26",
+     "end": "2026-11-27",
+     "days": 2,
+     "peak": 23867,
+     "peak_day": "2026-11-26",
+     "sessions": 37276,
+     "verified": 55
+    }
+   ],
+   "gaps_days": [
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "9FB8A1A8-6ABD-4790-B6EA-E2058C1A594D",
+   "median": 103,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-20",
+     "end": "2026-11-21",
+     "days": 2,
+     "peak": 2576,
+     "peak_day": "2026-11-21",
+     "sessions": 4400,
+     "verified": 1571
+    },
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-25",
+     "days": 1,
+     "peak": 2351,
+     "peak_day": "2026-11-25",
+     "sessions": 2351,
+     "verified": 1583
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-11-30",
+     "days": 1,
+     "peak": 1579,
+     "peak_day": "2026-11-30",
+     "sessions": 1579,
+     "verified": 1296
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-11",
+     "days": 2,
+     "peak": 2815,
+     "peak_day": "2026-12-10",
+     "sessions": 4098,
+     "verified": 2664
+    }
+   ],
+   "gaps_days": [
+    5,
+    5,
+    10
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "9B8ED233-984B-4DE5-A7B6-3A370D9FF48B",
+   "median": 2810,
+   "threshold": 8430,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    57,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "F181C513-DDC3-4063-89A9-C94BBA86E5C8",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 62240,
+     "peak_day": "2026-12-13",
+     "sessions": 80105,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    3580,
+    0
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 36454,
+     "peak_day": "2026-12-10",
+     "sessions": 82190,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    218,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "430FF2C3-1AB1-40B7-8BE7-44FC683FE02C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 16498,
+     "peak_day": "2026-11-19",
+     "sessions": 16498,
+     "verified": 12068
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "EE844FC3-499D-4A4D-A643-D7400F0FD4DE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "days": 1,
+     "peak": 14944,
+     "peak_day": "2026-12-12",
+     "sessions": 14944,
+     "verified": 14892
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "7BA04117-FC6C-4968-834C-DC69A7D0AD58",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 8342,
+     "peak_day": "2026-12-13",
+     "sessions": 8342,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    2742,
+    0
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-05",
+     "days": 1,
+     "peak": 7947,
+     "peak_day": "2026-12-05",
+     "sessions": 7947,
+     "verified": 7793
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B5B07C8C-F93F-44A8-A353-4A47B8AD5238",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 1423,
+     "peak_day": "2026-12-11",
+     "sessions": 1423,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "DE24F792-2F8A-4CDC-BF2D-70F94BF1660A",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-24",
+     "days": 1,
+     "peak": 1147,
+     "peak_day": "2026-11-24",
+     "sessions": 1147,
+     "verified": 1
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "2BF0FE95-9FB3-45E0-9CB9-3F5B5A8465B1",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "F5675B21-025B-4843-983C-38D86DEB394B",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "12D76D4C-5EDF-4EB4-A84D-042C497A9610",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "DB4DC857-0913-46C5-8D96-E7EF9FBB83B2",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "F7C0768A-A5B0-422A-BC5F-5912456296EE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "AD73B601-F0A9-459E-B619-838E01BA7EDB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "D4EC8D04-608C-483B-8841-5D69FA1A7001",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "dishort300_didict7_hrsig": [
+  {
+   "key": "DE24F792-2F8A-4CDC-BF2D-70F94BF1660A",
+   "median": 175,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-25",
+     "days": 1,
+     "peak": 3500,
+     "peak_day": "2026-11-25",
+     "sessions": 3500,
+     "verified": 1263
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-08",
+     "days": 2,
+     "peak": 1739,
+     "peak_day": "2026-12-07",
+     "sessions": 3200,
+     "verified": 2671
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-11",
+     "days": 2,
+     "peak": 1904,
+     "peak_day": "2026-12-11",
+     "sessions": 3347,
+     "verified": 898
+    }
+   ],
+   "gaps_days": [
+    12,
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09",
+     "days": 1,
+     "peak": 9609,
+     "peak_day": "2026-12-09",
+     "sessions": 9609,
+     "verified": 2447
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "secchua_webgl_dp_spoof": [
+  {
+   "key": "BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C",
+   "median": 13507,
+   "threshold": 40521,
+   "episodes": [
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-04",
+     "days": 4,
+     "peak": 119906,
+     "peak_day": "2026-12-04",
+     "sessions": 287526,
+     "verified": 69256
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-11",
+     "days": 5,
+     "peak": 66775,
+     "peak_day": "2026-12-08",
+     "sessions": 298160,
+     "verified": 38824
+    }
+   ],
+   "gaps_days": [
+    6
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD",
+   "median": 3590,
+   "threshold": 10770,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-20",
+     "days": 2,
+     "peak": 26923,
+     "peak_day": "2026-11-19",
+     "sessions": 51368,
+     "verified": 954
+    },
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-23",
+     "days": 2,
+     "peak": 69898,
+     "peak_day": "2026-11-23",
+     "sessions": 86829,
+     "verified": 9
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 11603,
+     "peak_day": "2026-12-10",
+     "sessions": 11603,
+     "verified": 4
+    }
+   ],
+   "gaps_days": [
+    3,
+    18
+   ],
+   "today": [
+    588,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA",
+   "median": 12,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-21",
+     "days": 3,
+     "peak": 67401,
+     "peak_day": "2026-11-20",
+     "sessions": 147504,
+     "verified": 1
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-01",
+     "days": 2,
+     "peak": 12467,
+     "peak_day": "2026-11-30",
+     "sessions": 16245,
+     "verified": 10376
+    }
+   ],
+   "gaps_days": [
+    11
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 4854,
+   "threshold": 14562,
+   "episodes": [
+    {
+     "start": "2026-11-26",
+     "end": "2026-11-26",
+     "days": 1,
+     "peak": 26549,
+     "peak_day": "2026-11-26",
+     "sessions": 26549,
+     "verified": 21657
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 60121,
+     "peak_day": "2026-11-29",
+     "sessions": 60121,
+     "verified": 5130
+    },
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-04",
+     "days": 2,
+     "peak": 62574,
+     "peak_day": "2026-12-03",
+     "sessions": 95188,
+     "verified": 5671
+    }
+   ],
+   "gaps_days": [
+    3,
+    4
+   ],
+   "today": [
+    293,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 1382,
+   "threshold": 4146,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 8323,
+     "peak_day": "2026-11-22",
+     "sessions": 8323,
+     "verified": 415
+    },
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-24",
+     "days": 1,
+     "peak": 4437,
+     "peak_day": "2026-11-24",
+     "sessions": 4437,
+     "verified": 89
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-02",
+     "days": 3,
+     "peak": 16876,
+     "peak_day": "2026-12-02",
+     "sessions": 35174,
+     "verified": 1362
+    },
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-05",
+     "days": 1,
+     "peak": 5178,
+     "peak_day": "2026-12-05",
+     "sessions": 5178,
+     "verified": 3838
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-12",
+     "days": 5,
+     "peak": 29044,
+     "peak_day": "2026-12-12",
+     "sessions": 68509,
+     "verified": 45812
+    }
+   ],
+   "gaps_days": [
+    2,
+    6,
+    5,
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 5,
+   "kind": "recurring"
+  },
+  {
+   "key": "B5B07C8C-F93F-44A8-A353-4A47B8AD5238",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-25",
+     "days": 2,
+     "peak": 2114,
+     "peak_day": "2026-11-24",
+     "sessions": 3795,
+     "verified": 2703
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09",
+     "days": 1,
+     "peak": 27860,
+     "peak_day": "2026-12-09",
+     "sessions": 27860,
+     "verified": 3
+    }
+   ],
+   "gaps_days": [
+    15
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 2107,
+   "threshold": 6321,
+   "episodes": [
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-26",
+     "days": 4,
+     "peak": 17921,
+     "peak_day": "2026-11-26",
+     "sessions": 55313,
+     "verified": 52461
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 11034,
+     "peak_day": "2026-11-29",
+     "sessions": 11034,
+     "verified": 9484
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 21747,
+     "peak_day": "2026-12-13",
+     "sessions": 21747,
+     "verified": 7472
+    }
+   ],
+   "gaps_days": [
+    6,
+    14
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "9FB8A1A8-6ABD-4790-B6EA-E2058C1A594D",
+   "median": 913,
+   "threshold": 2739,
+   "episodes": [
+    {
+     "start": "2026-11-28",
+     "end": "2026-11-28",
+     "days": 1,
+     "peak": 6504,
+     "peak_day": "2026-11-28",
+     "sessions": 6504,
+     "verified": 5673
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-04",
+     "days": 4,
+     "peak": 17400,
+     "peak_day": "2026-12-03",
+     "sessions": 51871,
+     "verified": 46682
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 21442,
+     "peak_day": "2026-12-11",
+     "sessions": 21442,
+     "verified": 20708
+    }
+   ],
+   "gaps_days": [
+    3,
+    10
+   ],
+   "today": [
+    65,
+    4
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 817,
+   "threshold": 2451,
+   "episodes": [
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 7465,
+     "peak_day": "2026-11-29",
+     "sessions": 7465,
+     "verified": 5729
+    },
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-03",
+     "days": 2,
+     "peak": 3333,
+     "peak_day": "2026-12-02",
+     "sessions": 6388,
+     "verified": 2557
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-12",
+     "days": 2,
+     "peak": 10646,
+     "peak_day": "2026-12-11",
+     "sessions": 13856,
+     "verified": 78
+    }
+   ],
+   "gaps_days": [
+    3,
+    9
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "E191DADD-00A4-46D9-BC38-89721CB34BC7",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-25",
+     "days": 1,
+     "peak": 1351,
+     "peak_day": "2026-11-25",
+     "sessions": 1351,
+     "verified": 51
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "days": 1,
+     "peak": 8888,
+     "peak_day": "2026-12-12",
+     "sessions": 8888,
+     "verified": 26
+    }
+   ],
+   "gaps_days": [
+    17
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 35749,
+   "threshold": 107247,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    1278,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "430FF2C3-1AB1-40B7-8BE7-44FC683FE02C",
+   "median": 2123,
+   "threshold": 6369,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    60,
+    60
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-13",
+     "days": 3,
+     "peak": 298124,
+     "peak_day": "2026-12-12",
+     "sessions": 526348,
+     "verified": 7
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-13",
+     "days": 3,
+     "peak": 3267,
+     "peak_day": "2026-12-12",
+     "sessions": 6139,
+     "verified": 4187
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "D1632BAF-6E1B-46C9-9FCF-EC19B49A4B4F",
+   "median": 7,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-10",
+     "days": 3,
+     "peak": 2638,
+     "peak_day": "2026-12-09",
+     "sessions": 6073,
+     "verified": 2651
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "AD73B601-F0A9-459E-B619-838E01BA7EDB",
+   "median": 34,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "days": 1,
+     "peak": 1192,
+     "peak_day": "2026-12-12",
+     "sessions": 1192,
+     "verified": 958
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "appleos_dp_spoof_secfetch": [
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 1850,
+     "peak_day": "2026-11-19",
+     "sessions": 1850,
+     "verified": 0
+    },
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 3617,
+     "peak_day": "2026-11-22",
+     "sessions": 3617,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 1848,
+     "peak_day": "2026-12-03",
+     "sessions": 1848,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 6728,
+     "peak_day": "2026-12-11",
+     "sessions": 6728,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [
+    3,
+    11,
+    8
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "7A946A46-88B6-40F4-9A8E-7286D122B384",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-20",
+     "end": "2026-11-20",
+     "days": 1,
+     "peak": 1032,
+     "peak_day": "2026-11-20",
+     "sessions": 1032,
+     "verified": 0
+    },
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-23",
+     "days": 2,
+     "peak": 1280,
+     "peak_day": "2026-11-22",
+     "sessions": 2295,
+     "verified": 0
+    },
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-25",
+     "days": 1,
+     "peak": 2063,
+     "peak_day": "2026-11-25",
+     "sessions": 2063,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "days": 1,
+     "peak": 2876,
+     "peak_day": "2026-12-06",
+     "sessions": 2876,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [
+    2,
+    3,
+    11
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "F82162A1-2E05-485A-BD5E-C4DF6F7486FC",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "didict3_dishort300": [
+  {
+   "key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-21",
+     "days": 3,
+     "peak": 39628,
+     "peak_day": "2026-11-20",
+     "sessions": 85962,
+     "verified": 0
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-24",
+     "days": 2,
+     "peak": 9327,
+     "peak_day": "2026-11-23",
+     "sessions": 16882,
+     "verified": 5614
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09",
+     "days": 1,
+     "peak": 1430,
+     "peak_day": "2026-12-09",
+     "sessions": 1430,
+     "verified": 395
+    }
+   ],
+   "gaps_days": [
+    4,
+    16
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "DE24F792-2F8A-4CDC-BF2D-70F94BF1660A",
+   "median": 536,
+   "threshold": 1608,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-21",
+     "days": 3,
+     "peak": 14577,
+     "peak_day": "2026-11-20",
+     "sessions": 36567,
+     "verified": 2924
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 2772,
+     "peak_day": "2026-11-29",
+     "sessions": 2772,
+     "verified": 2698
+    },
+    {
+     "start": "2026-12-04",
+     "end": "2026-12-05",
+     "days": 2,
+     "peak": 19320,
+     "peak_day": "2026-12-05",
+     "sessions": 35917,
+     "verified": 35051
+    }
+   ],
+   "gaps_days": [
+    10,
+    5
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "9B8ED233-984B-4DE5-A7B6-3A370D9FF48B",
+   "median": 2116,
+   "threshold": 6348,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    58,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "9FB8A1A8-6ABD-4790-B6EA-E2058C1A594D",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "7BA04117-FC6C-4968-834C-DC69A7D0AD58",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "F82162A1-2E05-485A-BD5E-C4DF6F7486FC",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "A0C1F8BD-F49D-47A8-85F8-F93D9F11E898",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "54B78A70-0DD3-455D-BA99-AB5CB14276CF",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "E8A64FAC-C713-4EB4-85D2-7458E3579D31",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "os_spoof_pagebio": [
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 8258,
+   "threshold": 24774,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 56547,
+     "peak_day": "2026-11-22",
+     "sessions": 56547,
+     "verified": 2077
+    },
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-25",
+     "days": 2,
+     "peak": 41562,
+     "peak_day": "2026-11-24",
+     "sessions": 70487,
+     "verified": 7490
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-02",
+     "days": 2,
+     "peak": 45387,
+     "peak_day": "2026-12-02",
+     "sessions": 89655,
+     "verified": 2527
+    }
+   ],
+   "gaps_days": [
+    2,
+    7
+   ],
+   "today": [
+    132,
+    17
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 748,
+   "threshold": 2244,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 4376,
+     "peak_day": "2026-11-19",
+     "sessions": 4376,
+     "verified": 2193
+    },
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-24",
+     "days": 1,
+     "peak": 3872,
+     "peak_day": "2026-11-24",
+     "sessions": 3872,
+     "verified": 1779
+    },
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-03",
+     "days": 2,
+     "peak": 6731,
+     "peak_day": "2026-12-02",
+     "sessions": 11585,
+     "verified": 4096
+    }
+   ],
+   "gaps_days": [
+    5,
+    8
+   ],
+   "today": [
+    42,
+    17
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "F5675B21-025B-4843-983C-38D86DEB394B",
+   "median": 1207,
+   "threshold": 3621,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-23",
+     "days": 2,
+     "peak": 4101,
+     "peak_day": "2026-11-22",
+     "sessions": 8101,
+     "verified": 337
+    },
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-25",
+     "days": 1,
+     "peak": 3957,
+     "peak_day": "2026-11-25",
+     "sessions": 3957,
+     "verified": 155
+    }
+   ],
+   "gaps_days": [
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "7BA04117-FC6C-4968-834C-DC69A7D0AD58",
+   "median": 198,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "days": 1,
+     "peak": 2013,
+     "peak_day": "2026-12-06",
+     "sessions": 2013,
+     "verified": 632
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-08",
+     "days": 1,
+     "peak": 1255,
+     "peak_day": "2026-12-08",
+     "sessions": 1255,
+     "verified": 113
+    }
+   ],
+   "gaps_days": [
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 48992,
+   "threshold": 146976,
+   "episodes": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-08",
+     "days": 3,
+     "peak": 588956,
+     "peak_day": "2026-12-06",
+     "sessions": 1493866,
+     "verified": 18718
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    1005,
+    11
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "persistent"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 181689,
+   "threshold": 545067,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    8284,
+    794
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "9FB8A1A8-6ABD-4790-B6EA-E2058C1A594D",
+   "median": 65152,
+   "threshold": 195456,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    1857,
+    1423
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "DE24F792-2F8A-4CDC-BF2D-70F94BF1660A",
+   "median": 36028,
+   "threshold": 108084,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    617,
+    470
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "430FF2C3-1AB1-40B7-8BE7-44FC683FE02C",
+   "median": 14822,
+   "threshold": 44466,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    366,
+    365
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "2BF0FE95-9FB3-45E0-9CB9-3F5B5A8465B1",
+   "median": 17107,
+   "threshold": 51321,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    563,
+    21
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "7A946A46-88B6-40F4-9A8E-7286D122B384",
+   "median": 13416,
+   "threshold": 40248,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    664,
+    586
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "AD73B601-F0A9-459E-B619-838E01BA7EDB",
+   "median": 19512,
+   "threshold": 58536,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    514,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "9B8ED233-984B-4DE5-A7B6-3A370D9FF48B",
+   "median": 10052,
+   "threshold": 30156,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    333,
+    14
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "B81C9A69-A838-48B2-8720-BCD00A823A94",
+   "median": 11246,
+   "threshold": 33738,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    389,
+    64
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C",
+   "median": 5524,
+   "threshold": 16572,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    125,
+    1
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "2F1CD804-FE45-F12B-9723-240962EBA6F8",
+   "median": 1829,
+   "threshold": 5487,
+   "episodes": [
+    {
+     "start": "2026-11-20",
+     "end": "2026-11-20",
+     "days": 1,
+     "peak": 6729,
+     "peak_day": "2026-11-20",
+     "sessions": 6729,
+     "verified": 6359
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    38,
+    37
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "persistent"
+  },
+  {
+   "key": "B0217B00-2CA4-41CC-925D-1EEB57BFFC2F",
+   "median": 2631,
+   "threshold": 7893,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    179,
+    128
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "51975FD6-CDA1-4D4B-A7BB-D64A05FCED9B",
+   "median": 2718,
+   "threshold": 8154,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    88,
+    1
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-13",
+     "days": 6,
+     "peak": 56012,
+     "peak_day": "2026-12-11",
+     "sessions": 219900,
+     "verified": 932
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    1261,
+    9
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA",
+   "median": 572,
+   "threshold": 1716,
+   "episodes": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-07",
+     "days": 2,
+     "peak": 3951,
+     "peak_day": "2026-12-07",
+     "sessions": 6113,
+     "verified": 1394
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "E8A64FAC-C713-4EB4-85D2-7458E3579D31",
+   "median": 932,
+   "threshold": 2796,
+   "episodes": [
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-03",
+     "days": 3,
+     "peak": 3567,
+     "peak_day": "2026-12-02",
+     "sessions": 9774,
+     "verified": 28
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "F82162A1-2E05-485A-BD5E-C4DF6F7486FC",
+   "median": 2,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 3300,
+     "peak_day": "2026-12-03",
+     "sessions": 3300,
+     "verified": 2002
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "CF5C61EE-F062-45DF-A32F-E9398E2B4E0D",
+   "median": 5,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 1892,
+     "peak_day": "2026-12-13",
+     "sessions": 1892,
+     "verified": 20
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD",
+   "median": 72,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-25",
+     "days": 1,
+     "peak": 1788,
+     "peak_day": "2026-11-25",
+     "sessions": 1788,
+     "verified": 35
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "447C2794-FFAC-8520-7E87-5F18FA220197",
+   "median": 160,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 1047,
+     "peak_day": "2026-12-11",
+     "sessions": 1047,
+     "verified": 310
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B5B07C8C-F93F-44A8-A353-4A47B8AD5238",
+   "median": 38,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "FB98C7DB-7AFF-DD4C-A55B-6CF11267BC91",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "54B78A70-0DD3-455D-BA99-AB5CB14276CF",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "A0C1F8BD-F49D-47A8-85F8-F93D9F11E898",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "hrsig_lt_dishort300": [
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-10",
+     "days": 2,
+     "peak": 39749,
+     "peak_day": "2026-12-09",
+     "sessions": 41136,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 1214,
+     "peak_day": "2026-12-12",
+     "sessions": 2232,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 5162,
+     "peak_day": "2026-11-19",
+     "sessions": 5162,
+     "verified": 465
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-27",
+     "days": 5,
+     "peak": 7864,
+     "peak_day": "2026-11-26",
+     "sessions": 30412,
+     "verified": 2803
+    },
+    {
+     "start": "2026-12-04",
+     "end": "2026-12-05",
+     "days": 2,
+     "peak": 2708,
+     "peak_day": "2026-12-05",
+     "sessions": 5415,
+     "verified": 5047
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 1417,
+     "peak_day": "2026-12-13",
+     "sessions": 1417,
+     "verified": 1300
+    }
+   ],
+   "gaps_days": [
+    4,
+    11,
+    9
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-26",
+     "end": "2026-11-27",
+     "days": 2,
+     "peak": 3177,
+     "peak_day": "2026-11-26",
+     "sessions": 4264,
+     "verified": 2795
+    },
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 1262,
+     "peak_day": "2026-12-03",
+     "sessions": 1262,
+     "verified": 1260
+    }
+   ],
+   "gaps_days": [
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "942A102E-8D3A-4F0F-9ED3-13CA6D754952",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "hrsig_st_spoofed_os": [
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 196,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-21",
+     "end": "2026-11-22",
+     "days": 2,
+     "peak": 12339,
+     "peak_day": "2026-11-22",
+     "sessions": 13642,
+     "verified": 192
+    },
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-27",
+     "days": 3,
+     "peak": 2115,
+     "peak_day": "2026-11-25",
+     "sessions": 5017,
+     "verified": 164
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-12-02",
+     "days": 4,
+     "peak": 10739,
+     "peak_day": "2026-12-01",
+     "sessions": 19686,
+     "verified": 470
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 1515,
+     "peak_day": "2026-12-10",
+     "sessions": 1515,
+     "verified": 61
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 1075,
+     "peak_day": "2026-12-13",
+     "sessions": 1075,
+     "verified": 998
+    }
+   ],
+   "gaps_days": [
+    4,
+    4,
+    11,
+    3
+   ],
+   "today": [
+    102,
+    97
+   ],
+   "today_burst": false,
+   "n_episodes": 5,
+   "kind": "recurring"
+  },
+  {
+   "key": "9FB8A1A8-6ABD-4790-B6EA-E2058C1A594D",
+   "median": 742,
+   "threshold": 2226,
+   "episodes": [
+    {
+     "start": "2026-11-21",
+     "end": "2026-11-21",
+     "days": 1,
+     "peak": 7329,
+     "peak_day": "2026-11-21",
+     "sessions": 7329,
+     "verified": 4694
+    },
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-26",
+     "days": 2,
+     "peak": 4099,
+     "peak_day": "2026-11-25",
+     "sessions": 6529,
+     "verified": 4680
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-11-30",
+     "days": 1,
+     "peak": 3151,
+     "peak_day": "2026-11-30",
+     "sessions": 3151,
+     "verified": 2475
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-08",
+     "days": 1,
+     "peak": 2299,
+     "peak_day": "2026-12-08",
+     "sessions": 2299,
+     "verified": 1437
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 3632,
+     "peak_day": "2026-12-10",
+     "sessions": 3632,
+     "verified": 2483
+    }
+   ],
+   "gaps_days": [
+    4,
+    5,
+    8,
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 5,
+   "kind": "recurring"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09",
+     "days": 1,
+     "peak": 3158,
+     "peak_day": "2026-12-09",
+     "sessions": 3158,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-12",
+     "days": 2,
+     "peak": 2572,
+     "peak_day": "2026-12-11",
+     "sessions": 4024,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 1,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-20",
+     "end": "2026-11-20",
+     "days": 1,
+     "peak": 2441,
+     "peak_day": "2026-11-20",
+     "sessions": 2441,
+     "verified": 684
+    },
+    {
+     "start": "2026-11-26",
+     "end": "2026-11-27",
+     "days": 2,
+     "peak": 2896,
+     "peak_day": "2026-11-27",
+     "sessions": 4687,
+     "verified": 1307
+    }
+   ],
+   "gaps_days": [
+    6
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "CF5C61EE-F062-45DF-A32F-E9398E2B4E0D",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 1146,
+     "peak_day": "2026-12-13",
+     "sessions": 1146,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  },
+  {
+   "key": "F5675B21-025B-4843-983C-38D86DEB394B",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "hrsig_lt_ipintel_med_pagebio": [
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 2667,
+   "threshold": 8001,
+   "episodes": [
+    {
+     "start": "2026-11-20",
+     "end": "2026-11-20",
+     "days": 1,
+     "peak": 37008,
+     "peak_day": "2026-11-20",
+     "sessions": 37008,
+     "verified": 7544
+    },
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-27",
+     "days": 3,
+     "peak": 23348,
+     "peak_day": "2026-11-26",
+     "sessions": 45324,
+     "verified": 10347
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-01",
+     "days": 1,
+     "peak": 9410,
+     "peak_day": "2026-12-01",
+     "sessions": 9410,
+     "verified": 2818
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 12572,
+     "peak_day": "2026-12-10",
+     "sessions": 12572,
+     "verified": 996
+    }
+   ],
+   "gaps_days": [
+    5,
+    6,
+    9
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-21",
+     "days": 3,
+     "peak": 28885,
+     "peak_day": "2026-11-20",
+     "sessions": 56449,
+     "verified": 2
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "272AEF57-0D14-458A-BCCB-0C2D6CD6494F",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 1067,
+     "peak_day": "2026-12-13",
+     "sessions": 1067,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    36,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "dishort300_rfc_cl_secchua": [
+  {
+   "key": "B5B07C8C-F93F-44A8-A353-4A47B8AD5238",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-24",
+     "days": 1,
+     "peak": 1281,
+     "peak_day": "2026-11-24",
+     "sessions": 1281,
+     "verified": 919
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 202994,
+     "peak_day": "2026-12-11",
+     "sessions": 202994,
+     "verified": 4824
+    }
+   ],
+   "gaps_days": [
+    17
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA",
+   "median": 1426,
+   "threshold": 4278,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-21",
+     "days": 3,
+     "peak": 82620,
+     "peak_day": "2026-11-19",
+     "sessions": 171722,
+     "verified": 0
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-24",
+     "days": 2,
+     "peak": 19617,
+     "peak_day": "2026-11-24",
+     "sessions": 37763,
+     "verified": 11462
+    },
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-02",
+     "days": 1,
+     "peak": 6337,
+     "peak_day": "2026-12-02",
+     "sessions": 6337,
+     "verified": 2238
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 4663,
+     "peak_day": "2026-12-10",
+     "sessions": 4663,
+     "verified": 462
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 10566,
+     "peak_day": "2026-12-13",
+     "sessions": 10566,
+     "verified": 1
+    }
+   ],
+   "gaps_days": [
+    4,
+    9,
+    8,
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 5,
+   "kind": "recurring"
+  },
+  {
+   "key": "A3FCC6D6-5894-4033-A13A-20B3A5E72761",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-01",
+     "days": 2,
+     "peak": 2830,
+     "peak_day": "2026-12-01",
+     "sessions": 4960,
+     "verified": 10
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-12",
+     "days": 6,
+     "peak": 31056,
+     "peak_day": "2026-12-09",
+     "sessions": 136565,
+     "verified": 136558
+    }
+   ],
+   "gaps_days": [
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 4739,
+   "threshold": 14217,
+   "episodes": [
+    {
+     "start": "2026-11-27",
+     "end": "2026-11-28",
+     "days": 2,
+     "peak": 16748,
+     "peak_day": "2026-11-28",
+     "sessions": 32913,
+     "verified": 26692
+    },
+    {
+     "start": "2026-11-30",
+     "end": "2026-11-30",
+     "days": 1,
+     "peak": 29402,
+     "peak_day": "2026-11-30",
+     "sessions": 29402,
+     "verified": 7429
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-07",
+     "days": 1,
+     "peak": 16865,
+     "peak_day": "2026-12-07",
+     "sessions": 16865,
+     "verified": 16743
+    }
+   ],
+   "gaps_days": [
+    3,
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "2BF0FE95-9FB3-45E0-9CB9-3F5B5A8465B1",
+   "median": 2660,
+   "threshold": 7980,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 9072,
+     "peak_day": "2026-11-19",
+     "sessions": 9072,
+     "verified": 583
+    },
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-03",
+     "days": 2,
+     "peak": 16124,
+     "peak_day": "2026-12-03",
+     "sessions": 30011,
+     "verified": 2342
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "days": 1,
+     "peak": 15572,
+     "peak_day": "2026-12-06",
+     "sessions": 15572,
+     "verified": 77
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 25870,
+     "peak_day": "2026-12-13",
+     "sessions": 25870,
+     "verified": 146
+    }
+   ],
+   "gaps_days": [
+    13,
+    4,
+    7
+   ],
+   "today": [
+    652,
+    13
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-24",
+     "days": 3,
+     "peak": 3673,
+     "peak_day": "2026-11-24",
+     "sessions": 6630,
+     "verified": 5767
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 1130,
+     "peak_day": "2026-11-29",
+     "sessions": 1130,
+     "verified": 924
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 20158,
+     "peak_day": "2026-12-11",
+     "sessions": 20158,
+     "verified": 6441
+    }
+   ],
+   "gaps_days": [
+    7,
+    12
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 7819,
+     "peak_day": "2026-11-19",
+     "sessions": 7819,
+     "verified": 0
+    },
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-23",
+     "days": 2,
+     "peak": 11669,
+     "peak_day": "2026-11-23",
+     "sessions": 17458,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-11",
+     "days": 2,
+     "peak": 1399,
+     "peak_day": "2026-12-10",
+     "sessions": 2444,
+     "verified": 2
+    }
+   ],
+   "gaps_days": [
+    3,
+    18
+   ],
+   "today": [
+    102,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-13",
+     "days": 6,
+     "peak": 918554,
+     "peak_day": "2026-12-09",
+     "sessions": 2133281,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    1381,
+    0
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "ipconn_hosting_ipvel_lt4x": [
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 31103,
+   "threshold": 93309,
+   "episodes": [
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-24",
+     "days": 2,
+     "peak": 476580,
+     "peak_day": "2026-11-23",
+     "sessions": 604136,
+     "verified": 176414
+    },
+    {
+     "start": "2026-11-28",
+     "end": "2026-11-28",
+     "days": 1,
+     "peak": 103053,
+     "peak_day": "2026-11-28",
+     "sessions": 103053,
+     "verified": 14529
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-11",
+     "days": 3,
+     "peak": 196620,
+     "peak_day": "2026-12-10",
+     "sessions": 497828,
+     "verified": 15582
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 241988,
+     "peak_day": "2026-12-13",
+     "sessions": 241988,
+     "verified": 1450
+    }
+   ],
+   "gaps_days": [
+    5,
+    11,
+    4
+   ],
+   "today": [
+    8311,
+    17
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "A3FCC6D6-5894-4033-A13A-20B3A5E72761",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-01",
+     "days": 2,
+     "peak": 3860,
+     "peak_day": "2026-12-01",
+     "sessions": 6132,
+     "verified": 279
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-12",
+     "days": 6,
+     "peak": 31231,
+     "peak_day": "2026-12-09",
+     "sessions": 119057,
+     "verified": 119051
+    }
+   ],
+   "gaps_days": [
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "CF5C61EE-F062-45DF-A32F-E9398E2B4E0D",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-07",
+     "days": 3,
+     "peak": 6727,
+     "peak_day": "2026-12-06",
+     "sessions": 13259,
+     "verified": 109
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 19250,
+     "peak_day": "2026-12-13",
+     "sessions": 19250,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [
+    8
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "F7C0768A-A5B0-422A-BC5F-5912456296EE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 2593,
+     "peak_day": "2026-11-19",
+     "sessions": 2593,
+     "verified": 2584
+    },
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-05",
+     "days": 4,
+     "peak": 14928,
+     "peak_day": "2026-12-04",
+     "sessions": 23059,
+     "verified": 22987
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-11",
+     "days": 5,
+     "peak": 15000,
+     "peak_day": "2026-12-08",
+     "sessions": 43125,
+     "verified": 42597
+    }
+   ],
+   "gaps_days": [
+    13,
+    5
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "B81C9A69-A838-48B2-8720-BCD00A823A94",
+   "median": 1427,
+   "threshold": 4281,
+   "episodes": [
+    {
+     "start": "2026-11-20",
+     "end": "2026-11-20",
+     "days": 1,
+     "peak": 6211,
+     "peak_day": "2026-11-20",
+     "sessions": 6211,
+     "verified": 2342
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-10",
+     "days": 3,
+     "peak": 7069,
+     "peak_day": "2026-12-10",
+     "sessions": 16411,
+     "verified": 5488
+    }
+   ],
+   "gaps_days": [
+    18
+   ],
+   "today": [
+    60,
+    30
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "2BF0FE95-9FB3-45E0-9CB9-3F5B5A8465B1",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 1065,
+     "peak_day": "2026-11-22",
+     "sessions": 1065,
+     "verified": 4
+    },
+    {
+     "start": "2026-11-27",
+     "end": "2026-11-28",
+     "days": 2,
+     "peak": 4462,
+     "peak_day": "2026-11-27",
+     "sessions": 6471,
+     "verified": 1
+    },
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-01",
+     "days": 1,
+     "peak": 1287,
+     "peak_day": "2026-12-01",
+     "sessions": 1287,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-13",
+     "days": 3,
+     "peak": 3779,
+     "peak_day": "2026-12-12",
+     "sessions": 9444,
+     "verified": 511
+    }
+   ],
+   "gaps_days": [
+    5,
+    4,
+    10
+   ],
+   "today": [
+    125,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "2F1CD804-FE45-F12B-9723-240962EBA6F8",
+   "median": 248,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-28",
+     "end": "2026-11-28",
+     "days": 1,
+     "peak": 4271,
+     "peak_day": "2026-11-28",
+     "sessions": 4271,
+     "verified": 3928
+    },
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 1185,
+     "peak_day": "2026-12-03",
+     "sessions": 1185,
+     "verified": 1132
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 1193,
+     "peak_day": "2026-12-13",
+     "sessions": 1193,
+     "verified": 1071
+    }
+   ],
+   "gaps_days": [
+    5,
+    10
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "5AA600D0-EBBC-476B-90CE-A8D2F7115660",
+   "median": 167,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-21",
+     "end": "2026-11-21",
+     "days": 1,
+     "peak": 1272,
+     "peak_day": "2026-11-21",
+     "sessions": 1272,
+     "verified": 1207
+    },
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 1368,
+     "peak_day": "2026-12-03",
+     "sessions": 1368,
+     "verified": 52
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 1458,
+     "peak_day": "2026-12-11",
+     "sessions": 1458,
+     "verified": 1458
+    }
+   ],
+   "gaps_days": [
+    12,
+    8
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 73224,
+     "peak_day": "2026-12-12",
+     "sessions": 161639,
+     "verified": 140210
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    418,
+    383
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 24708,
+     "peak_day": "2026-12-11",
+     "sessions": 57591,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    49,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "E191DADD-00A4-46D9-BC38-89721CB34BC7",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 9320,
+     "peak_day": "2026-12-13",
+     "sessions": 42353,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    353,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 1479,
+     "peak_day": "2026-12-12",
+     "sessions": 2797,
+     "verified": 2779
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "447C2794-FFAC-8520-7E87-5F18FA220197",
+   "median": 1621,
+   "threshold": 4863,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    83,
+    83
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "none"
+  }
+ ],
+ "ipconn_hosting_ipvel_st4x": [
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 35126,
+   "threshold": 105378,
+   "episodes": [
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-24",
+     "days": 2,
+     "peak": 498399,
+     "peak_day": "2026-11-23",
+     "sessions": 651526,
+     "verified": 194948
+    },
+    {
+     "start": "2026-11-28",
+     "end": "2026-11-28",
+     "days": 1,
+     "peak": 139896,
+     "peak_day": "2026-11-28",
+     "sessions": 139896,
+     "verified": 15490
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-11",
+     "days": 3,
+     "peak": 194026,
+     "peak_day": "2026-12-10",
+     "sessions": 497136,
+     "verified": 17085
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 240459,
+     "peak_day": "2026-12-13",
+     "sessions": 240459,
+     "verified": 1670
+    }
+   ],
+   "gaps_days": [
+    5,
+    11,
+    4
+   ],
+   "today": [
+    9392,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "DE24F792-2F8A-4CDC-BF2D-70F94BF1660A",
+   "median": 14230,
+   "threshold": 42690,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-21",
+     "days": 3,
+     "peak": 62865,
+     "peak_day": "2026-11-20",
+     "sessions": 166797,
+     "verified": 155778
+    },
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-25",
+     "days": 3,
+     "peak": 67160,
+     "peak_day": "2026-11-24",
+     "sessions": 166220,
+     "verified": 149973
+    }
+   ],
+   "gaps_days": [
+    4
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "9FB8A1A8-6ABD-4790-B6EA-E2058C1A594D",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-20",
+     "end": "2026-11-22",
+     "days": 3,
+     "peak": 14973,
+     "peak_day": "2026-11-21",
+     "sessions": 33551,
+     "verified": 20208
+    },
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-13",
+     "days": 9,
+     "peak": 52778,
+     "peak_day": "2026-12-08",
+     "sessions": 234383,
+     "verified": 183637
+    }
+   ],
+   "gaps_days": [
+    15
+   ],
+   "today": [
+    300,
+    49
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "A3FCC6D6-5894-4033-A13A-20B3A5E72761",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-30",
+     "end": "2026-12-01",
+     "days": 2,
+     "peak": 3595,
+     "peak_day": "2026-12-01",
+     "sessions": 6289,
+     "verified": 13
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-10",
+     "days": 4,
+     "peak": 31231,
+     "peak_day": "2026-12-09",
+     "sessions": 91090,
+     "verified": 91085
+    }
+   ],
+   "gaps_days": [
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "430FF2C3-1AB1-40B7-8BE7-44FC683FE02C",
+   "median": 4591,
+   "threshold": 13773,
+   "episodes": [
+    {
+     "start": "2026-11-27",
+     "end": "2026-12-03",
+     "days": 7,
+     "peak": 21113,
+     "peak_day": "2026-12-02",
+     "sessions": 121164,
+     "verified": 120534
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 14984,
+     "peak_day": "2026-12-10",
+     "sessions": 14984,
+     "verified": 14908
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "days": 1,
+     "peak": 15145,
+     "peak_day": "2026-12-12",
+     "sessions": 15145,
+     "verified": 15100
+    }
+   ],
+   "gaps_days": [
+    13,
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "CF5C61EE-F062-45DF-A32F-E9398E2B4E0D",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-06",
+     "days": 2,
+     "peak": 6934,
+     "peak_day": "2026-12-05",
+     "sessions": 12329,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 20401,
+     "peak_day": "2026-12-13",
+     "sessions": 20401,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [
+    8
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "2F1CD804-FE45-F12B-9723-240962EBA6F8",
+   "median": 18,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-28",
+     "end": "2026-11-28",
+     "days": 1,
+     "peak": 6607,
+     "peak_day": "2026-11-28",
+     "sessions": 6607,
+     "verified": 6145
+    },
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 1379,
+     "peak_day": "2026-12-03",
+     "sessions": 1379,
+     "verified": 1293
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 1166,
+     "peak_day": "2026-12-13",
+     "sessions": 1166,
+     "verified": 1011
+    }
+   ],
+   "gaps_days": [
+    5,
+    10
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 528,
+   "threshold": 1584,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 2796,
+     "peak_day": "2026-11-19",
+     "sessions": 2796,
+     "verified": 2537
+    },
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-23",
+     "days": 2,
+     "peak": 4572,
+     "peak_day": "2026-11-23",
+     "sessions": 8706,
+     "verified": 6121
+    },
+    {
+     "start": "2026-11-27",
+     "end": "2026-11-28",
+     "days": 2,
+     "peak": 4014,
+     "peak_day": "2026-11-28",
+     "sessions": 7826,
+     "verified": 2733
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-10",
+     "days": 2,
+     "peak": 2330,
+     "peak_day": "2026-12-10",
+     "sessions": 4108,
+     "verified": 2215
+    }
+   ],
+   "gaps_days": [
+    3,
+    5,
+    12
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "C812C939-02DB-4F5A-991B-0888C9FBB11B",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-02",
+     "days": 1,
+     "peak": 2211,
+     "peak_day": "2026-12-02",
+     "sessions": 2211,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-11",
+     "days": 2,
+     "peak": 1635,
+     "peak_day": "2026-12-11",
+     "sessions": 2717,
+     "verified": 5
+    }
+   ],
+   "gaps_days": [
+    8
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "5B6F3411-4A78-4EC2-9223-16001F3B3E68",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-01",
+     "end": "2026-12-01",
+     "days": 1,
+     "peak": 1890,
+     "peak_day": "2026-12-01",
+     "sessions": 1890,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 1189,
+     "peak_day": "2026-12-03",
+     "sessions": 1189,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 1030,
+     "peak_day": "2026-12-10",
+     "sessions": 1030,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [
+    2,
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 49,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09",
+     "days": 1,
+     "peak": 1252,
+     "peak_day": "2026-12-09",
+     "sessions": 1252,
+     "verified": 1250
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 1787,
+     "peak_day": "2026-12-12",
+     "sessions": 2846,
+     "verified": 2833
+    }
+   ],
+   "gaps_days": [
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 71914,
+     "peak_day": "2026-12-12",
+     "sessions": 167106,
+     "verified": 147022
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-12",
+     "days": 4,
+     "peak": 18079,
+     "peak_day": "2026-12-11",
+     "sessions": 40314,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "7BA04117-FC6C-4968-834C-DC69A7D0AD58",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-13",
+     "days": 6,
+     "peak": 10888,
+     "peak_day": "2026-12-09",
+     "sessions": 41446,
+     "verified": 182
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    352,
+    44
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "E191DADD-00A4-46D9-BC38-89721CB34BC7",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 9320,
+     "peak_day": "2026-12-13",
+     "sessions": 42949,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    353,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "ipvel_st4x_lt4x_ipintel_med": [
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-07",
+     "days": 2,
+     "peak": 38551,
+     "peak_day": "2026-12-06",
+     "sessions": 47513,
+     "verified": 40587
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 7241,
+     "peak_day": "2026-12-13",
+     "sessions": 7241,
+     "verified": 6207
+    }
+   ],
+   "gaps_days": [
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "E8A64FAC-C713-4EB4-85D2-7458E3579D31",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-04",
+     "days": 2,
+     "peak": 23615,
+     "peak_day": "2026-12-04",
+     "sessions": 26205,
+     "verified": 18526
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-11",
+     "days": 4,
+     "peak": 24558,
+     "peak_day": "2026-12-08",
+     "sessions": 48915,
+     "verified": 33906
+    }
+   ],
+   "gaps_days": [
+    5
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "430FF2C3-1AB1-40B7-8BE7-44FC683FE02C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 15894,
+     "peak_day": "2026-12-03",
+     "sessions": 15894,
+     "verified": 15841
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 16634,
+     "peak_day": "2026-12-12",
+     "sessions": 52278,
+     "verified": 52209
+    }
+   ],
+   "gaps_days": [
+    6
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "DE24F792-2F8A-4CDC-BF2D-70F94BF1660A",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-04",
+     "days": 2,
+     "peak": 13193,
+     "peak_day": "2026-12-04",
+     "sessions": 17771,
+     "verified": 4452
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-08",
+     "days": 1,
+     "peak": 1280,
+     "peak_day": "2026-12-08",
+     "sessions": 1280,
+     "verified": 1212
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 10683,
+     "peak_day": "2026-12-10",
+     "sessions": 10683,
+     "verified": 2097
+    }
+   ],
+   "gaps_days": [
+    5,
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-08",
+     "days": 3,
+     "peak": 6798,
+     "peak_day": "2026-12-06",
+     "sessions": 18606,
+     "verified": 11264
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 2648,
+     "peak_day": "2026-12-13",
+     "sessions": 2648,
+     "verified": 888
+    }
+   ],
+   "gaps_days": [
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-13",
+     "days": 11,
+     "peak": 430308,
+     "peak_day": "2026-12-03",
+     "sessions": 1406462,
+     "verified": 115211
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    9792,
+    0
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-12",
+     "days": 8,
+     "peak": 38103,
+     "peak_day": "2026-12-08",
+     "sessions": 66568,
+     "verified": 7141
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "A3FCC6D6-5894-4033-A13A-20B3A5E72761",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-10",
+     "days": 4,
+     "peak": 31231,
+     "peak_day": "2026-12-09",
+     "sessions": 90184,
+     "verified": 90180
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-13",
+     "days": 4,
+     "peak": 15332,
+     "peak_day": "2026-12-13",
+     "sessions": 38497,
+     "verified": 32738
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    3260,
+    2651
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "7BA04117-FC6C-4968-834C-DC69A7D0AD58",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-13",
+     "days": 6,
+     "peak": 10756,
+     "peak_day": "2026-12-09",
+     "sessions": 40885,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    258,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "4DD22AF2-94A7-4F86-8A2B-C91DEB011C24",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-10",
+     "days": 2,
+     "peak": 5372,
+     "peak_day": "2026-12-10",
+     "sessions": 8693,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "ipvel_st4x_lt4x_tz_novpn": [
+  {
+   "key": "430FF2C3-1AB1-40B7-8BE7-44FC683FE02C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 15954,
+     "peak_day": "2026-12-03",
+     "sessions": 15954,
+     "verified": 15885
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 17324,
+     "peak_day": "2026-12-12",
+     "sessions": 57700,
+     "verified": 57528
+    }
+   ],
+   "gaps_days": [
+    6
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-07",
+     "days": 3,
+     "peak": 5898,
+     "peak_day": "2026-12-06",
+     "sessions": 9218,
+     "verified": 4882
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 8047,
+     "peak_day": "2026-12-13",
+     "sessions": 8047,
+     "verified": 6207
+    }
+   ],
+   "gaps_days": [
+    8
+   ],
+   "today": [
+    37,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "DE24F792-2F8A-4CDC-BF2D-70F94BF1660A",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 4509,
+     "peak_day": "2026-12-03",
+     "sessions": 4509,
+     "verified": 4383
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-08",
+     "days": 1,
+     "peak": 1258,
+     "peak_day": "2026-12-08",
+     "sessions": 1258,
+     "verified": 1191
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 2137,
+     "peak_day": "2026-12-10",
+     "sessions": 2137,
+     "verified": 2069
+    }
+   ],
+   "gaps_days": [
+    5,
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 40092,
+     "peak_day": "2026-12-12",
+     "sessions": 90984,
+     "verified": 80745
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "A3FCC6D6-5894-4033-A13A-20B3A5E72761",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-10",
+     "days": 4,
+     "peak": 31231,
+     "peak_day": "2026-12-09",
+     "sessions": 90184,
+     "verified": 90180
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-10",
+     "days": 3,
+     "peak": 24268,
+     "peak_day": "2026-12-08",
+     "sessions": 29416,
+     "verified": 5416
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-12",
+     "days": 3,
+     "peak": 18061,
+     "peak_day": "2026-12-11",
+     "sessions": 29629,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    45,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "7BA04117-FC6C-4968-834C-DC69A7D0AD58",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-13",
+     "days": 6,
+     "peak": 10756,
+     "peak_day": "2026-12-09",
+     "sessions": 40885,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    258,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "9FB8A1A8-6ABD-4790-B6EA-E2058C1A594D",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-12",
+     "days": 8,
+     "peak": 9403,
+     "peak_day": "2026-12-08",
+     "sessions": 35562,
+     "verified": 33676
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "E8A64FAC-C713-4EB4-85D2-7458E3579D31",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-10",
+     "days": 3,
+     "peak": 5045,
+     "peak_day": "2026-12-09",
+     "sessions": 12685,
+     "verified": 10905
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B0217B00-2CA4-41CC-925D-1EEB57BFFC2F",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 2521,
+     "peak_day": "2026-12-10",
+     "sessions": 2521,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "pagebio_touch_null_sensors_null": [
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 5048,
+   "threshold": 15144,
+   "episodes": [
+    {
+     "start": "2026-11-19",
+     "end": "2026-11-19",
+     "days": 1,
+     "peak": 29726,
+     "peak_day": "2026-11-19",
+     "sessions": 29726,
+     "verified": 11520
+    },
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 26530,
+     "peak_day": "2026-11-22",
+     "sessions": 26530,
+     "verified": 23157
+    },
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-24",
+     "days": 1,
+     "peak": 16966,
+     "peak_day": "2026-11-24",
+     "sessions": 16966,
+     "verified": 1283
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-11-29",
+     "days": 1,
+     "peak": 17803,
+     "peak_day": "2026-11-29",
+     "sessions": 17803,
+     "verified": 14194
+    },
+    {
+     "start": "2026-12-02",
+     "end": "2026-12-03",
+     "days": 2,
+     "peak": 33131,
+     "peak_day": "2026-12-02",
+     "sessions": 52123,
+     "verified": 13695
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "days": 1,
+     "peak": 23548,
+     "peak_day": "2026-12-06",
+     "sessions": 23548,
+     "verified": 17227
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 24357,
+     "peak_day": "2026-12-13",
+     "sessions": 24357,
+     "verified": 16897
+    }
+   ],
+   "gaps_days": [
+    3,
+    2,
+    5,
+    3,
+    4,
+    7
+   ],
+   "today": [
+    633,
+    155
+   ],
+   "today_burst": false,
+   "n_episodes": 7,
+   "kind": "recurring"
+  },
+  {
+   "key": "CF5C61EE-F062-45DF-A32F-E9398E2B4E0D",
+   "median": 69,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 2720,
+     "peak_day": "2026-11-22",
+     "sessions": 2720,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 1451,
+     "peak_day": "2026-12-03",
+     "sessions": 1451,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-07",
+     "days": 3,
+     "peak": 11124,
+     "peak_day": "2026-12-05",
+     "sessions": 20806,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 29027,
+     "peak_day": "2026-12-13",
+     "sessions": 29027,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [
+    11,
+    2,
+    8
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "07D6B751-10C8-4C00-91A9-88D6CAB8BE0B",
+   "median": 179,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-06",
+     "days": 1,
+     "peak": 1479,
+     "peak_day": "2026-12-06",
+     "sessions": 1479,
+     "verified": 16
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-11",
+     "days": 3,
+     "peak": 28856,
+     "peak_day": "2026-12-10",
+     "sessions": 46443,
+     "verified": 17924
+    }
+   ],
+   "gaps_days": [
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "06A0678C-C410-48EA-A18A-DC519C2B5877",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-08",
+     "days": 1,
+     "peak": 16436,
+     "peak_day": "2026-12-08",
+     "sessions": 16436,
+     "verified": 100
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-12",
+     "days": 2,
+     "peak": 10790,
+     "peak_day": "2026-12-11",
+     "sessions": 14493,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "7BA04117-FC6C-4968-834C-DC69A7D0AD58",
+   "median": 33,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-08",
+     "days": 3,
+     "peak": 4986,
+     "peak_day": "2026-12-06",
+     "sessions": 9990,
+     "verified": 3350
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 2903,
+     "peak_day": "2026-12-13",
+     "sessions": 4406,
+     "verified": 271
+    }
+   ],
+   "gaps_days": [
+    6
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "E191DADD-00A4-46D9-BC38-89721CB34BC7",
+   "median": 3,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 1687,
+     "peak_day": "2026-12-11",
+     "sessions": 1687,
+     "verified": 54
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 3146,
+     "peak_day": "2026-12-13",
+     "sessions": 3146,
+     "verified": 308
+    }
+   ],
+   "gaps_days": [
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "12D76D4C-5EDF-4EB4-A84D-042C497A9610",
+   "median": 61,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-23",
+     "end": "2026-11-25",
+     "days": 3,
+     "peak": 2780,
+     "peak_day": "2026-11-23",
+     "sessions": 7070,
+     "verified": 26
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 1034,
+     "peak_day": "2026-12-11",
+     "sessions": 1034,
+     "verified": 36
+    }
+   ],
+   "gaps_days": [
+    18
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "A207F8A1-ED09-4325-ACE6-C8E26A458FBA",
+   "median": 158,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-27",
+     "end": "2026-11-28",
+     "days": 2,
+     "peak": 1708,
+     "peak_day": "2026-11-28",
+     "sessions": 3020,
+     "verified": 3
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-11",
+     "days": 2,
+     "peak": 1212,
+     "peak_day": "2026-12-11",
+     "sessions": 2341,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [
+    13
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 51755,
+   "threshold": 155265,
+   "episodes": [],
+   "gaps_days": [],
+   "today": [
+    588,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 0,
+   "kind": "persistent"
+  }
+ ],
+ "pragma_secchua_upcoming_chrome": [
+  {
+   "key": "DE24F792-2F8A-4CDC-BF2D-70F94BF1660A",
+   "median": 256,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-20",
+     "end": "2026-11-21",
+     "days": 2,
+     "peak": 3192,
+     "peak_day": "2026-11-20",
+     "sessions": 4826,
+     "verified": 4737
+    },
+    {
+     "start": "2026-11-27",
+     "end": "2026-11-28",
+     "days": 2,
+     "peak": 3243,
+     "peak_day": "2026-11-27",
+     "sessions": 6420,
+     "verified": 5534
+    },
+    {
+     "start": "2026-12-04",
+     "end": "2026-12-05",
+     "days": 2,
+     "peak": 2949,
+     "peak_day": "2026-12-05",
+     "sessions": 5758,
+     "verified": 5206
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-12",
+     "days": 2,
+     "peak": 3248,
+     "peak_day": "2026-12-12",
+     "sessions": 6252,
+     "verified": 6127
+    }
+   ],
+   "gaps_days": [
+    7,
+    7,
+    7
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  }
+ ],
+ "spoofed_os_ipintel_med": [
+  {
+   "key": "9FB8A1A8-6ABD-4790-B6EA-E2058C1A594D",
+   "median": 273,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-24",
+     "days": 3,
+     "peak": 4431,
+     "peak_day": "2026-11-23",
+     "sessions": 9348,
+     "verified": 7696
+    },
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-13",
+     "days": 8,
+     "peak": 13508,
+     "peak_day": "2026-12-12",
+     "sessions": 70169,
+     "verified": 67100
+    }
+   ],
+   "gaps_days": [
+    14
+   ],
+   "today": [
+    195,
+    193
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-13",
+     "days": 3,
+     "peak": 2781,
+     "peak_day": "2026-12-11",
+     "sessions": 6767,
+     "verified": 1
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    53,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "spoofed_os_pagebio_grease": [
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 7654,
+   "threshold": 22962,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 55831,
+     "peak_day": "2026-11-22",
+     "sessions": 55831,
+     "verified": 1913
+    },
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-25",
+     "days": 2,
+     "peak": 39908,
+     "peak_day": "2026-11-24",
+     "sessions": 68415,
+     "verified": 7003
+    },
+    {
+     "start": "2026-11-27",
+     "end": "2026-11-27",
+     "days": 1,
+     "peak": 24432,
+     "peak_day": "2026-11-27",
+     "sessions": 24432,
+     "verified": 1747
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-12-02",
+     "days": 4,
+     "peak": 43943,
+     "peak_day": "2026-12-02",
+     "sessions": 139307,
+     "verified": 8680
+    }
+   ],
+   "gaps_days": [
+    2,
+    3,
+    2
+   ],
+   "today": [
+    110,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "F5675B21-025B-4843-983C-38D86DEB394B",
+   "median": 1510,
+   "threshold": 4530,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-23",
+     "days": 2,
+     "peak": 6074,
+     "peak_day": "2026-11-22",
+     "sessions": 11964,
+     "verified": 368
+    },
+    {
+     "start": "2026-11-25",
+     "end": "2026-11-25",
+     "days": 1,
+     "peak": 5887,
+     "peak_day": "2026-11-25",
+     "sessions": 5887,
+     "verified": 167
+    }
+   ],
+   "gaps_days": [
+    3
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-13",
+     "days": 6,
+     "peak": 31034,
+     "peak_day": "2026-12-11",
+     "sessions": 138988,
+     "verified": 446
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    1057,
+    6
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "CF5C61EE-F062-45DF-A32F-E9398E2B4E0D",
+   "median": 252,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 2426,
+     "peak_day": "2026-12-13",
+     "sessions": 2426,
+     "verified": 248
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "447C2794-FFAC-8520-7E87-5F18FA220197",
+   "median": 187,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 1051,
+     "peak_day": "2026-12-11",
+     "sessions": 1051,
+     "verified": 311
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "spoofed_os_rfc_cl_secchua": [
+  {
+   "key": "436DD567-5435-4B14-89A6-2F1188E11334",
+   "median": 15144,
+   "threshold": 45432,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 112768,
+     "peak_day": "2026-11-22",
+     "sessions": 112768,
+     "verified": 3212
+    },
+    {
+     "start": "2026-11-24",
+     "end": "2026-11-25",
+     "days": 2,
+     "peak": 78039,
+     "peak_day": "2026-11-24",
+     "sessions": 135783,
+     "verified": 12119
+    },
+    {
+     "start": "2026-11-27",
+     "end": "2026-11-27",
+     "days": 1,
+     "peak": 52715,
+     "peak_day": "2026-11-27",
+     "sessions": 52715,
+     "verified": 1768
+    },
+    {
+     "start": "2026-11-29",
+     "end": "2026-12-02",
+     "days": 4,
+     "peak": 90545,
+     "peak_day": "2026-12-02",
+     "sessions": 288453,
+     "verified": 8800
+    }
+   ],
+   "gaps_days": [
+    2,
+    3,
+    2
+   ],
+   "today": [
+    208,
+    2
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "CF5C61EE-F062-45DF-A32F-E9398E2B4E0D",
+   "median": 183,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-11-22",
+     "end": "2026-11-22",
+     "days": 1,
+     "peak": 1396,
+     "peak_day": "2026-11-22",
+     "sessions": 1396,
+     "verified": 167
+    },
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-05",
+     "days": 1,
+     "peak": 1276,
+     "peak_day": "2026-12-05",
+     "sessions": 1276,
+     "verified": 177
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 4880,
+     "peak_day": "2026-12-13",
+     "sessions": 4880,
+     "verified": 220
+    }
+   ],
+   "gaps_days": [
+    13,
+    8
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 3,
+   "kind": "recurring"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-13",
+     "days": 6,
+     "peak": 30986,
+     "peak_day": "2026-12-11",
+     "sessions": 138530,
+     "verified": 492
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    1054,
+    7
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "07D6B751-10C8-4C00-91A9-88D6CAB8BE0B",
+   "median": 135,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 1336,
+     "peak_day": "2026-12-10",
+     "sessions": 1336,
+     "verified": 567
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 1038,
+     "peak_day": "2026-12-11",
+     "sessions": 1038,
+     "verified": 767
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "sec_fetch_ipintel_med": [
+  {
+   "key": "FAD1C7FA-A58F-4D30-93D5-87D1A4E3C641",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 1519,
+     "peak_day": "2026-12-03",
+     "sessions": 1519,
+     "verified": 1296
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-13",
+     "days": 7,
+     "peak": 25734,
+     "peak_day": "2026-12-11",
+     "sessions": 91589,
+     "verified": 76764
+    }
+   ],
+   "gaps_days": [
+    4
+   ],
+   "today": [
+    137,
+    111
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-09",
+     "days": 1,
+     "peak": 1215,
+     "peak_day": "2026-12-09",
+     "sessions": 1215,
+     "verified": 1127
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-13",
+     "days": 3,
+     "peak": 4545,
+     "peak_day": "2026-12-12",
+     "sessions": 9263,
+     "verified": 9054
+    }
+   ],
+   "gaps_days": [
+    2
+   ],
+   "today": [
+    39,
+    39
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "9B8ED233-984B-4DE5-A7B6-3A370D9FF48B",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-13",
+     "days": 11,
+     "peak": 44562,
+     "peak_day": "2026-12-11",
+     "sessions": 183076,
+     "verified": 159050
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    1069,
+    924
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "2BF0FE95-9FB3-45E0-9CB9-3F5B5A8465B1",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-05",
+     "end": "2026-12-13",
+     "days": 9,
+     "peak": 26889,
+     "peak_day": "2026-12-12",
+     "sessions": 90191,
+     "verified": 89628
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    431,
+    431
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "519C70B3-B8F5-427B-827F-D2D54AB25D04",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-13",
+     "days": 7,
+     "peak": 12566,
+     "peak_day": "2026-12-10",
+     "sessions": 46473,
+     "verified": 37031
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    253,
+    194
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B7D8911C-5CC8-A9A3-35B0-554ACEE604DA",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-13",
+     "days": 7,
+     "peak": 11715,
+     "peak_day": "2026-12-11",
+     "sessions": 50549,
+     "verified": 43569
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    84,
+    70
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "4455454D-C855-4A36-A31B-45D7DB0F01C0",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-12",
+     "days": 3,
+     "peak": 2479,
+     "peak_day": "2026-12-11",
+     "sessions": 5435,
+     "verified": 5179
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-13",
+     "days": 3,
+     "peak": 2372,
+     "peak_day": "2026-12-11",
+     "sessions": 5704,
+     "verified": 715
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    50,
+    1
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-13",
+     "days": 3,
+     "peak": 2230,
+     "peak_day": "2026-12-11",
+     "sessions": 4553,
+     "verified": 3664
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    121,
+    91
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "9FB8A1A8-6ABD-4790-B6EA-E2058C1A594D",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-13",
+     "days": 3,
+     "peak": 2195,
+     "peak_day": "2026-12-12",
+     "sessions": 5202,
+     "verified": 5181
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    75,
+    74
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "A0C1F8BD-F49D-47A8-85F8-F93D9F11E898",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 1380,
+     "peak_day": "2026-12-12",
+     "sessions": 2547,
+     "verified": 2428
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    28,
+    27
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "dishort300_dp_spoof": [
+  {
+   "key": "FDED3FA5-1764-490F-8BA3-7CE7B0553BC9",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-07",
+     "days": 2,
+     "peak": 47619,
+     "peak_day": "2026-12-06",
+     "sessions": 57617,
+     "verified": 45984
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 53092,
+     "peak_day": "2026-12-13",
+     "sessions": 53092,
+     "verified": 45012
+    }
+   ],
+   "gaps_days": [
+    7
+   ],
+   "today": [
+    31,
+    2
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-03",
+     "days": 1,
+     "peak": 1297,
+     "peak_day": "2026-12-03",
+     "sessions": 1297,
+     "verified": 1260
+    },
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-08",
+     "days": 1,
+     "peak": 1949,
+     "peak_day": "2026-12-08",
+     "sessions": 1949,
+     "verified": 1824
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 4474,
+     "peak_day": "2026-12-10",
+     "sessions": 4474,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "days": 1,
+     "peak": 1766,
+     "peak_day": "2026-12-12",
+     "sessions": 1766,
+     "verified": 1
+    }
+   ],
+   "gaps_days": [
+    5,
+    2,
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-13",
+     "days": 11,
+     "peak": 21814515,
+     "peak_day": "2026-12-13",
+     "sessions": 24132644,
+     "verified": 647471
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    801902,
+    0
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "B5B07C8C-F93F-44A8-A353-4A47B8AD5238",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 204355,
+     "peak_day": "2026-12-11",
+     "sessions": 204355,
+     "verified": 4824
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "F181C513-DDC3-4063-89A9-C94BBA86E5C8",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 62240,
+     "peak_day": "2026-12-13",
+     "sessions": 80105,
+     "verified": 0
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    3580,
+    0
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-11",
+     "days": 2,
+     "peak": 20158,
+     "peak_day": "2026-12-11",
+     "sessions": 22925,
+     "verified": 8010
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "EE844FC3-499D-4A4D-A643-D7400F0FD4DE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-12",
+     "days": 1,
+     "peak": 14944,
+     "peak_day": "2026-12-12",
+     "sessions": 14944,
+     "verified": 14892
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-11",
+     "days": 3,
+     "peak": 6376,
+     "peak_day": "2026-12-09",
+     "sessions": 8820,
+     "verified": 225
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    102,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "didict15_4x_dp_spoof": [
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-04",
+     "days": 2,
+     "peak": 2092,
+     "peak_day": "2026-12-03",
+     "sessions": 4012,
+     "verified": 2669
+    },
+    {
+     "start": "2026-12-07",
+     "end": "2026-12-07",
+     "days": 1,
+     "peak": 2448,
+     "peak_day": "2026-12-07",
+     "sessions": 2448,
+     "verified": 2232
+    },
+    {
+     "start": "2026-12-11",
+     "end": "2026-12-11",
+     "days": 1,
+     "peak": 49442,
+     "peak_day": "2026-12-11",
+     "sessions": 49442,
+     "verified": 15860
+    },
+    {
+     "start": "2026-12-13",
+     "end": "2026-12-13",
+     "days": 1,
+     "peak": 1953,
+     "peak_day": "2026-12-13",
+     "sessions": 1953,
+     "verified": 875
+    }
+   ],
+   "gaps_days": [
+    4,
+    4,
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 4,
+   "kind": "recurring"
+  },
+  {
+   "key": "56938EF5-6EFA-483E-B6F6-C8A72B6A95EE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-08",
+     "days": 1,
+     "peak": 1221,
+     "peak_day": "2026-12-08",
+     "sessions": 1221,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-11",
+     "days": 2,
+     "peak": 5741,
+     "peak_day": "2026-12-10",
+     "sessions": 8289,
+     "verified": 543
+    }
+   ],
+   "gaps_days": [
+    2
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-06",
+     "end": "2026-12-07",
+     "days": 2,
+     "peak": 1346,
+     "peak_day": "2026-12-06",
+     "sessions": 2588,
+     "verified": 0
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 3144,
+     "peak_day": "2026-12-13",
+     "sessions": 11607,
+     "verified": 5
+    }
+   ],
+   "gaps_days": [
+    3
+   ],
+   "today": [
+    358,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "A8BF11E6-936E-4E59-9BB3-6D06849AFD21",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 351999,
+     "peak_day": "2026-12-12",
+     "sessions": 859486,
+     "verified": 4
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    2800,
+    0
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-13",
+     "days": 4,
+     "peak": 24051,
+     "peak_day": "2026-12-11",
+     "sessions": 64450,
+     "verified": 58310
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "FB98C7DB-7AFF-DD4C-A55B-6CF11267BC91",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-10",
+     "days": 1,
+     "peak": 3796,
+     "peak_day": "2026-12-10",
+     "sessions": 3796,
+     "verified": 473
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "EE844FC3-499D-4A4D-A643-D7400F0FD4DE",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 3135,
+     "peak_day": "2026-12-13",
+     "sessions": 4502,
+     "verified": 4380
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ],
+ "tz_novpn_dp_spoof": [
+  {
+   "key": "1BE2475D-0F5A-4188-B20A-A9943639840C",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-07",
+     "days": 5,
+     "peak": 7992,
+     "peak_day": "2026-12-07",
+     "sessions": 13339,
+     "verified": 11227
+    },
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 75695,
+     "peak_day": "2026-12-11",
+     "sessions": 117492,
+     "verified": 41756
+    }
+   ],
+   "gaps_days": [
+    6
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "FB98C7DB-7AFF-DD4C-A55B-6CF11267BC91",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-04",
+     "end": "2026-12-04",
+     "days": 1,
+     "peak": 1715,
+     "peak_day": "2026-12-04",
+     "sessions": 1715,
+     "verified": 11
+    },
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-11",
+     "days": 2,
+     "peak": 11356,
+     "peak_day": "2026-12-10",
+     "sessions": 14283,
+     "verified": 1057
+    }
+   ],
+   "gaps_days": [
+    6
+   ],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 2,
+   "kind": "recurring"
+  },
+  {
+   "key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-03",
+     "end": "2026-12-13",
+     "days": 11,
+     "peak": 19573274,
+     "peak_day": "2026-12-13",
+     "sessions": 23749933,
+     "verified": 1454747
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    733289,
+    11
+   ],
+   "today_burst": true,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "717C7D7F-8ED2-4587-AF41-E7E34907A6FB",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-09",
+     "end": "2026-12-13",
+     "days": 5,
+     "peak": 26612,
+     "peak_day": "2026-12-11",
+     "sessions": 58902,
+     "verified": 51480
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "E191DADD-00A4-46D9-BC38-89721CB34BC7",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-12",
+     "end": "2026-12-13",
+     "days": 2,
+     "peak": 6380,
+     "peak_day": "2026-12-12",
+     "sessions": 7404,
+     "verified": 208
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "9C3260E3-AD4C-6719-E0A9-56D21BFB0BCD",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-08",
+     "end": "2026-12-13",
+     "days": 6,
+     "peak": 4599,
+     "peak_day": "2026-12-12",
+     "sessions": 15577,
+     "verified": 1259
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    120,
+    5
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  },
+  {
+   "key": "C812C939-02DB-4F5A-991B-0888C9FBB11B",
+   "median": 0,
+   "threshold": 1000,
+   "episodes": [
+    {
+     "start": "2026-12-10",
+     "end": "2026-12-11",
+     "days": 2,
+     "peak": 2060,
+     "peak_day": "2026-12-11",
+     "sessions": 3974,
+     "verified": 16
+    }
+   ],
+   "gaps_days": [],
+   "today": [
+    0,
+    0
+   ],
+   "today_burst": false,
+   "n_episodes": 1,
+   "kind": "one-off"
+  }
+ ]
+}

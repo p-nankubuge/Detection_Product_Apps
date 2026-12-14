@@ -423,6 +423,58 @@
    "history_note": "No exact history yet: the 11-day all-key backfill (03 with a temporary combos file holding only the 2026-12-10 entries) timed out twice on 2026-12-10.",
    "action": "hold",
    "action_detail": "hold - same IP-velocity family as ipconn_hosting_ipvel_st4x/lt4x (held: not attack-specific); spiking keys include A3FCC6D6 and 9FB8A1A8 which are 80-100% verified on the velocity combos. Needs an FP/share check before any create."
+  },
+  {
+   "id": "sec_fetch_ipintel_med",
+   "telltale_name": "g-cdn-ends-sec-fetch-site-ip-intel-medium",
+   "status": "candidate",
+   "found": "2026-12-14",
+   "flags": [
+    "cdn-header-order-ends-with-sec-fetch-site",
+    "g-ip-intel-asn-intel-reputation-medium-risk"
+   ],
+   "draft": "telltales/g-cdn-ends-sec-fetch-site-ip-intel-medium.json",
+   "action": "hold",
+   "action_detail": "Validated, not created. Mostly verified traffic (Wells Fargo 86%, Meta Login 99%, AT&T 86%): FP risk."
+  },
+  {
+   "id": "dishort300_dp_spoof",
+   "telltale_name": "g-di-short-300-pxr1-device-param-spoofing",
+   "status": "candidate",
+   "found": "2026-12-14",
+   "flags": [
+    "di-short-count-300-fp-pixel-ratio-1",
+    "g-device-parameter-spoofing"
+   ],
+   "draft": "telltales/g-di-short-300-pxr1-device-param-spoofing.json",
+   "action": "hold",
+   "action_detail": "Validated, not created. 0% verified on Uber SMS/Suno/BofA but DoorDash ATM 51% and gtop100 82%: scope per key before any pressure."
+  },
+  {
+   "id": "didict15_4x_dp_spoof",
+   "telltale_name": "g-di-dict-15-st-4x-device-param-spoofing",
+   "status": "candidate",
+   "found": "2026-12-14",
+   "flags": [
+    "g-di-dict-15-match-short-term-threshold-exceeded-4x",
+    "g-device-parameter-spoofing"
+   ],
+   "draft": "telltales/g-di-dict-15-st-4x-device-param-spoofing.json",
+   "action": "hold",
+   "action_detail": "Validated, not created. Suno 0% verified; Bumble 90% and 9FB8A1A8 84% verified: FP risk."
+  },
+  {
+   "id": "tz_novpn_dp_spoof",
+   "telltale_name": "g-tz-mismatch-no-vpn-device-param-spoofing",
+   "status": "candidate",
+   "found": "2026-12-14",
+   "flags": [
+    "country-match-timezone-mismatch-no-vpn",
+    "g-device-parameter-spoofing"
+   ],
+   "draft": "telltales/g-tz-mismatch-no-vpn-device-param-spoofing.json",
+   "action": "hold",
+   "action_detail": "Validated, not created. High standing baseline on Uber SMS (462k/day median) and Bumble 87% verified: FP risk."
   }
  ],
  "retired": [
