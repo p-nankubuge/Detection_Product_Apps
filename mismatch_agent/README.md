@@ -36,7 +36,8 @@ draft and the summary. The thresholds stay in code so they are testable.
 - **v2**: only *impossible* pairs. Missed Firefox-on-8daaf because 8daaf is only 82% Chromium globally (UA switchers
   everywhere) with a 90% cut; flagged Chrome-on-iPhone as impossible (all iOS browsers use WebKit).
 - **v3**: 75% cut, iOS skipped, repeatable sample (`SEED`).
-- **v4** (2026-12-10, current): Content-Type-first check removed (normal Firefox/Safari behaviour); the four browser cipher sets are pinned and a
+- **v4.1** (2026-12-14, current): software renderers (SwiftShader, llvmpipe, Microsoft Basic Render Driver) are labelled before Direct3D, so a Windows VM/headless renderer no longer shows as 'windows UA with Direct3D'.
+- **v4** (2026-12-10): Content-Type-first check removed (normal Firefox/Safari behaviour); the four browser cipher sets are pinned and a
   learned cipher must appear on >=5 keys (an Uber attack had taught the reference slice that Firefox's 5b57614c22b0 is Chrome).
   Daily all-keys run is part of the spike-scan SOC pack: `mismatch_pack.py` -> `spike_report.py soc --mismatch` (RUNBOOK step 7i).
 

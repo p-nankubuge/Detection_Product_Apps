@@ -1,0 +1,123 @@
+{
+ "method": [
+  "UA vs TLS: the browser the UA claims vs the browser family of its TLS cipher set (JA4 part b). Pinned stacks: 8daaf6152771 and 55b375c5d22e Chrome, a09f3c656075 Safari/WebKit, 5b57614c22b0 Firefox; other ciphers learned from all production keys (>=75% one family, >=5 keys). iOS skipped (every iOS browser uses WebKit).",
+  "OS vs GPU: Direct3D on a non-Windows UA, Apple GPU on Windows/Android, phone GPU on desktop, software renderer (SwiftShader, llvmpipe, Microsoft Basic Render).",
+  "Headers: a real browser that sends no Accept-Language.",
+  "Alert: the pair is >=5% of the key's hour, >=10 sampled sessions and >=10x its 7-day hourly average (1% block sample, counts x100). Alerts <=6h apart on the same pair = one episode.",
+  "Verified rate is not the verdict: each REVIEW episode is profiled on session-time evidence (country/ASN concentration, hosting, UA mix, challenged vs transparent, challenge pass rate)."
+ ],
+ "changes": [
+  "Software renderers are now labelled before Direct3D: 'ANGLE (Microsoft, Microsoft Basic Render Driver Direct3D11)' on Windows was showing as 'windows UA with Direct3D'. It is the software renderer (no GPU, typical of VMs/headless), which is what the Uber Dec 11 and Chime Dec 13 episodes really are.",
+  "No change to thresholds. CT-before-CL stays removed; the four browser cipher sets stay pinned."
+ ],
+ "episodes": [
+  {
+   "key": "30000F36",
+   "pair": "windows UA with software renderer",
+   "start": "12-11 00",
+   "verdict": "getting through",
+   "evidence": "Dec 11 00-01 UTC: 99% Microsoft Edge UA, 99% 'Microsoft Basic Render Driver' (no GPU), and on Firefox TLS cipher 5b57614c22b0 (73%), which Edge cannot produce. 49% Egypt (AS8452 Telecom Egypt) + 46% Australia (TPG 7545 / Telstra 1221 / Optus 4804): the same cohorts as the Dec 9 EG and Dec 8 AU Safari-cipher waves. 1,243 of 1,852 sampled verified (67%), every one without a challenge; 592 challenged, 0 passed. Not new: the same Edge+software-renderer pair verified ~170-1,040 sampled/day all of Dec 4-10 (x100).",
+   "action": "Leak is transparent tokens again. Top telltale uberinc3000-h-sentinel-wave-shield hits 485 with 0 verified, but most sessions miss it. Candidate: Uber flag for Chrome/Edge UA on Firefox cipher 5b57614c22b0 (also condition B of the drafted g-thr-desktop-ua-tls-cipher-mismatch). Not created; validate on request."
+  },
+  {
+   "key": "30000F36",
+   "pair": "firefox UA on chromium TLS (8daaf6152771)",
+   "verdict": "mostly blocked",
+   "evidence": "Dec 13 03-22h: ~23M sessions (x100), 0.0% verified. Same Firefox-UA-on-Chrome-TLS flood as Dec 7-8.",
+   "action": "Covered by the Uber Firefox/Chromium-JA4 suspicion flags; nothing new."
+  },
+  {
+   "key": "7BA04117",
+   "pair": "windows UA with software renderer",
+   "verdict": "getting through",
+   "evidence": "Dec 13 08-21h: 203 sampled, 100% Windows Chrome with Microsoft Basic Render Driver, 97% US, 84% hosting/proxy (AS212238 Datacamp, 208172, 9009 M247, 13285). g-bot-headless-navigator-webdriver-faked fires on 197 of 203 and 158 of those still verified. 164 verified (81%); 128 never challenged, challenged passed 36/71. Runs all week at a lower level (Dec 6-8 ~80/day sampled, ~70% verified).",
+   "action": "Flagged but not acted on: pressure webdriver-faked + hosting on Chime Login K1, or a chime1 flag on Basic Render Driver + hosting. Not created."
+  },
+  {
+   "key": "7BA04117",
+   "pair": "chromium UA on webkit TLS (a09f3c656075)",
+   "verdict": "mostly blocked",
+   "evidence": "Dec 13 22h: 615 sampled, Windows Chrome UA on Safari TLS, 99% US residential (94 ASNs). 601 challenged, 0 passed; chime1-h-di-dict-1 5x/10x flags on 601.",
+   "action": "Already challenged and failing. Watch for a repeat."
+  },
+  {
+   "key": "B5B07C8C",
+   "pair": "chromium UA on webkit TLS (a09f3c656075)",
+   "verdict": "monitor",
+   "evidence": "Dec 11 12h + 15h: 388 sampled Windows Chrome UA on Safari TLS, BR/BD/PH/IN across 276 ASNs, 1% hosting. 100% challenged, 114 passed (29%), all inside tinder3-e-aaa pressure.",
+   "action": "Everything is challenged; the 29% that pass are solving it. No transparent leak. Watch."
+  },
+  {
+   "key": "A8BF11E6",
+   "pair": "software renderer",
+   "verdict": "mostly blocked",
+   "evidence": "Suno registration: SwiftShader / no-OS-UA software renderer waves all of Dec 10-12 (~790k sessions x100), 0-4% verified.",
+   "action": "Covered by sunoa8bf-h-actor-cn55967-swiftshader-signup-script; nothing to add."
+  },
+  {
+   "key": "A8BF11E6",
+   "pair": "Direct3D",
+   "verdict": "mostly blocked",
+   "evidence": "Mac UA with Direct3D GPU, 0% verified, small.",
+   "action": "None."
+  },
+  {
+   "key": "A8BF11E6",
+   "pair": "8daaf6152771",
+   "verdict": "mostly blocked",
+   "evidence": "Firefox UA on Chrome TLS, 0-5% verified, small.",
+   "action": "None."
+  },
+  {
+   "key": "436DD567",
+   "pair": "phone GPU",
+   "verdict": "mostly blocked",
+   "evidence": "Adobe Sign Up K2: Windows UA with phone GPU, Dec 10 05-13h, 0% verified.",
+   "action": "None."
+  },
+  {
+   "key": "436DD567",
+   "pair": "software renderer",
+   "verdict": "mostly blocked",
+   "evidence": "Windows software renderer, 11-13% verified, small.",
+   "action": "None."
+  },
+  {
+   "key": "436DD567",
+   "pair": "android UA with Direct3D",
+   "verdict": "mostly blocked",
+   "evidence": "Android UA reporting a Direct3D GPU, Dec 11 04-07h, ~8k sessions, 13% verified (11 of 14 in the first hour, 0 after).",
+   "action": "None."
+  },
+  {
+   "key": "436DD567",
+   "pair": "8daaf6152771",
+   "verdict": "monitor",
+   "evidence": "One hour, 22 sampled, 9 verified.",
+   "action": "Too small to call."
+  },
+  {
+   "key": "FDED3FA5",
+   "pair": "phone GPU",
+   "verdict": "monitor",
+   "evidence": "gtop100: one hour, 53 sampled Windows UA with phone GPU, 12 verified.",
+   "action": "Too small to call; watch."
+  }
+ ],
+ "flags": [
+  {
+   "name": "uberinc3000-h-ja4-a09f3c656075-non-safari-ua",
+   "status": "live (15795292, DETCORE-4062)",
+   "scope": "Uber SMS Key 1",
+   "what": "Non-Safari, non-iOS UA on Safari TLS cipher a09f3c656075.",
+   "note": "No a09f3c656075 wave on Uber in Dec 10-13. The same EG/AU cohort came back on Dec 11 with Edge UA on Firefox cipher 5b57614c22b0, which this flag does not cover."
+  },
+  {
+   "name": "g-thr-desktop-ua-tls-cipher-mismatch",
+   "status": "drafted, validated, not created",
+   "scope": "global (g-global-telltales-enabled)",
+   "what": "TCP, non-iOS: Firefox UA on Chrome cipher 8daaf6152771, Chrome/Edge UA on Firefox cipher 5b57614c22b0, or non-Safari UA on Safari cipher a09f3c656075.",
+   "note": "Condition B would have caught the Uber Dec 11 Edge wave (73% of it)."
+  }
+ ]
+}

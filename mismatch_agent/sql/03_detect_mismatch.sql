@@ -50,7 +50,8 @@ p AS (
   WHERE s.fam IN ('chromium', 'firefox', 'webkit') AND g.tls_fam IN ('chromium', 'firefox', 'webkit') AND s.fam <> g.tls_fam AND g.fam_share >= 0.75
     AND s.os <> 'ios'   -- every iOS browser must use Safari's engine, so Chrome/Firefox on iOS with WebKit TLS is normal
   UNION ALL
-  SELECT hh, 'os_gpu', os || ' UA with ' || CASE WHEN rend ILIKE '%direct3d%' THEN 'Direct3D' WHEN rend ILIKE '%apple%' THEN 'Apple GPU'
+  SELECT hh, 'os_gpu', os || ' UA with ' || CASE WHEN rend ILIKE ANY ('%swiftshader%', '%llvmpipe%', '%basic render%') THEN 'software renderer'
+         WHEN rend ILIKE '%direct3d%' THEN 'Direct3D' WHEN rend ILIKE '%apple%' THEN 'Apple GPU'
          WHEN rend ILIKE ANY ('%adreno%', '%mali%', '%powervr%') THEN 'phone GPU' ELSE 'software renderer' END, ver FROM s
   WHERE (rend ILIKE '%direct3d%' AND os IN ('linux', 'mac', 'android', 'ios'))
      OR (rend ILIKE '%apple%' AND os IN ('windows', 'android'))
