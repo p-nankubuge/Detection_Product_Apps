@@ -1,30 +1,30 @@
 [
 {
 "tt": "g-reputation-hosting",
-"lr": 31.152,
-"nr": 5.925,
+"lr": 31.155,
+"nr": 5.926,
 "lift": 0.2,
 "basis": "Figma+Payoneer",
 "tier": "FP-prone",
-"nh": 46923
+"nh": 46925
 },
 {
 "tt": "g-email-intel-ml-score-high-confidence",
-"lr": 6.009,
-"nr": 21.107,
+"lr": 6.008,
+"nr": 21.111,
 "lift": 3.5,
 "basis": "Figma+Payoneer",
 "tier": "FP-prone",
-"nh": 23127
+"nh": 23131
 },
 {
 "tt": "g-email-intel-ml-score-very-high-confidence",
-"lr": 2.416,
-"nr": 12.9,
+"lr": 2.419,
+"nr": 12.898,
 "lift": 5.3,
 "basis": "Figma+Payoneer",
 "tier": "Strong",
-"nh": 13828
+"nh": 13827
 },
 {
 "tt": "g-spoofing-webgl-dimensions",
@@ -37,7 +37,7 @@
 },
 {
 "tt": "g-email-patternvolume-lowrisk",
-"lr": 5.61,
+"lr": 5.609,
 "nr": 5.72,
 "lift": 1.0,
 "basis": "Figma+Payoneer",
@@ -46,12 +46,12 @@
 },
 {
 "tt": "g-email-disposable-domain",
-"lr": 0.435,
-"nr": 13.986,
-"lift": 32.1,
+"lr": 0.439,
+"nr": 13.989,
+"lift": 31.9,
 "basis": "Figma+Payoneer",
 "tier": "Strong",
-"nh": 11242
+"nh": 11245
 },
 {
 "tt": "g-email-domainvolume-lowrisk",
@@ -65,15 +65,15 @@
 {
 "tt": "g-email-rule-char-repetition-transitions",
 "lr": 1.625,
-"nr": 6.693,
+"nr": 6.695,
 "lift": 4.1,
 "basis": "Figma+Payoneer",
 "tier": "Moderate",
-"nh": 10581
+"nh": 10583
 },
 {
 "tt": "g-email-rule-excessive-digit-patterns-high-risk",
-"lr": 2.947,
+"lr": 2.946,
 "nr": 8.111,
 "lift": 2.8,
 "basis": "Figma+Payoneer",
@@ -92,11 +92,11 @@
 {
 "tt": "g-email-rule-automated-handle-pattern",
 "lr": 1.126,
-"nr": 2.211,
+"nr": 2.214,
 "lift": 2.0,
 "basis": "Figma+Payoneer",
 "tier": "FP-prone",
-"nh": 4836
+"nh": 4838
 },
 {
 "tt": "g-spoofing-math-fingerprint-chrome-android-mismatch",
@@ -109,7 +109,7 @@
 },
 {
 "tt": "g-email-intel-ml-score-critical-confidence",
-"lr": 4.504,
+"lr": 4.503,
 "nr": 2.74,
 "lift": 0.6,
 "basis": "Figma+Payoneer",
@@ -128,11 +128,11 @@
 {
 "tt": "g-email-rule-moderate-mixed-abnormal-handle-composition",
 "lr": 0.327,
-"nr": 2.037,
+"nr": 2.04,
 "lift": 6.2,
 "basis": "Figma+Payoneer",
 "tier": "Strong",
-"nh": 2654
+"nh": 2656
 },
 {
 "tt": "g-dp-spoofing-browser-values",
@@ -163,7 +163,7 @@
 },
 {
 "tt": "g-email-rule-suspicious-handle-length",
-"lr": 2.324,
+"lr": 2.323,
 "nr": 1.227,
 "lift": 0.5,
 "basis": "Figma+Payoneer",
@@ -190,7 +190,7 @@
 },
 {
 "tt": "g-header-anomaly-accept-language-mismatch",
-"lr": 5.183,
+"lr": 5.182,
 "nr": 1.296,
 "lift": 0.3,
 "basis": "Figma+Payoneer",
@@ -226,7 +226,7 @@
 },
 {
 "tt": "g-di-dict-1-match-short-term-threshold-exceeded-5x",
-"lr": 0.787,
+"lr": 0.786,
 "nr": 1.694,
 "lift": 2.2,
 "basis": "Figma+Payoneer",
@@ -271,7 +271,7 @@
 },
 {
 "tt": "g-bot-headless-browser-vm",
-"lr": 7.906,
+"lr": 7.905,
 "nr": 1.406,
 "lift": 0.2,
 "basis": "Figma+Payoneer",
@@ -288,15 +288,6 @@
 "nh": 898
 },
 {
-"tt": "g-header-anomaly-ua-length",
-"lr": 0.052,
-"nr": 1.067,
-"lift": 20.6,
-"basis": "Figma+Payoneer",
-"tier": "Strong",
-"nh": 897
-},
-{
 "tt": "g-browser-objects-spoofing-chrome",
 "lr": 0.14,
 "nr": 1.227,
@@ -306,13 +297,22 @@
 "nh": 897
 },
 {
+"tt": "g-header-anomaly-ua-length",
+"lr": 0.052,
+"nr": 1.067,
+"lift": 20.6,
+"basis": "Figma+Payoneer",
+"tier": "Strong",
+"nh": 897
+},
+{
 "tt": "g-email-rule-is-subdomain",
 "lr": 4.324,
-"nr": 0.623,
+"nr": 0.624,
 "lift": 0.1,
 "basis": "Figma+Payoneer",
 "tier": "FP-prone",
-"nh": 877
+"nh": 878
 },
 {
 "tt": "g-email-rule-email-rule-mixed-alphanumeric-special-pattern",
@@ -334,7 +334,7 @@
 },
 {
 "tt": "g-di-dict-1-match-short-term-threshold-exceeded-10x",
-"lr": 0.272,
+"lr": 0.271,
 "nr": 1.029,
 "lift": 3.8,
 "basis": "Figma+Payoneer",
@@ -506,11 +506,11 @@
 {
 "tt": "g-ip-velocity-long-term-abuse",
 "lr": 0.268,
-"nr": 0.097,
+"nr": 0.098,
 "lift": 0.4,
 "basis": "All keys",
 "tier": "FP-prone",
-"nh": 453
+"nh": 454
 },
 {
 "tt": "g-bot-invalid-user-agent-format",
@@ -567,21 +567,21 @@
 "nh": 359
 },
 {
-"tt": "g-reputation-tor",
-"lr": 0.008,
-"nr": 0.075,
-"lift": 9.7,
-"basis": "All keys",
-"tier": "Strong",
-"nh": 350
-},
-{
 "tt": "g-browser-automation-swiftshader",
 "lr": 0.068,
 "nr": 0.159,
 "lift": 2.3,
 "basis": "Figma+Payoneer",
 "tier": "Moderate",
+"nh": 351
+},
+{
+"tt": "g-reputation-tor",
+"lr": 0.008,
+"nr": 0.075,
+"lift": 9.7,
+"basis": "All keys",
+"tier": "Strong",
 "nh": 350
 },
 {
@@ -648,6 +648,15 @@
 "nh": 289
 },
 {
+"tt": "g-email-gibberish-handle-borderline-risky-rules-test",
+"lr": 0.04,
+"nr": 0.259,
+"lift": 6.5,
+"basis": "Figma+Payoneer",
+"tier": "Strong",
+"nh": 279
+},
+{
 "tt": "g-di-medium-risk-signature-exceeding-short-term-threshold",
 "lr": 0.0,
 "nr": 0.057,
@@ -675,6 +684,24 @@
 "nh": 253
 },
 {
+"tt": "g-di-dict-31-match-short-term-threshold-exceeded-1x",
+"lr": 0.0,
+"nr": 0.339,
+"lift": null,
+"basis": "Figma+Payoneer",
+"tier": "Strong",
+"nh": 252
+},
+{
+"tt": "g-browser-spoofing-firefox-baseline-pressure-increase",
+"lr": 0.0,
+"nr": 0.052,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 242
+},
+{
 "tt": "g-dp-invalid-resolution",
 "lr": 0.0,
 "nr": 0.05,
@@ -691,6 +718,15 @@
 "basis": "All keys",
 "tier": "FP-prone",
 "nh": 230
+},
+{
+"tt": "g-di-dict-3-match-short-term-threshold-exceeded-4x",
+"lr": 0.0,
+"nr": 0.048,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 222
 },
 {
 "tt": "g-page-level-biometrics-mouse-exact-replay",
@@ -729,6 +765,15 @@
 "nh": 203
 },
 {
+"tt": "g-email-handle-low-volume-risk",
+"lr": 0.007,
+"nr": 0.043,
+"lift": 6.5,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 201
+},
+{
 "tt": "g-ai-muse-agent",
 "lr": 0.044,
 "nr": 0.181,
@@ -745,6 +790,15 @@
 "basis": "All keys",
 "tier": "Strong",
 "nh": 194
+},
+{
+"tt": "g-email-rule-special-char-repetition",
+"lr": 0.0,
+"nr": 0.041,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 189
 },
 {
 "tt": "g-fingerprint-age-over-1-day-old",
@@ -765,6 +819,15 @@
 "nh": 186
 },
 {
+"tt": "g-email-rule-excessive-digit-patterns-med-risk",
+"lr": 0.291,
+"nr": 0.142,
+"lift": 0.5,
+"basis": "Figma+Payoneer",
+"tier": "FP-prone",
+"nh": 179
+},
+{
 "tt": "g-ip-velocity-short-term-abuse-4x",
 "lr": 0.008,
 "nr": 0.032,
@@ -772,6 +835,15 @@
 "basis": "All keys",
 "tier": "Moderate",
 "nh": 148
+},
+{
+"tt": "g-di-dict-7-match-short-term-threshold-exceeded-1x",
+"lr": 0.004,
+"nr": 0.031,
+"lift": 8.0,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 145
 },
 {
 "tt": "g-browser-api-check-hash-chrome-windows-mismatch",
@@ -783,6 +855,15 @@
 "nh": 137
 },
 {
+"tt": "g-di-dict-31-match-short-term-threshold-exceeded-4x",
+"lr": 0.0,
+"nr": 0.157,
+"lift": null,
+"basis": "Figma+Payoneer",
+"tier": "Strong",
+"nh": 137
+},
+{
 "tt": "g-ip-connection-type-velocity-short-term-abuse-mobile",
 "lr": 0.004,
 "nr": 0.029,
@@ -790,6 +871,15 @@
 "basis": "All keys",
 "tier": "Strong",
 "nh": 133
+},
+{
+"tt": "g-di-dict-3-match-short-term-threshold-exceeded-1x",
+"lr": 0.0,
+"nr": 0.028,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 130
 },
 {
 "tt": "g-mobile-sdk-virtualised-device",
@@ -828,6 +918,15 @@
 "nh": 100
 },
 {
+"tt": "g-email-handlepattern-abnormal",
+"lr": 0.005,
+"nr": 0.02,
+"lift": 4.0,
+"basis": "All keys",
+"tier": "Moderate",
+"nh": 94
+},
+{
 "tt": "g-mobile-sdk-adb-unheld-device",
 "lr": 0.0,
 "nr": 0.02,
@@ -844,6 +943,15 @@
 "basis": "All keys",
 "tier": "FP-prone",
 "nh": 93
+},
+{
+"tt": "g-email-shorttumble-lowrisk",
+"lr": 0.007,
+"nr": 0.02,
+"lift": 2.7,
+"basis": "All keys",
+"tier": "Moderate",
+"nh": 91
 },
 {
 "tt": "g-timezone-anomaly-ru",
@@ -873,6 +981,105 @@
 "nh": 87
 },
 {
+"tt": "g-ai-claude-desktop-browser",
+"lr": 0.077,
+"nr": 0.018,
+"lift": 0.2,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 86
+},
+{
+"tt": "g-di-dict-7-match-short-term-threshold-exceeded-4x",
+"lr": 0.0,
+"nr": 0.018,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 82
+},
+{
+"tt": "g-email-domain-mediumrisk",
+"lr": 0.006,
+"nr": 0.016,
+"lift": 2.8,
+"basis": "All keys",
+"tier": "Moderate",
+"nh": 76
+},
+{
+"tt": "g-browser-automation-basic-render",
+"lr": 0.0,
+"nr": 0.016,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 76
+},
+{
+"tt": "g-dp-http-accept-language-spacing",
+"lr": 0.03,
+"nr": 0.015,
+"lift": 0.5,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 71
+},
+{
+"tt": "g-ip-connection-type-velocity-short-term-abuse-wifi-2x",
+"lr": 0.0,
+"nr": 0.015,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 68
+},
+{
+"tt": "g-obsolete-chrome-version-2",
+"lr": 0.002,
+"nr": 0.014,
+"lift": 9.1,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 66
+},
+{
+"tt": "g-ai-instinct-agent",
+"lr": 0.279,
+"nr": 0.014,
+"lift": 0.1,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 65
+},
+{
+"tt": "g-email-handle-is-numeric",
+"lr": 0.002,
+"nr": 0.013,
+"lift": 5.7,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 62
+},
+{
+"tt": "g-header-anomaly-fetch-firefox",
+"lr": 0.0,
+"nr": 0.013,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 62
+},
+{
+"tt": "g-email-high-repeated-chars",
+"lr": 0.013,
+"nr": 0.013,
+"lift": 1.0,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 60
+},
+{
 "tt": "g-page-level-biometrics-touch-exact-replay",
 "lr": 1.955,
 "nr": 0.013,
@@ -880,5 +1087,977 @@
 "basis": "All keys",
 "tier": "FP-prone",
 "nh": 60
+},
+{
+"tt": "g-cdn-missing-expected-header-accept-language",
+"lr": 0.021,
+"nr": 0.012,
+"lift": 0.6,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 57
+},
+{
+"tt": "g-di-dict-15-match-short-term-threshold-exceeded-1x",
+"lr": 0.0,
+"nr": 0.012,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 57
+},
+{
+"tt": "g-email-longtumble-lowrisk",
+"lr": 0.0,
+"nr": 0.012,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 56
+},
+{
+"tt": "g-email-velocity-highrisk",
+"lr": 0.0,
+"nr": 0.011,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 49
+},
+{
+"tt": "g-spoofing-math-fingerprint-chrome-mac-mismatch",
+"lr": 0.081,
+"nr": 0.01,
+"lift": 0.1,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 48
+},
+{
+"tt": "g-email-rule-mixed-repetition",
+"lr": 0.001,
+"nr": 0.01,
+"lift": 8.5,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 46
+},
+{
+"tt": "g-di-unknown-signature-exceeding-short-term-threshold",
+"lr": 0.0,
+"nr": 0.01,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 45
+},
+{
+"tt": "g-di-dict-neg1-match-short-term-threshold-exceeded",
+"lr": 0.0,
+"nr": 0.01,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 45
+},
+{
+"tt": "g-email-handlelowentropy-mediumrisk",
+"lr": 0.001,
+"nr": 0.009,
+"lift": 12.2,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 44
+},
+{
+"tt": "g-workflow-standard-mode-missing-base64-data",
+"lr": 0.0,
+"nr": 0.009,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 43
+},
+{
+"tt": "g-timezone-anomaly",
+"lr": 0.007,
+"nr": 0.009,
+"lift": 1.2,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 41
+},
+{
+"tt": "g-di-medium-risk-signature-exceeding-4x-short-term-threshold",
+"lr": 0.0,
+"nr": 0.009,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 40
+},
+{
+"tt": "g-di-dict-15-match-short-term-threshold-exceeded-4x",
+"lr": 0.0,
+"nr": 0.009,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 40
+},
+{
+"tt": "g-dp-mobile-emulator",
+"lr": 0.003,
+"nr": 0.008,
+"lift": 2.5,
+"basis": "All keys",
+"tier": "Moderate",
+"nh": 36
+},
+{
+"tt": "g-dp-spoofing-webgl-android-mismatch",
+"lr": 0.016,
+"nr": 0.007,
+"lift": 0.5,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 34
+},
+{
+"tt": "g-mobile-sdk-android-avd-emulator",
+"lr": 0.0,
+"nr": 0.007,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 34
+},
+{
+"tt": "g-ai-unclassified-agent-confidence-medium",
+"lr": 0.0,
+"nr": 0.007,
+"lift": 17.7,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 32
+},
+{
+"tt": "g-browser-objects-spoofing-safari",
+"lr": 0.012,
+"nr": 0.007,
+"lift": 0.6,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 32
+},
+{
+"tt": "g-header-anomaly-fetch-chrome",
+"lr": 0.439,
+"nr": 0.006,
+"lift": 0.0,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 30
+},
+{
+"tt": "g-obsolete-chrome-version-3",
+"lr": 0.439,
+"nr": 0.006,
+"lift": 0.0,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 30
+},
+{
+"tt": "g-email-handlelowentropy-lowrisk",
+"lr": 0.0,
+"nr": 0.006,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 29
+},
+{
+"tt": "g-mobile-sdk-android-thirdparty-emulator",
+"lr": 0.0,
+"nr": 0.006,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 29
+},
+{
+"tt": "g-ip-connection-type-velocity-short-term-abuse-mobile-1point5x",
+"lr": 0.0,
+"nr": 0.006,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 28
+},
+{
+"tt": "g-ip-connection-type-velocity-short-term-abuse-wired-1point5x",
+"lr": 0.0,
+"nr": 0.006,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 28
+},
+{
+"tt": "g-ai-comet-browser",
+"lr": 0.021,
+"nr": 0.006,
+"lift": 0.3,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 28
+},
+{
+"tt": "g-email-rule-excessive-dot-insertion",
+"lr": 0.0,
+"nr": 0.006,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 27
+},
+{
+"tt": "g-browser-automation-llvmpipe",
+"lr": 0.004,
+"nr": 0.006,
+"lift": 1.5,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 27
+},
+{
+"tt": "g-ai-chatgpt-work-agent",
+"lr": 0.005,
+"nr": 0.006,
+"lift": 1.2,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 26
+},
+{
+"tt": "g-email-domain-invalidtoplevel",
+"lr": 0.0,
+"nr": 0.005,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 25
+},
+{
+"tt": "g-fingerprint-age-over-3-months-old",
+"lr": 0.001,
+"nr": 0.005,
+"lift": 4.4,
+"basis": "All keys",
+"tier": "Moderate",
+"nh": 24
+},
+{
+"tt": "g-dp-spoofing-webgl-windows-mismatch",
+"lr": 0.024,
+"nr": 0.005,
+"lift": 0.2,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 24
+},
+{
+"tt": "g-email-rule-is-subdomain-domain-vol",
+"lr": 0.007,
+"nr": 0.005,
+"lift": 0.7,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 23
+},
+{
+"tt": "g-ip-connection-type-velocity-short-term-abuse-wifi-3x",
+"lr": 0.0,
+"nr": 0.005,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 23
+},
+{
+"tt": "g-mobile-sdk-ios-gpu-not-a-series",
+"lr": 0.0,
+"nr": 0.005,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 23
+},
+{
+"tt": "g-email-domain-highrisk",
+"lr": 0.0,
+"nr": 0.005,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 22
+},
+{
+"tt": "g-email-shorttumble-highrisk",
+"lr": 0.0,
+"nr": 0.005,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 21
+},
+{
+"tt": "g-email-rule-enumerated-high-risk-subaddress",
+"lr": 0.0,
+"nr": 0.004,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 20
+},
+{
+"tt": "g-email-handlelowentropy-highrisk",
+"lr": 0.0,
+"nr": 0.004,
+"lift": 10.5,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 19
+},
+{
+"tt": "g-obsolete-samsung-browser-2",
+"lr": 0.002,
+"nr": 0.004,
+"lift": 1.7,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 18
+},
+{
+"tt": "g-email-extreme-repeated-chars",
+"lr": 0.003,
+"nr": 0.003,
+"lift": 1.3,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 16
+},
+{
+"tt": "g-ip-connection-type-velocity-short-term-abuse-mobile-2x",
+"lr": 0.0,
+"nr": 0.003,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 16
+},
+{
+"tt": "g-h-short-bad-ua",
+"lr": 0.012,
+"nr": 0.003,
+"lift": 0.3,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 16
+},
+{
+"tt": "g-di-high-risk-signature-exceeding-2x-long-term-threshold",
+"lr": 0.0,
+"nr": 0.003,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 15
+},
+{
+"tt": "g-email-shorttumble-mediumrisk",
+"lr": 0.0,
+"nr": 0.003,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 15
+},
+{
+"tt": "g-dp-spoofing-mobile-large-screen",
+"lr": 0.007,
+"nr": 0.003,
+"lift": 0.4,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 15
+},
+{
+"tt": "g-fraud-farm-rucaptcha",
+"lr": 0.0,
+"nr": 0.003,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 15
+},
+{
+"tt": "g-ai-muse-extension-in-use",
+"lr": 0.001,
+"nr": 0.003,
+"lift": 2.4,
+"basis": "All keys",
+"tier": "Moderate",
+"nh": 13
+},
+{
+"tt": "g-browser-spoofing-brave-baseline-pressure-increase",
+"lr": 0.0,
+"nr": 0.003,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 13
+},
+{
+"tt": "g-ip-connection-type-velocity-short-term-abuse-wired-2x",
+"lr": 0.0,
+"nr": 0.003,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 13
+},
+{
+"tt": "g-dp-spoofing-webgl-osx-mismatch",
+"lr": 0.01,
+"nr": 0.003,
+"lift": 0.3,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 13
+},
+{
+"tt": "g-ip-connection-type-velocity-short-term-abuse-wired-3x",
+"lr": 0.0,
+"nr": 0.003,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 13
+},
+{
+"tt": "g-os-obsolete-windows",
+"lr": 0.013,
+"nr": 0.003,
+"lift": 0.2,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 13
+},
+{
+"tt": "g-os-outdated-windows",
+"lr": 0.002,
+"nr": 0.003,
+"lift": 1.1,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 12
+},
+{
+"tt": "g-cdn-header-order-has-upgrade-insecure-requests",
+"lr": 0.014,
+"nr": 0.002,
+"lift": 0.2,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 11
+},
+{
+"tt": "g-header-anomaly-fetch-mobile-safari",
+"lr": 0.0,
+"nr": 0.002,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 10
+},
+{
+"tt": "g-dp-spoofing-invalid-hw-concurency",
+"lr": 0.001,
+"nr": 0.002,
+"lift": 1.8,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 10
+},
+{
+"tt": "g-mobile-sdk-adb-on-virtual-device",
+"lr": 0.0,
+"nr": 0.002,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 10
+},
+{
+"tt": "g-outdated-chrome-version-1",
+"lr": 0.003,
+"nr": 0.002,
+"lift": 0.6,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 10
+},
+{
+"tt": "g-cdn-tls-12-ecdhe-rsa",
+"lr": 0.415,
+"nr": 0.0,
+"lift": 0.0,
+"basis": "Figma+Payoneer",
+"tier": "FP-prone",
+"nh": 9
+},
+{
+"tt": "g-outdated-browser-safari-ios-1",
+"lr": 0.0,
+"nr": 0.002,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 9
+},
+{
+"tt": "g-page-level-biometrics-touch-anomalies-has-fast-touch-true",
+"lr": 0.101,
+"nr": 0.002,
+"lift": 0.0,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 9
+},
+{
+"tt": "g-cdn-header-order-has-sec-fetch-user",
+"lr": 0.01,
+"nr": 0.002,
+"lift": 0.2,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 8
+},
+{
+"tt": "g-ip-connection-type-velocity-short-term-abuse-mobile-3x",
+"lr": 0.0,
+"nr": 0.002,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 8
+},
+{
+"tt": "g-email-rule-high-entropy-subaddress",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 6
+},
+{
+"tt": "g-browser-api-checks-hash-edge-windows-mismatch",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 6
+},
+{
+"tt": "g-ai-chatgpt-dots",
+"lr": 0.002,
+"nr": 0.001,
+"lift": 0.8,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 6
+},
+{
+"tt": "g-email-longtumble-mediumrisk",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 5
+},
+{
+"tt": "g-os-obsolete-other",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 5
+},
+{
+"tt": "g-outdated-firefox-version-1",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 5
+},
+{
+"tt": "g-email-illegitimate-subdomain",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 4
+},
+{
+"tt": "g-cdn-missing-expected-header-origin",
+"lr": 0.013,
+"nr": 0.001,
+"lift": 0.1,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 4
+},
+{
+"tt": "g-ai-claude-for-chrome-extension-in-use",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 4
+},
+{
+"tt": "g-dp-spoofing-webgl-osx-mismatch-baseline-pressure-increase",
+"lr": 0.002,
+"nr": 0.001,
+"lift": 0.6,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 4
+},
+{
+"tt": "g-header-anomaly-fetch-msie",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 4
+},
+{
+"tt": "g-ja3-hash-python",
+"lr": 0.001,
+"nr": 0.001,
+"lift": 1.1,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 4
+},
+{
+"tt": "g-spoofing-plugins-stealth-trio",
+"lr": 0.002,
+"nr": 0.001,
+"lift": 0.4,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 4
+},
+{
+"tt": "g-spoofing-plugins-brave-tokens-on-ios",
+"lr": 0.001,
+"nr": 0.001,
+"lift": 1.1,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 4
+},
+{
+"tt": "g-browser-api-checks-hash-edge-windows-mismatch-baseline-pressure-increase",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 3
+},
+{
+"tt": "g-ai-browserbase-agent",
+"lr": 0.005,
+"nr": 0.001,
+"lift": 0.1,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 3
+},
+{
+"tt": "g-bot-headless-browser-vm-baseline-pressure-increase",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 3
+},
+{
+"tt": "g-header-anomaly-ua-leading-space",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 3
+},
+{
+"tt": "g-email-high-volume-no-domain-data",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 3
+},
+{
+"tt": "g-ai-hark-agent",
+"lr": 0.021,
+"nr": 0.001,
+"lift": 0.0,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 3
+},
+{
+"tt": "g-fraud-farm-kolotibablo",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 3
+},
+{
+"tt": "g-obsolete-msie-version-1",
+"lr": 0.0,
+"nr": 0.001,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 3
+},
+{
+"tt": "g-os-impersonation-android",
+"lr": 0.0,
+"nr": 0.001,
+"lift": 1.7,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 3
+},
+{
+"tt": "g-ai-sigma-browser",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 2
+},
+{
+"tt": "g-ai-cloudflare-browser-run",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 2
+},
+{
+"tt": "g-ai-google-agent",
+"lr": 0.012,
+"nr": 0.0,
+"lift": 0.0,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 2
+},
+{
+"tt": "g-ai-gemini-spark-agent",
+"lr": 0.013,
+"nr": 0.0,
+"lift": 0.0,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 2
+},
+{
+"tt": "g-ai-chatgpt-medium-conf",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 2
+},
+{
+"tt": "g-os-impersonation-win-baseline-pressure-increase",
+"lr": 0.0,
+"nr": 0.0,
+"lift": 1.1,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 2
+},
+{
+"tt": "g-mobile-sdk-android-translated-gpu",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 2
+},
+{
+"tt": "g-spoofing-plugins-randomized",
+"lr": 0.01,
+"nr": 0.0,
+"lift": 0.0,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 2
+},
+{
+"tt": "g-workflow-fp-encryption-failed",
+"lr": 0.0,
+"nr": 0.0,
+"lift": 1.1,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 2
+},
+{
+"tt": "g-di-dict-1-match-long-term-threshold-exceeded",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 1
+},
+{
+"tt": "g-ai-claude-duet-agent",
+"lr": 0.002,
+"nr": 0.0,
+"lift": 0.1,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 1
+},
+{
+"tt": "g-header-anomaly-fetch-safari",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 1
+},
+{
+"tt": "g-email-is-numeric-handle",
+"lr": 0.001,
+"nr": 0.0,
+"lift": 0.3,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 1
+},
+{
+"tt": "g-email-longtumble-highrisk",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 1
+},
+{
+"tt": "g-ai-chatgpt-extension",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 1
+},
+{
+"tt": "g-dp-spoofing-iphone-large-screen",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 1
+},
+{
+"tt": "g-dp-malformed-fp-resolution",
+"lr": 0.005,
+"nr": 0.0,
+"lift": 0.0,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 1
+},
+{
+"tt": "g-ai-chatgpt-extension-in-use",
+"lr": 0.002,
+"nr": 0.0,
+"lift": 0.1,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 1
+},
+{
+"tt": "g-spoofing-windows-claims-mobile",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 1
+},
+{
+"tt": "g-obsolete-browser-safari-ios-3",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 1
+},
+{
+"tt": "g-outdated-firefox-version-android-1",
+"lr": 0.007,
+"nr": 0.0,
+"lift": 0.0,
+"basis": "All keys",
+"tier": "FP-prone",
+"nh": 1
+},
+{
+"tt": "g-os-obsolete-windows-baseline-pressure-increase",
+"lr": 0.0,
+"nr": 0.0,
+"lift": null,
+"basis": "All keys",
+"tier": "Strong",
+"nh": 1
 }
 ]
