@@ -28,7 +28,23 @@ K = [
   ('clear', 'g-dp-firefox-browser-webkit', 206, 241, G + '0.002% globally', 'None', "Copy DigitalOcean's (high_wall)"),
   ('clear', 'g-reputation-tor', 109, 194, G + '0.008% globally', 'None', "Copy Badoo Key 7's (sweatshop_defence)")]),
  ('Digital Ocean - Account Sign-up - Production Key 2', 'DigitalOcean, Inc.', 'digitalocean2', [
-  ('clear', 'g-spoofing-webgl-ios-desktop-gpu', 183, 351, G + '0.02% globally', 'None', 'New copy, high_wall like its other device telltales')]),
+  ('clear', 'g-spoofing-webgl-ios-desktop-gpu', 183, 351, G + '0.02% globally', 'None', 'New copy, high_wall like its other device telltales'),
+  ('clear', 'g-dp-spoofing-webgl-ios-mismatch', 51, 80, G + '0.007% globally', 'None', 'New copy, high_wall like its other device telltales'),
+  ('clear', 'g-browser-objects-spoofing-chrome', 14, 14, G + '0.14% of good vs 1.2% of fraud on Figma and Payoneer', 'None', 'New copy, high_wall like its other device telltales')]),
+ ('Figma - Registration - Production - Key 2', 'Figma', 'figmaa207', [
+  ('clear', 'g-browser-objects-spoofing-chrome', 51, 873, '0.19% of Figma good users vs 6.1% of fraud (31×)', 'None', 'New copy, ML_defence like its other copies')]),
+ ('Airbnb - Account Lookup - Production Key 6', 'Airbnb Inc.', 'airbnbinc513f', [
+  ('clear', 'g-timezone-anomaly-ru', 64, 64, G + '0% globally', 'None', "Copy Figma's (failwhale, Medium). Feed has had no labels since 7 Dec")]),
+ ('Hornet - Registration - Web - Production - Key 1', 'Hornet', 'hornet26aa', [
+  ('clear', 'g-email-rule-long-subaddress', 23, 103, G + '0.004% globally', 'hornet26aa-h-email-rule-long-subaddress, no pressure', "Add pressure to the existing copy; Hornet Key 2 uses failwhale")]),
+ ('ChatAndDate - Social - Web - Production - Key 10', 'Bumble', 'bumblef5bf', [
+  ('clear', 'g-spoofing-math-fingerprint-chrome-android-mismatch', 21, 22, G + '0.04% globally', 'Only a narrower td- combined telltale (wall, sec-level 20)', 'New plain copy, wall like the combined one')]),
+ ('Docusign - Abuse and Signup - Production - Key 2', 'Docusign Inc', 'docusign1', [
+  ('test', 'g-ip-connection-type-velocity-short-term-abuse-wifi-15x', 21, 42, '0 of 8 Docusign good users; 0.001% globally', 'None', 'Low pressure; Docusign uses ML_defence, sec-level 20 on its other IP velocity copy')]),
+ ('Hornet - Registration - SDK Android - Production - Key 2', 'Hornet', 'hornet4fdb', [
+  ('test', 'g-mobile-sdk-automated-ui', 15, 18, SDK, 'None', 'Parent flag for ADB automation; covers adb-unheld-device (13 missed)')]),
+ ('TVN - Login - Prod - Key 27', 'Skydance', 'wbddf78', [
+  ('test', 'g-ip-velocity-short-term-abuse-2x', 14, 14, G + '0.04% globally', 'None', 'Low pressure; other keys use ML_defence on their copies')]),
 ]
 def fam(tt):
     if tt.startswith('g-email'): return 'Email intel'
@@ -45,12 +61,13 @@ for name, acct, pre, items in K:
 cards = ''.join(x[1] for x in sorted(cards, key=lambda x: -x[0]))
 sec = f'''<section class="band panel" id="recs"><div class="wrap">
 <h2>Pressure recommendations by key</h2>
-<p class="lede">Strong global telltales that fired on fraud we let through, grouped by key, showing only the signals each key actually sees: email intel appears only on keys that send email. <b>Add pressure</b>: low or zero hit rate on good users. <b>Test first</b>: good-user impact not measured or the owner flags a risk, so start low and watch the challenge rate. Pressure names copy what the same or a sibling key already uses; they are starting points, not tuned values. Reviewed {REVIEWED}; not refreshed daily.</p>
+<p class="lede">Strong global telltales with no pressure on the key that fired on fraud we let through: at least 25 missed sessions on the five biggest keys, at least 10 on smaller ones. Grouped by key, showing only the signals each key actually sees: email intel appears only on keys that send email. <b>Add pressure</b>: low or zero hit rate on good users. <b>Test first</b>: good-user impact not measured or the owner flags a risk, so start low and watch the challenge rate. Pressure names copy what the same or a sibling key already uses; they are starting points, not tuned values. Reviewed {REVIEWED}; not refreshed daily.</p>
 <div class="figs rf"><div><b>{tc:,}</b><span>missed fraud sessions behind clear cases</span></div><div><b>{tt_:,}</b><span>behind test-first cases</span></div><div><b>{len(K)}</b><span>keys</span></div></div>
 <div class="kcs">{cards}</div>
 <p class="lede" style="margin-top:20px">Left out on purpose:</p>
 <ul class="lede">
 <li>Building blocks that are never pressured alone, for example <code>g-mobile-sdk-adb-enabled</code>. Child flags are covered by their parent instead.</li>
+<li>Grab Key 1 (no missed fraud) and FlashGap Key 11: no strong unpressured telltale reached 10 missed sessions.</li>
 <li>Payoneer's <code>g-email-intel-ml-score-very-high-confidence</code>: it fires on 8.1% of Payoneer good users vs 10.6% of fraud.</li>
 <li>Three cases where pressure already exists but fraud still passed: Figma and Payoneer <code>email-disposable-domain</code>, and Figma <code>ml-score-very-high</code>. Check timing first: the truthdata telltale list covers the whole session, so a telltale may have fired after the challenge decision.</li>
 </ul>
