@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Production truthdata coverage</title>
+<meta name="claude:search" content="A report on which production public keys receive truthdata labels, ranked by labelled-session volume over the last 30 days. Shows each key's Nonlegit and Legit label mix as stacked bars and how recently each feed delivered labels. It is the first part of a truthdata coverage analysis that will go on to challenged, verified and transparent sessions and the gaps where labels are missing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#18181B);--ink:light-dark(#18181B,#fff);--sub:light-dark(#4E4E4E,#B4B4B6);--rule:light-dark(#EEEEEE,#2c2c31);--red:#C91D1F;--blue:#1077B6;--orange:#E67600;--green:#2AA763;--panel:light-dark(#f6f6f6,#202024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);background:#fff;border-bottom:1px solid #EEEEEE;color:#4E4E4E;font-size:14px;font-weight:500}
+.hero{background:#18181B;color:#fff}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 14px;max-width:20ch}
+.hero p{color:#cfcfd1;max-width:68ch;margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;margin-top:36px;border-top:1px solid #3a3a40;padding-top:24px}
+.figs b{display:block;font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1.1}
+.figs span{color:#cfcfd1;font-size:15px}
+.figs .hot b{color:#ff6b6d}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:600;margin:0 0 8px}
+.lede{color:var(--sub);max-width:70ch;margin:0 0 24px}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,3fr) 92px;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.nm{font-size:15px;line-height:1.3}.nm small{display:block;color:var(--sub);font-size:13px}
+.bar{display:flex;height:18px;background:var(--panel);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.val{font-size:13px;color:var(--sub);margin-top:3px}
+.fr{font-size:13px;font-weight:500;text-align:right}
+.fr.ok{color:var(--green)}.fr.lag{color:var(--orange)}.fr.old{color:var(--red)}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) 80px}.row .b{grid-column:1/-1;order:3}}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.notes h3{font-size:19px;font-weight:600;margin:0 0 6px}
+.notes p{margin:0;color:var(--sub)}
+.next{background:var(--panel)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:20px}
+.step{background:var(--bg);border-radius:8px;padding:20px;border:1px solid var(--rule)}
+.step h3{margin:0 0 6px;font-size:19px;font-weight:600}
+.step p{margin:0;color:var(--sub);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:99px;margin-bottom:10px;background:var(--ink);color:var(--bg)}
+.tag.todo{background:transparent;color:var(--sub);border:1px solid var(--sub)}
+pre{overflow-x:auto;background:var(--panel);padding:16px;border-radius:6px;font-size:13px;line-height:1.5}
+footer{background:#18181B;color:#939395;font-size:14px}
+</style></head><body>
+<nav><span><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg role="img" aria-label="Arkose Labs" style="height:28px;width:auto;display:block" width="100%" height="100%" viewBox="0 0 1725 311" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1,0,0,1,-24759.720045,-763.650217)">
+        <g transform="matrix(4.166667,0,0,4.166667,21909.574443,54.650217)">
+            <g transform="matrix(0.956667,0,0,0.956667,25.278804,-384.094661)">
+                <g transform="matrix(2.270951,0,0,2.270951,646.273492,512.442181)">
+                    <path d="M52.1,37.99L38.247,30C37.663,29.663 37.002,29.48 36.328,29.467C35.651,29.461 34.987,29.646 34.41,30L20.555,37.99C19.375,38.669 18.643,39.928 18.636,41.29L18.636,57.33C18.657,58.688 19.385,59.94 20.555,60.63L21.514,61.163L25.937,63.721L25.937,56.322L36.328,50.353L46.72,56.322L46.72,63.676L51.143,61.118L52.102,60.532C53.282,59.853 54.015,58.594 54.021,57.232L54.021,41.241C53.991,39.898 53.262,38.664 52.1,37.99ZM46.613,47.9L38.193,43C37.609,42.663 36.949,42.48 36.275,42.467C35.598,42.461 34.934,42.646 34.357,43L25.884,47.9L25.884,43.266L34.57,38.257C35.611,37.672 36.886,37.672 37.927,38.257L46.613,43.266L46.613,47.9Z" style="fill:rgb(201,29,31);"/>
+                </g>
+                <g transform="matrix(0.329056,0,0,0.313889,766.648041,574.539762)">
+                    <path d="M77.887,221.958L94.761,221.958L94.761,172.879L130.825,172.879L130.825,221.958L147.699,221.958L147.699,135.246L128.178,83.218L97.408,83.218L77.887,135.246L77.887,221.958ZM94.761,156.924L94.761,136.98L108.492,99.174L117.095,99.174L130.825,136.98L130.825,156.924L94.761,156.924Z" style="fill:rgb(24,24,27);"/>
+                    <path d="M230.58,221.958L248.612,221.958L224.128,163.514C236.536,158.658 245.304,145.825 245.304,130.91L245.304,117.903C245.304,98.827 230.911,83.218 213.045,83.218L177.146,83.218L177.146,221.958L194.02,221.958L194.02,165.595L206.924,165.595L230.58,221.958ZM194.02,149.64L194.02,99.174L213.045,99.174C221.647,99.174 228.43,107.498 228.43,117.903L228.43,130.91C228.43,141.316 221.647,149.64 213.045,149.64L194.02,149.64Z" style="fill:rgb(24,24,27);"/>
+                    <path d="M276.405,221.958L293.279,221.958L293.279,158.832L302.874,158.832L330.997,221.958L348.698,221.958L317.762,152.588L348.698,83.218L330.997,83.218L304.363,142.877L293.279,142.877L293.279,83.218L276.405,83.218L276.405,221.958Z" style="fill:rgb(24,24,27);"/>
+                    <path d="M390.056,189.008L390.056,116.169C390.056,105.764 396.838,97.439 405.441,97.439L409.08,97.439C417.683,97.439 424.465,105.764 424.465,116.169L424.465,189.008C424.465,199.413 417.683,207.737 409.08,207.737L405.441,207.737C396.838,207.737 390.056,199.413 390.056,189.008ZM373.182,189.008C373.182,208.084 387.574,223.692 405.441,223.692L409.08,223.692C426.947,223.692 441.339,208.084 441.339,189.008L441.339,116.169C441.339,97.092 426.947,81.484 409.08,81.484L405.441,81.484C387.574,81.484 373.182,97.092 373.182,116.169L373.182,189.008Z" style="fill:rgb(24,24,27);"/>
+                    <path d="M522.07,189.008C522.07,199.413 515.287,207.737 506.685,207.737L503.045,207.737C494.443,207.737 487.66,199.413 487.66,189.008L487.66,182.071L470.786,182.071L470.786,189.008C470.786,208.084 485.179,223.692 503.045,223.692L506.685,223.692C524.551,223.692 538.944,208.084 538.944,189.008C538.944,140.969 487.66,151.895 487.66,116.169C487.66,105.764 494.443,97.439 503.045,97.439C511.648,97.439 518.43,105.764 518.43,116.169L518.43,123.106L535.304,123.106L535.304,116.169C535.304,97.092 520.912,81.484 503.045,81.484C485.179,81.484 470.786,97.092 470.786,116.169C470.786,164.208 522.07,153.282 522.07,189.008Z" style="fill:rgb(24,24,27);"/>
+                    <path d="M565.909,221.958L632.412,221.958L632.412,206.003L582.783,206.003L582.783,158.832L625.795,158.832L625.795,142.877L582.783,142.877L582.783,99.174L632.412,99.174L632.412,83.218L565.909,83.218L565.909,221.958Z" style="fill:rgb(24,24,27);"/>
+                    <path d="M705.202,221.958L771.043,221.958L771.043,209.818L718.105,209.818L718.105,83.218L705.202,83.218L705.202,221.958Z" style="fill:rgb(24,24,27);"/>
+                    <path d="M801.152,221.958L814.055,221.958L814.055,169.757L854.09,169.757L854.09,221.958L866.993,221.958L866.993,135.246L847.472,83.218L820.673,83.218L801.152,135.246L801.152,221.958ZM814.055,157.618L814.055,136.46L829.11,95.358L839.036,95.358L854.09,136.46L854.09,157.618L814.055,157.618Z" style="fill:rgb(24,24,27);"/>
+                    <path d="M910.005,95.358L931.015,95.358C941.603,95.358 948.385,105.417 948.385,117.903L948.385,123.973C948.385,135.419 940.61,144.784 931.015,144.784L910.005,144.784L910.005,95.358ZM897.102,221.958L931.015,221.958C948.716,221.958 961.289,206.35 961.289,187.273L961.289,177.735C961.289,164.555 954.175,155.016 943.588,150.854C954.175,146.692 961.289,137.154 961.289,123.973L961.289,117.903C961.289,98.827 948.716,83.218 931.015,83.218L897.102,83.218L897.102,221.958ZM910.005,209.818L910.005,156.924L931.015,156.924C940.61,156.924 948.385,166.289 948.385,177.735L948.385,187.273C948.385,199.76 941.603,209.818 931.015,209.818L910.005,209.818Z" style="fill:rgb(24,24,27);"/>
+                    <path d="M1040.2,189.008C1040.2,201.494 1033.417,211.553 1022.829,211.553L1019.19,211.553C1008.602,211.553 1001.82,201.494 1001.82,189.008L1001.82,182.071L988.916,182.071L988.916,189.008C988.916,208.084 1001.489,223.692 1019.19,223.692L1022.829,223.692C1040.53,223.692 1053.103,208.084 1053.103,189.008C1053.103,140.449 1001.82,155.19 1001.82,116.169C1001.82,103.683 1008.602,93.624 1019.19,93.624C1029.777,93.624 1036.56,103.683 1036.56,116.169L1036.56,123.106L1049.464,123.106L1049.464,116.169C1049.464,97.092 1036.891,81.484 1019.19,81.484C1001.489,81.484 988.916,97.092 988.916,116.169C988.916,164.728 1040.2,149.987 1040.2,189.008Z" style="fill:rgb(24,24,27);"/>
+                </g>
+                <g transform="matrix(0.007645,0,0,0.026883,1114.553261,598.039876)">
+                    <path d="M237.538,249.894L328.388,249.894L328.388,106.136L474.921,106.136L474.921,83.219L91.005,83.219L91.005,106.136L237.538,106.136L237.538,249.894ZM559.91,249.894L650.76,249.894L650.76,151.972L696.186,199.891L748.937,199.891L794.363,151.972L794.363,249.894L885.213,249.894L885.213,83.219L794.363,83.219L722.561,155.722L650.76,83.219L559.91,83.219L559.91,249.894Z" style="fill:rgb(24,24,27);"/>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg></span><span>Detection Product · Truthdata coverage</span></nav>
+
+<section class="band hero"><div class="wrap">
+<h1>Four keys carry 69% of production truthdata</h1>
+<p>Labelled sessions in <code>truth_data_history</code> by public key, for sessions created 15 Nov – 14 Dec 2026. Most feeds send one label class only, and many have gone quiet since 5 Dec.</p>
+<div class="figs" id="figs"></div>
+</div></section>
+
+<section class="band" id="volume"><div class="wrap">
+<h2>Keys ranked by labelled-session volume</h2>
+<p class="lede">Each bar is a key's distinct labelled sessions, split by label. The right column is the date of the key's latest labelled session.</p>
+<div class="ctrl">
+<button id="b15" aria-pressed="true">Top 15</button><button id="ball" aria-pressed="false">All 41 keys</button>
+<select id="acct" aria-label="Filter by account"><option value="">All accounts</option></select>
+<div class="key"><span><i class="sw" style="background:var(--red)"></i>Nonlegit</span><span><i class="sw" style="background:var(--blue)"></i>Legit</span><span style="color:var(--green)">● ≤2 days</span><span style="color:var(--orange)">● 3–7 days</span><span style="color:var(--red)">● 8+ days</span></div>
+</div>
+<div class="rows" id="rows"></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>What this means for coverage analysis</h2>
+<div class="notes">
+<div><h3>Only three keys can measure both errors</h3><p>Payoneer Key 3, Figma Key 2 and Grab Key 1 send real volumes of both Nonlegit and Legit labels. Everywhere else we can estimate recall (fraud caught) or false-positive rate, not both.</p></div>
+<div><h3>Uber is all Legit, Roblox Signup all Nonlegit</h3><p>The two biggest feeds are one-sided and in opposite directions. Uber SMS Key 1 (228K) can only show friction on good users; Roblox Signup Key 2 (220K) can only show missed fraud.</p></div>
+<div><h3>Bumble feeds stop on 5 Dec</h3><p>All 14 Bumble-account keys, plus Airbnb and some Skydance keys, have no labelled sessions after 5–7 Dec. Roblox stops 25–30 Nov. This may be ingest lag or batch cadence rather than a broken feed; to confirm with the data owners before reading recent weeks.</p></div>
+</div></div></section>
+
+<section class="band next" id="next"><div class="wrap">
+<h2>Next: where the labels land in the funnel</h2>
+<p class="lede">For each key above, join labelled sessions to <code>prod_session_summary</code> and split all traffic three ways.</p>
+<div class="steps">
+<div class="step"><span class="tag">Done</span><h3>Keys with truthdata</h3><p>41 production keys, ranked by labelled volume and label mix.</p></div>
+<div class="step"><span class="tag todo">Next</span><h3>Challenged and verified</h3><p>Of labelled sessions, how many were challenged, solved and verified. Nonlegit-but-verified is the leak.</p></div>
+<div class="step"><span class="tag todo">Next</span><h3>Transparent</h3><p>Labelled sessions that passed with no challenge. Nonlegit here are missed detections; Legit here is the goal.</p></div>
+<div class="step"><span class="tag todo">Next</span><h3>The gap</h3><p>Key traffic with no truthdata at all, by key and by outcome, so we know which decisions are never scored.</p></div>
+</div></div></section>
+
+<section class="band"><div class="wrap">
+<h2>Method</h2>
+<p class="lede">Athena, <code>starfleet_production.truth_data_history</code>, run 15 Dec 2026. A session counts once per label; a session carrying both labels would count in each (no key showed overlap in this window).</p>
+<button id="cp">Copy SQL</button>
+<pre id="sql">SELECT public_key,
+  COUNT(DISTINCT arkose_session_id) AS labelled_sessions,
+  COUNT(DISTINCT CASE WHEN is_legit = 'Nonlegit' THEN arkose_session_id END) AS nonlegit,
+  COUNT(DISTINCT CASE WHEN is_legit = 'Legit' THEN arkose_session_id END) AS legit,
+  MIN(session_create_timestamp) AS first_ts,
+  MAX(session_create_timestamp) AS last_ts
+FROM starfleet_production.truth_data_history
+WHERE ingest_timestamp &gt; date_add('day', -35, current_date)
+  AND session_create_timestamp &gt;= date_add('day', -30, current_date)
+GROUP BY 1
+ORDER BY 2 DESC</pre>
+</div></section>
+<footer class="band"><div class="wrap">Arkose Labs internal · Key names resolved via Dataswan · Data as of 15 Dec 2026</div></footer>
+
+<script>
+{
+const D=[["30000F36-CADF-490C-929A-C6A7DD8B33C4", "Uber - SMS - Production - Key 1", "Uber Inc", 0, 228005, "2026-12-12"], ["A2A14B1D-1AF3-C791-9BBC-EE33CC7A0A6F", "Roblox Signup - Key 2", "Roblox Corporation", 220183, 0, "2026-11-25"], ["CC3F2AEA-6C11-493B-A83B-7BA702D7525F", "Bumble - SMS - Mobile - Production - Key 4", "Bumble", 111875, 0, "2026-12-05"], ["85AD0329-8516-4C2D-AC57-3519CAA3240D", "Badoo - Social - Web - Production - Key 5", "Bumble", 99115, 0, "2026-12-05"], ["E3EFEFBF-8DE4-42ED-9E7F-92F35B1FD3CF", "Payoneer - CLM - Registration - Key 3", "Payoneer", 55963, 6969, "2026-12-14"], ["E8A75615-1CBA-5DFF-8032-D16BCF234E10", "Blizzard - Production - ROW Registration - Key 2", "Blizzard Entertainment Inc.", 57264, 0, "2026-12-13"], ["89C573F3-B0C9-40B8-9EEE-9873289C301E", "Badoo - Social - Mobile - Production - Key 6", "Bumble", 47314, 0, "2026-12-05"], ["A207F8A1-ED09-4325-ACE6-C8E26A458FBA", "Figma - Registration - Production - Key 2", "Figma", 14367, 17971, "2026-12-14"], ["C812C939-02DB-4F5A-991B-0888C9FBB11B", "Badoo - SMS - Mobile - Production - Key 8", "Bumble", 18913, 0, "2026-12-05"], ["12D76D4C-5EDF-4EB4-A84D-042C497A9610", "GitLab - Production - Sign Up & Identity Verification - Key 1", "Gitlab Inc", 15544, 28, "2026-12-14"], ["3515A340-B7C5-46F9-B049-98D04BE7CA60", "Badoo - SMS - Web - Production - Key 7", "Bumble", 15523, 0, "2026-12-05"], ["476068BF-9607-4799-B53D-966BE98E2B81", "Roblox - Production - Login - Key 1", "Roblox Corporation", 9849, 13, "2026-11-30"], ["06A0678C-C410-48EA-A18A-DC519C2B5877", "Digital Ocean - Account Sign-up - Production Key 2", "DigitalOcean, Inc.", 5879, 0, "2026-12-14"], ["44C599E8-3429-4510-8CB3-88BFD0811515", "Bumble - Social - Mobile - Production - Key 2", "Bumble", 5175, 0, "2026-12-05"], ["963556DD-38CC-4C84-B9D1-F70F6B881B7B", "Grab - Login + Rego - Production - Key 1", "Grab Inc", 296, 4328, "2026-12-13"], ["513F48D7-3DCD-468D-8557-EFF418CF794D", "Airbnb - Account Lookup - Production Key 6", "Airbnb Inc.", 4343, 0, "2026-12-07"], ["1835D7BA-4402-4162-BF79-442C8CE6CE7C", "FlashGap - Social - Mobile - Production - Key 11", "FlashGap SAS", 3672, 24, "2026-12-10"], ["4FDBF9EF-B787-48E4-8891-F065A8076184", "Hornet - Registration - SDK Android - Production - Key 2", "Hornet", 1919, 0, "2026-12-14"], ["26AA6D55-8C04-4BD7-8A71-F66E707C8C42", "Hornet - Registration - Web - Production - Key 1", "Hornet", 1092, 0, "2026-12-14"], ["F5BFC1A8-941A-4092-B3F4-E494C9C7879A", "ChatAndDate - Social - Web - Production - Key 10", "Bumble", 900, 0, "2026-12-05"], ["0ACEB66C-A72D-4E21-881B-33C26D24D857", "Friends - SMS - Mobile - Production - Key 16", "Bumble", 864, 0, "2026-12-05"], ["27EE8B77-7F62-44B8-9AE9-87E0A88ACE93", "ChatAndDate - Social - Mobile - Production - Key 13", "Bumble", 787, 0, "2026-12-05"], ["51975FD6-CDA1-4D4B-A7BB-D64A05FCED9B", "Docusign - Abuse and Signup - Production - Key 2", "Docusign Inc", 696, 7, "2026-12-14"], ["2F0D6CB5-ACAC-4EA9-9B2A-A5F90A2DF15E", "Airbnb - Phone number OTP - Production Key 5", "Airbnb Inc.", 601, 0, "2026-12-07"], ["825DD2FA-D899-455F-970A-9E2453663EEA", "Hornet - Registration - SDK iOS - Production - Key 3", "Hornet", 518, 0, "2026-12-14"], ["DF7842A7-733A-4C02-AB97-AACE0A631836", "TVN - Login - Prod - Key 27", "Skydance", 480, 0, "2026-12-13"], ["852AF3F3-77B8-478D-85E9-45039143E640", "Airbnb - Account login - Production Key 2", "Airbnb Inc.", 270, 0, "2026-12-07"], ["046650CC-537E-470D-B992-AD1B3ADF6405", "Friends - Social - Mobile - Production - Key 15", "Bumble", 190, 0, "2026-12-05"], ["B0217B00-2CA4-41CC-925D-1EEB57BFFC2F", "WBD Bolt/Beam - Login - Production - Key 8", "Skydance", 110, 0, "2026-12-07"], ["717C7D7F-8ED2-4587-AF41-E7E34907A6FB", "Bumble - SMS - Web - Production - Key 3", "Bumble", 107, 0, "2026-12-05"], ["6AD1BCD9-F17C-460A-A994-F9A89F11BC6E", "ChatAndDate - SMS - Mobile - Production - Key 14", "Bumble", 103, 0, "2026-12-05"], ["42887D34-B283-4723-AD25-26299EB55AC9", "HornetX - Registration - Web - Production - Key 4", "Hornet", 65, 0, "2026-12-14"], ["0373782E-2C64-4F1F-8EAB-8D7FF1713967", "Getty Images - Sign In, Oauth, SSO, PWD Reset - Prod - Key 3", "Getty Images", 44, 0, "2026-11-29"], ["36D668DB-3171-41C7-8B22-73013C62CD38", "ChatAndDate - SMS - Web - Production - Key 17", "Bumble", 35, 0, "2026-12-05"], ["A0DE7B75-1138-44F2-B132-ED188CEB66F3", "Databricks - Sign-Up - Production - Key 1", "Databricks", 27, 0, "2026-12-14"], ["73C53A42-FEEA-4097-8B08-F9F3E8B143CE", "Bumble - Social - Web - Production - Key 1", "Bumble", 24, 0, "2026-12-05"], ["E2B95E32-21FE-4E68-8BB0-0AB02AC2BCEC", "Arkose Command Center Login - Production Key 1", "Arkose Command Center", 3, 11, "2026-12-12"], ["BE959DA0-888F-474C-93DF-7CB6B7F4F2F4", "TVN - Register/PW Reset/Other - Prod - Key 28", "Skydance", 11, 0, "2026-11-23"], ["09CB1E22-0FB7-4AD8-957C-4F06CAFB3C7E", "WBD - FUSE/Konto - Login - Production - Key 3", "Skydance", 9, 0, "2026-12-07"], ["9E720074-0602-42DD-B539-FAEA47262462", "Airbnb - Account create - Production Key 3", "Airbnb Inc.", 2, 0, "2026-12-03"], ["FE296399-FDEA-2EA2-8CD5-50F6E3157ECA", "Discovery - GIP Login - Production - Key 1", "Skydance", 2, 0, "2026-11-21"]].map(r=>({pk:r[0],name:r[1],acct:r[2],bad:r[3],good:r[4],last:r[5],tot:r[3]+r[4]}));
+const asOf=new Date(2026,11,15);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const age=d=>{const [y,m,dd]=d.split('-').map(Number);return Math.round((asOf-new Date(y,m-1,dd))/864e5)};
+const cls=a=>a<=2?'ok':a<=7?'lag':'old';
+const short=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+const tot=D.reduce((s,r)=>s+r.tot,0),bad=D.reduce((s,r)=>s+r.bad,0);
+const stale=D.filter(r=>age(r.last)>=8);
+document.getElementById('figs').innerHTML=[
+ [fmt(tot),'labelled sessions, 30 days'],
+ [D.length,'production keys with truthdata'],
+ [Math.round(bad/tot*100)+'%','of labels are Nonlegit'],
+ [stale.length+' keys','no labels in the last 8 days','hot']
+].map(f=>`<div class="${f[2]||''}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+const sel=document.getElementById('acct');
+[...new Set(D.map(r=>r.acct))].sort().forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;sel.appendChild(o)});
+let all=false;
+const draw=()=>{
+ let rs=D.filter(r=>!sel.value||r.acct===sel.value);
+ if(!all&&!sel.value) rs=rs.slice(0,15);
+ const max=Math.max(...rs.map(r=>r.tot));
+ document.getElementById('rows').innerHTML=rs.map(r=>{const a=age(r.last);return `<div class="row">
+ <div class="nm">${esc(r.name)}<small>${esc(r.acct)}</small></div>
+ <div class="b"><div class="bar"><i style="width:${r.bad/max*100}%;background:var(--red)"></i><i style="width:${r.good/max*100}%;background:var(--blue)"></i></div>
+ <div class="val">${fmt(r.tot)} · ${fmt(r.bad)} Nonlegit · ${fmt(r.good)} Legit</div></div>
+ <div class="fr ${cls(a)}">${short(r.last)}<br>${a}d ago</div></div>`}).join('');
+};
+const b15=document.getElementById('b15'),ball=document.getElementById('ball');
+b15.onclick=()=>{all=false;b15.setAttribute('aria-pressed','true');ball.setAttribute('aria-pressed','false');draw()};
+ball.onclick=()=>{all=true;ball.setAttribute('aria-pressed','true');b15.setAttribute('aria-pressed','false');draw()};
+sel.onchange=draw;
+document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('sql').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked: select the text'}};
+draw();
+}
+</script>
+</body></html>
