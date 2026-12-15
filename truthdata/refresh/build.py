@@ -4,6 +4,7 @@
   python3 build.py page      raw/funnel.json, raw/gap.json        -> ../funnel_30d.json, ../gap_buckets_30d.json, ../index.html
 """
 import json, os, re, sys, datetime as dt
+from sql import EXCLUDE
 H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(H, '..'); RAW = os.path.join(H, 'raw')
 LOGO = os.path.join(H, 'arkose-labs-logo-colour.svg')  # official asset from the arkose-brand skill
 rd = lambda n: json.load(open(os.path.join(RAW, n)))
@@ -15,6 +16,7 @@ def keys():
     out, missing = [], []
     for r in rows_of(rd('volume.json')):
         pk = r['public_key']
+        if pk in EXCLUDE: continue
         nm = names.get(pk) or (old[pk][1:3] if pk in old else None)
         if not nm: missing.append(pk); nm = [pk, 'Unknown account']
         out.append([pk, nm[0], nm[1], int(r['nonlegit']), int(r['legit']), r['last_date']])
@@ -42,9 +44,11 @@ def classify():
 
 def page():
     K = json.load(open(os.path.join(OUT, 'keys_30d.json')))
-    F = [[r['public_key'], int(r['nonlegit']), int(r['n']), int(r['ch'] or 0), int(r['ch_ver'] or 0), int(r['tr'] or 0), int(r['tr_ver'] or 0)] for r in rows_of(rd('funnel.json'))]
+    F = [[r['public_key'], int(r['nonlegit']), int(r['n']), int(r['ch'] or 0), int(r['ch_ver'] or 0), int(r['tr'] or 0), int(r['tr_ver'] or 0)] for r in rows_of(rd('funnel.json')) if r['public_key'] not in EXCLUDE]
     B = {}
-    for r in rows_of(rd('gap.json')): B.setdefault(r['public_key'], {})[r['bucket']] = int(r['n'])
+    for r in rows_of(rd('gap.json')):
+        if r['public_key'] in EXCLUDE: continue
+        B.setdefault(r['public_key'], {})[r['bucket']] = int(r['n'])
     nt = sum(f[5] for f in F if f[1] == 1); nb = sum(sum(d.values()) for d in B.values())
     if nt != nb: sys.exit(f'CHECK FAILED: transparent fraud {nt} in funnel vs {nb} in gap buckets')
     json.dump(F, open(os.path.join(OUT, 'funnel_30d.json'), 'w'))
@@ -54,6 +58,7 @@ def page():
     for r in F: fun.setdefault(r[0], {})['nl' if r[1] == 1 else 'l'] = dict(n=r[2], c=r[3], cv=r[4], t=r[5])
     z = dict(n=0, c=0, cv=0, t=0); rows = []
     for pk, name, acct, _, _, last in K:
+        if pk in EXCLUDE: continue
         f = fun.get(pk, {}); b = B.get(pk, {})
         rows.append(dict(pk=pk, name=name, acct=acct, last=last, nl=f.get('nl', z), l=f.get('l', z), b={k: b.get(k, 0) for k in ['strong', 'moderate', 'weak', 'keyonly', 'none', 'holdout']}))
     tts = [{k: t[k] for k in ('tt', 'tier', 'nr', 'lr', 'lift', 'basis', 'nh')} for t in T]

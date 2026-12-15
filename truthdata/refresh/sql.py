@@ -1,7 +1,8 @@
 """Builds the Athena SQL for the daily truthdata refresh. Usage: python3 sql.py <name> [keys.json]"""
 import json, sys, os
 H = os.path.dirname(os.path.abspath(__file__))
-EXCLUDE = {'476068BF-9607-4799-B53D-966BE98E2B81', 'A2A14B1D-1AF3-C791-9BBC-EE33CC7A0A6F'}  # Roblox, removed on request
+EXCLUDE = {'476068BF-9607-4799-B53D-966BE98E2B81', 'A2A14B1D-1AF3-C791-9BBC-EE33CC7A0A6F',  # Roblox, removed on request
+           'E2B95E32-21FE-4E68-8BB0-0AB02AC2BCEC'}  # Arkose Command Center Login Key 1, removed on request
 FP = ('A207F8A1-ED09-4325-ACE6-C8E26A458FBA', 'E3EFEFBF-8DE4-42ED-9E7F-92F35B1FD3CF')  # Figma Key 2, Payoneer Key 3
 TD = "starfleet_production.truth_data_history"
 FIN = "starfleet_production.prod_finance_session_lvl_product"

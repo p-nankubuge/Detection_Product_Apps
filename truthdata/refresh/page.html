@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Production truthdata coverage</title>
-<meta name="claude:search" content="Truthdata coverage report for 39 production public keys (Roblox excluded), last 30 days. Shows for customer-labelled sessions which were challenged and verified versus transparent, and for transparent fraud sessions (missed detections) which telltales fired: strong global telltales with no pressure, moderate ones, false-positive-prone ones, key-only telltales or nothing. Includes a lift-based strength table for global telltales, pressure recommendations by key, key-level mirror pressure notes, label volume and feed freshness, and the SQL used.">
+<meta name="claude:search" content="Truthdata coverage report for production public keys (Roblox and the Arkose Command Center test key excluded), last 30 days. Shows for customer-labelled sessions which were challenged and verified versus transparent, and for transparent fraud sessions (missed detections) which telltales fired: strong global telltales with no pressure, moderate ones, false-positive-prone ones, key-only telltales or nothing. Includes a lift-based strength table for global telltales, pressure recommendations by key, key-level mirror pressure notes, label volume and feed freshness, and the SQL used.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -91,7 +91,7 @@ footer{background:#18181B;color:#939395;font-size:14px}
 
 <section class="band hero"><div class="wrap">
 <h1 id="h1">Truthdata coverage</h1>
-<p>Customer labels in <code>truth_data_history</code> for __NKEYS__ production keys (Roblox excluded), sessions created __FROM__ – __TO__, joined to each session's challenge outcome. Most of the fraud we let through fired no telltale at all; only a small share carried a strong global telltale that had no pressure behind it.</p>
+<p>Customer labels in <code>truth_data_history</code> for __NKEYS__ production keys (Roblox and the Arkose Command Center key excluded), sessions created __FROM__ – __TO__, joined to each session's challenge outcome. Most of the fraud we let through fired no telltale at all; only a small share carried a strong global telltale that had no pressure behind it.</p>
 <div class="figs" id="figs"></div>
 </div></section>
 
@@ -99,7 +99,7 @@ footer{background:#18181B;color:#939395;font-size:14px}
 <h2>Where labelled sessions land</h2>
 <p class="lede">For each key: of the sessions the customer labelled Nonlegit, how many we challenged versus let through transparently; and the same for sessions labelled Legit. Transparent fraud is the detection gap. Challenged good users are friction.</p>
 <div class="key"><span><i class="sw" style="background:var(--green)"></i>Fraud, challenged</span><span><i class="sw" style="background:var(--red)"></i>Fraud, transparent (missed)</span><span><i class="sw" style="background:var(--orange)"></i>Good, challenged</span><span><i class="sw" style="background:var(--blue)"></i>Good, transparent</span></div>
-<div class="ctrl"><button id="f15" aria-pressed="true">Top 15</button><button id="fall" aria-pressed="false">All __NKEYS__ keys</button></div>
+<div class="ctrl"><button id="f15" aria-pressed="true">Keys with 400+ labels</button><button id="fall" aria-pressed="false">All __NKEYS__ keys</button></div>
 <div class="row hd"><div>Key</div><div>Labelled Nonlegit</div><div>Labelled Legit</div></div>
 <div class="rows" id="frows"></div>
 </div></section>
@@ -109,9 +109,10 @@ footer{background:#18181B;color:#939395;font-size:14px}
 <p class="lede">Every transparent Nonlegit session, put in the first group that applies, top to bottom. <code>g-sdc-enable</code> is ignored; it marks no threat. Global telltale strength comes from the table further down.</p>
 <div class="big"><div class="bar" id="allbar" role="img"></div></div>
 <div class="legend" id="leg"></div>
-<div class="ctrl"><button id="g12" aria-pressed="true">Top 12</button><button id="gall" aria-pressed="false">All keys with a gap</button></div>
+<div class="ctrl"><button id="g12" aria-pressed="true">Keys with 400+ labels</button><button id="gall" aria-pressed="false">All keys with a gap</button></div>
 <div class="row g2 hd"><div>Key</div><div>Transparent fraud sessions, by strongest signal fired</div></div>
 <div class="rows" id="grows"></div>
+<p class="val" id="nogap" style="margin-top:14px"></p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -163,7 +164,7 @@ footer{background:#18181B;color:#939395;font-size:14px}
 <h2>Label volume and feed freshness</h2>
 <p class="lede">Labelled sessions per key, and the date of the key's latest labelled session.</p>
 <div class="key"><span><i class="sw" style="background:var(--red)"></i>Nonlegit</span><span><i class="sw" style="background:var(--blue)"></i>Legit</span><span style="color:var(--green)">● ≤2 days</span><span style="color:var(--orange)">● 3–7 days</span><span style="color:var(--red)">● 8+ days</span></div>
-<div class="ctrl"><button id="v15" aria-pressed="true">Top 15</button><button id="vall" aria-pressed="false">All __NKEYS__ keys</button>
+<div class="ctrl"><button id="v15" aria-pressed="true">Keys with 400+ labels</button><button id="vall" aria-pressed="false">All __NKEYS__ keys</button>
 <select id="acct" aria-label="Filter by account"><option value="">All accounts</option></select></div>
 <div class="rows" id="vrows"></div>
 </div></section>
@@ -251,12 +252,13 @@ $('figs').innerHTML=[
  [pct(NCV,NC),'of challenged fraud still verified']
 ].map(f=>`<div class="${f[2]||''}"><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('');
 const toggle=(a,b,fn)=>{let all=false;const set=v=>{all=v;a.setAttribute('aria-pressed',String(!v));b.setAttribute('aria-pressed',String(v));fn(all)};a.onclick=()=>set(false);b.onclick=()=>set(true);fn(false)};
+const MIN=400,big=r=>r.nl.n+r.l.n>=MIN;
 const seg=(parts,max)=>parts.map(([v,c,t])=>v?`<i style="width:${v/max*100}%;background:${c}" title="${esc(t)}: ${fmt(v)}"></i>`:'').join('');
 const nm=r=>`<div class="nm">${esc(r.name)}<small>${esc(r.acct)}</small></div>`;
 // funnel
 const FR=[...R].sort((a,b)=>b.nl.t-a.nl.t||b.nl.n-a.nl.n||b.l.n-a.l.n);
 toggle($('f15'),$('fall'),all=>{
- const rs=all?FR:FR.slice(0,15);
+ const rs=all?FR:FR.filter(big);
  const mx=Math.max(...rs.map(r=>Math.max(r.nl.n,r.l.n)));
  $('frows').innerHTML=rs.map(r=>`<div class="row">${nm(r)}
  <div><span class="mlab">Labelled Nonlegit</span>${r.nl.n?`<div class="bar">${seg([[r.nl.c,'var(--green)','Challenged'],[r.nl.t,'var(--red)','Transparent']],mx)}</div>
@@ -270,11 +272,13 @@ $('allbar').setAttribute('aria-label','Transparent fraud sessions by strongest s
 $('leg').innerHTML=BK.map(([k,l,c,d])=>`<div><span class="n">${fmt(BT[k])}</span> <span>(${pct(BT[k],NT)})</span><b><i class="sw" style="background:${c}"></i>${esc(l)}</b>${esc(d)}</div>`).join('');
 const GR=R.filter(r=>r.nl.t>0).sort((a,b)=>b.nl.t-a.nl.t);
 toggle($('g12'),$('gall'),all=>{
- const rs=all?GR:GR.slice(0,12);
+ const rs=all?GR:GR.filter(big);
  $('grows').innerHTML=rs.map(r=>{const t=r.nl.t;const top=BK.filter(([k])=>r.b[k]).map(([k,l])=>`${l.toLowerCase()} ${pct(r.b[k],t)}`).slice(0,3).join(' · ');
  return `<div class="row g2">${nm(r)}<div><div class="bar">${seg(BK.map(([k,l,c])=>[r.b[k],c,l]),t)}</div>
  <div class="val"><b>${fmt(t)}</b> transparent fraud · ${esc(top)}</div></div></div>`}).join('');
 });
+const ng=R.filter(r=>big(r)&&r.nl.t===0).sort((a,b)=>(b.nl.n+b.l.n)-(a.nl.n+a.l.n));
+$('nogap').innerHTML=ng.length?'Keys with 400+ labels and no missed fraud: '+ng.map(r=>esc(r.name)+(r.nl.n?'':' (Legit labels only)')).join(' · ')+'.':'';
 // tt table
 let tier='',tall=false;
 const drawT=()=>{const rs=TT.filter(t=>!tier||t.tier===tier).sort((a,b)=>b.nh-a.nh);const show=tall?rs:rs.slice(0,20);
@@ -286,7 +290,7 @@ $('tmore').onclick=()=>{tall=!tall;drawT()};drawT();
 const VR=[...R].sort((a,b)=>(b.nl.n+b.l.n)-(a.nl.n+a.l.n));
 const sel=$('acct');[...new Set(R.map(r=>r.acct))].sort().forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;sel.appendChild(o)});
 let vall=false;
-const drawV=()=>{let rs=VR.filter(r=>!sel.value||r.acct===sel.value);if(!vall&&!sel.value)rs=rs.slice(0,15);
+const drawV=()=>{let rs=VR.filter(r=>!sel.value||r.acct===sel.value);if(!vall&&!sel.value)rs=rs.filter(big);
  const mx=Math.max(...rs.map(r=>r.nl.n+r.l.n));
  $('vrows').innerHTML=rs.map(r=>{const a=age(r.last);return `<div class="row g3">${nm(r)}
  <div class="b"><div class="bar">${seg([[r.nl.n,'var(--red)','Nonlegit'],[r.l.n,'var(--blue)','Legit']],mx)}</div>
