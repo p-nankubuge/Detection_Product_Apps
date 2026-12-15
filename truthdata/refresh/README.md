@@ -28,7 +28,8 @@ build the SQL for each batch from a temporary keys file, run them, and concatena
 2. `publish_files` with `slug`, `base_version` = that version, `shared_live` = the `read` value
    (leave it out only if it is `owner`), and `files: [{"as": "index.html", "path": "<abs path>/truthdata/index.html"}]`.
    Label it `Daily refresh YYYY-MM-DD`.
-3. Commit the changed files in `truthdata/` (not `refresh/raw/`) to `claude/tender-edison-h2f0xt` and push.
+3. Do not commit or push from the scheduled run: it is unattended and the push needs approval.
+   Commit only when running this by hand.
 
 Do not publish if any step failed or the page looks wrong (for example zero keys, or a total far
 from the previous day's). Report what failed instead.
