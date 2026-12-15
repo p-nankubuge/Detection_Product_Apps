@@ -86,6 +86,7 @@ pre{overflow-x:auto;background:var(--panel);padding:16px;border-radius:6px;font-
 @media(max-width:520px){.rec dl{grid-template-columns:1fr}.rec dd{margin-bottom:4px}}
 footer{background:#18181B;color:#939395;font-size:14px}
 .more{margin-top:14px}
+.fpl{display:inline-block;margin-top:5px;font-size:12px;font-weight:500;color:var(--sub);border:1px solid var(--orange);border-radius:99px;padding:1px 9px}.fpl b{color:var(--ink);font-weight:600}
 .fpt th{white-space:normal;vertical-align:bottom;min-width:96px}.fpt td:first-child{white-space:normal;min-width:220px}
 </style></head><body>
 <nav><span>__SVG__</span><span>Detection Product · Truthdata coverage · refreshed __ASOF__</span></nav>
@@ -264,12 +265,16 @@ const toggle=(a,b,fn)=>{let all=false;const set=v=>{all=v;a.setAttribute('aria-p
 const MIN=400,big=r=>r.nl.n+r.l.n>=MIN;
 const seg=(parts,max)=>parts.map(([v,c,t])=>v?`<i style="width:${v/max*100}%;background:${c}" title="${esc(t)}: ${fmt(v)}"></i>`:'').join('');
 const nm=r=>`<div class="nm">${esc(r.name)}<small>${esc(r.acct)}</small></div>`;
+const FPK={};(FPC||[]).forEach(f=>FPK[f.pk]=f);
+const fpAdj=f=>f.fp-f.fp_bad+f.nofp_good,p1=(a,b)=>b?(a/b*100).toFixed(1)+'%':'–';
+const fpTag=pk=>{const f=FPK[pk];return f?`<span class="fpl" title="Risk-band model FP flags on challenged sessions, corrected by truthdata: customer-labelled fraud removed, customer-labelled legit added">FP rate ${p1(f.fp,f.ch)} model → <b>${p1(fpAdj(f),f.ch)} after truthdata</b></span>`:''};
+const nmf=r=>`<div class="nm">${esc(r.name)}<small>${esc(r.acct)}</small>${fpTag(r.pk)}</div>`;
 // funnel
 const FR=[...R].sort((a,b)=>b.nl.t-a.nl.t||b.nl.n-a.nl.n||b.l.n-a.l.n);
 toggle($('f15'),$('fall'),all=>{
  const rs=all?FR:FR.filter(big);
  const mx=Math.max(...rs.map(r=>Math.max(r.nl.n,r.l.n)));
- $('frows').innerHTML=rs.map(r=>`<div class="row">${nm(r)}
+ $('frows').innerHTML=rs.map(r=>`<div class="row">${nmf(r)}
  <div><span class="mlab">Labelled Nonlegit</span>${r.nl.n?`<div class="bar">${seg([[r.nl.c,'var(--green)','Challenged'],[r.nl.t,'var(--red)','Transparent']],mx)}</div>
  <div class="val"><b>${pct(r.nl.t,r.nl.n)} transparent</b> · ${fmt(r.nl.t)} of ${fmt(r.nl.n)}${r.nl.c?` · ${pct(r.nl.cv,r.nl.c)} of challenged verified`:''}</div>`:'<div class="val">No Nonlegit labels</div>'}</div>
  <div><span class="mlab">Labelled Legit</span>${r.l.n?`<div class="bar">${seg([[r.l.c,'var(--orange)','Challenged'],[r.l.t,'var(--blue)','Transparent']],mx)}</div>
@@ -311,7 +316,7 @@ sel.onchange=drawV;drawV();
 $('cp').onclick=async e=>{try{await navigator.clipboard.writeText($('sql').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked: select the text'}};
 
 {const tb=$('fpbody'),F=[...FPC].sort((a,b)=>b.ch-a.ch);
-const adj=r=>r.fp-r.fp_bad+r.nofp_good,p1=(a,b)=>b?(a/b*100).toFixed(1)+'%':'–';
+const adj=fpAdj;
 tb.innerHTML=F.map(r=>`<tr><td><div class="nm">${esc(r.name)}<small>${esc(r.acct)}</small></div></td><td class="r">${fmt(r.ch)}</td><td class="r">${fmt(r.fp)}</td><td class="r">${r.fp_bad?'−'+fmt(r.fp_bad):'0'}</td><td class="r">${fmt(r.fp_good)}</td><td class="r">${r.nofp_good?'+'+fmt(r.nofp_good):'0'}</td><td class="r"><b>${fmt(adj(r))}</b></td><td class="r">${p1(r.fp,r.ch)} → <b>${p1(adj(r),r.ch)}</b></td></tr>`).join('')||'<tr><td colspan="8">No truthdata key is covered by the risk-band model in this window.</td></tr>';
 const S=[];
 F.forEach(r=>{const n=sn(r),lab=r.fp_bad+r.fp_good;
@@ -321,7 +326,9 @@ F.forEach(r=>{const n=sn(r),lab=r.fp_bad+r.fp_good;
  else if(r.nofp_good) S.push([n+': the model undercounts',`This feed sends legit labels only. ${fmt(r.fp_good+r.nofp_good)} legit sessions were challenged, and the model flagged only ${pct(r.fp_good,r.fp_good+r.nofp_good)} of them, so ${fmt(r.nofp_good)} FPs are added back.`]);
  else S.push([n+': truthdata barely overlaps',`${p1(r.fp,r.ch)} of challenged sessions are flagged, and almost none of them carry a label, so the model's estimate stands.`]);
 });
-$('fpsays').innerHTML=S.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${p}</p></div>`).join('');}
+$('fpsays').innerHTML=S.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${p}</p></div>`).join('');
+const byName={};R.forEach(r=>byName[r.name]=r.pk);
+document.querySelectorAll('#recs .kc header').forEach(h=>{const pk=byName[h.querySelector('h3').textContent.trim()];if(pk&&FPK[pk])h.querySelector('.kt').insertAdjacentHTML('afterend',`<p class="kt">${fpTag(pk)}</p>`)});}
 }
 </script>
 </body></html>
