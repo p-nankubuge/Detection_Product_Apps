@@ -1,0 +1,38 @@
+[
+{
+"public_key": "30000F36-CADF-490C-929A-C6A7DD8B33C4",
+"ch": 561026236,
+"fp": 7567826,
+"fp_bad": 0,
+"fp_good": 31691,
+"nofp_good": 205951,
+"nofp_bad": 0
+},
+{
+"public_key": "E8A75615-1CBA-5DFF-8032-D16BCF234E10",
+"ch": 605280,
+"fp": 21837,
+"fp_bad": 674,
+"fp_good": 0,
+"nofp_good": 0,
+"nofp_bad": 36438
+},
+{
+"public_key": "12D76D4C-5EDF-4EB4-A84D-042C497A9610",
+"ch": 375962,
+"fp": 94114,
+"fp_bad": 20,
+"fp_good": 1,
+"nofp_good": 3,
+"nofp_bad": 997
+},
+{
+"public_key": "E3EFEFBF-8DE4-42ED-9E7F-92F35B1FD3CF",
+"ch": 226609,
+"fp": 37230,
+"fp_bad": 1817,
+"fp_good": 1686,
+"nofp_good": 5410,
+"nofp_bad": 7141
+}
+]

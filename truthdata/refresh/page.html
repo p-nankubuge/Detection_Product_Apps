@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Production truthdata coverage</title>
-<meta name="claude:search" content="Truthdata coverage report for production public keys (Roblox and the Arkose Command Center test key excluded), last 30 days. Shows for customer-labelled sessions which were challenged and verified versus transparent, and for transparent fraud sessions (missed detections) which telltales fired: strong global telltales with no pressure, moderate ones, false-positive-prone ones, key-only telltales or nothing. Includes a lift-based strength table for global telltales, pressure recommendations by key, key-level mirror pressure notes, label volume and feed freshness, and the SQL used.">
+<meta name="claude:search" content="Truthdata coverage report for production public keys (Roblox and the Arkose Command Center test key excluded), last 30 days. Shows for customer-labelled sessions which were challenged and verified versus transparent, and for transparent fraud sessions (missed detections) which telltales fired: strong global telltales with no pressure, moderate ones, false-positive-prone ones, key-only telltales or nothing. Includes a lift-based strength table for global telltales, a false-positive check where truthdata overrides the risk-band model's FP flag, pressure recommendations by key, key-level mirror pressure notes, label volume and feed freshness, and the SQL used.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -86,6 +86,7 @@ pre{overflow-x:auto;background:var(--panel);padding:16px;border-radius:6px;font-
 @media(max-width:520px){.rec dl{grid-template-columns:1fr}.rec dd{margin-bottom:4px}}
 footer{background:#18181B;color:#939395;font-size:14px}
 .more{margin-top:14px}
+.fpt th{white-space:normal;vertical-align:bottom;min-width:96px}.fpt td:first-child{white-space:normal;min-width:220px}
 </style></head><body>
 <nav><span>__SVG__</span><span>Detection Product · Truthdata coverage · refreshed __ASOF__</span></nav>
 
@@ -125,6 +126,13 @@ footer{background:#18181B;color:#939395;font-size:14px}
 <div class="ctrl" id="tf"><button data-t="" aria-pressed="true">All</button><button data-t="Strong" aria-pressed="false">Strong</button><button data-t="Moderate" aria-pressed="false">Moderate</button><button data-t="FP-prone" aria-pressed="false">FP-prone</button></div>
 <div class="tw"><table><thead><tr><th>Telltale</th><th>Tier</th><th class="r">Fraud hits</th><th class="r">Fires on fraud</th><th class="r">Fires on good</th><th class="r">Lift</th><th>Basis</th></tr></thead><tbody id="tbody"></tbody></table></div>
 <button class="more" id="tmore">Show all</button>
+</div></section>
+
+<section class="band" id="fpcheck"><div class="wrap">
+<h2>False-positive check, with truthdata as the tiebreaker</h2>
+<p class="lede">The risk-band model flags challenged sessions it thinks were good users (<code>is_fp = 1</code> in <code>arkoselabs.risk_band_assessments</code>). Truthdata wins over the flag: if the customer labelled a session <b>fraud</b>, it is not a false positive, flag or not. If they labelled it <b>legit</b>, it is a false positive even when the model missed it. Unlabelled flags stand as the model's estimate. Only keys the model covers are shown.</p>
+<div class="tw fpt"><table><thead><tr><th>Key</th><th class="r">Challenged</th><th class="r">Model FP flags</th><th class="r">Flagged, customer says fraud</th><th class="r">Flagged, customer says legit</th><th class="r">Not flagged, customer says legit</th><th class="r">FP after truthdata</th><th class="r">FP rate: model → after truthdata</th></tr></thead><tbody id="fpbody"></tbody></table></div>
+<div class="grid" id="fpsays" style="margin-top:28px"></div>
 </div></section>
 
 <section class="band panel" id="recs"><div class="wrap">
@@ -181,7 +189,7 @@ footer{background:#18181B;color:#939395;font-size:14px}
 
 <section class="band panel"><div class="wrap">
 <h2>Method</h2>
-<p class="lede">Athena, refreshed daily; this run __ASOF__. A session is <b>transparent</b> if <code>prod_finance_session_lvl_product</code> shows a transparent decision and never a challenge in the window; <b>challenged</b> if it shows any challenge. Gap groups are assigned in order: holdout, strong, moderate, other global, key-only, none.</p>
+<p class="lede">Athena, refreshed daily; this run __ASOF__. A session is <b>transparent</b> if <code>prod_finance_session_lvl_product</code> shows a transparent decision and never a challenge in the window; <b>challenged</b> if it shows any challenge. Gap groups are assigned in order: holdout, strong, moderate, other global, key-only, none. The FP check takes challenged sessions from <code>arkoselabs.risk_band_assessments</code> over 31 days and joins them to truthdata by session ID: FP after truthdata = model flags − flagged sessions labelled Nonlegit + unflagged sessions labelled Legit.</p>
 <button id="cp">Copy SQL</button>
 <pre id="sql">-- Transparent fraud sessions by strongest telltale group (one batch of keys)
 WITH t AS (
@@ -216,7 +224,7 @@ FROM g GROUP BY 1, 2</pre>
 
 <script>
 {
-const {rows:R,tts:TT}=__DATA__;
+const {rows:R,tts:TT,fpc:FPC}=__DATA__;
 const asOf=new Date(__ASOFJS__);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n).toLocaleString('en-US');
@@ -301,6 +309,19 @@ $('v15').onclick=()=>{vall=false;$('v15').setAttribute('aria-pressed','true');$(
 $('vall').onclick=()=>{vall=true;$('vall').setAttribute('aria-pressed','true');$('v15').setAttribute('aria-pressed','false');drawV()};
 sel.onchange=drawV;drawV();
 $('cp').onclick=async e=>{try{await navigator.clipboard.writeText($('sql').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked: select the text'}};
+
+{const tb=$('fpbody'),F=[...FPC].sort((a,b)=>b.ch-a.ch);
+const adj=r=>r.fp-r.fp_bad+r.nofp_good,p1=(a,b)=>b?(a/b*100).toFixed(1)+'%':'–';
+tb.innerHTML=F.map(r=>`<tr><td><div class="nm">${esc(r.name)}<small>${esc(r.acct)}</small></div></td><td class="r">${fmt(r.ch)}</td><td class="r">${fmt(r.fp)}</td><td class="r">${r.fp_bad?'−'+fmt(r.fp_bad):'0'}</td><td class="r">${fmt(r.fp_good)}</td><td class="r">${r.nofp_good?'+'+fmt(r.nofp_good):'0'}</td><td class="r"><b>${fmt(adj(r))}</b></td><td class="r">${p1(r.fp,r.ch)} → <b>${p1(adj(r),r.ch)}</b></td></tr>`).join('')||'<tr><td colspan="8">No truthdata key is covered by the risk-band model in this window.</td></tr>';
+const S=[];
+F.forEach(r=>{const n=sn(r),lab=r.fp_bad+r.fp_good;
+ if(lab+r.nofp_good<100) S.push([n+': too few labels to judge',`${p1(r.fp,r.ch)} of challenged sessions are flagged, but only ${fmt(lab)} of the flagged sessions carry a customer label${r.fp_bad?' ('+fmt(r.fp_bad)+' fraud, now removed)':''}${r.nofp_good?', and '+fmt(r.nofp_good)+' unflagged legit sessions are added':''}. The model\'s estimate of ${p1(adj(r),r.ch)} stands.`]);
+ else if(r.fp_bad&&r.fp_good) S.push([n+(r.fp_bad/lab>=.3?': the flag is often wrong here':': the flag mostly holds'),`Of the ${fmt(lab)} flagged sessions the customer labelled, ${pct(r.fp_bad,lab)} were fraud. Truthdata also finds ${fmt(r.nofp_good)} legit sessions we challenged that the model did not flag. After truthdata the FP rate is ${p1(adj(r),r.ch)} of challenged sessions${adj(r)/r.ch>=.1?', so add new pressure on this key carefully':''}.`]);
+ else if(r.fp_bad) S.push([n+': truthdata removes '+fmt(r.fp_bad)+' false flags',`The customer labelled ${fmt(r.fp_bad)} flagged sessions as fraud, so they are not false positives. This feed sends fraud labels only, so it cannot confirm the rest; the FP rate stays an estimate at ${p1(adj(r),r.ch)}.`]);
+ else if(r.nofp_good) S.push([n+': the model undercounts',`This feed sends legit labels only. ${fmt(r.fp_good+r.nofp_good)} legit sessions were challenged, and the model flagged only ${pct(r.fp_good,r.fp_good+r.nofp_good)} of them, so ${fmt(r.nofp_good)} FPs are added back.`]);
+ else S.push([n+': truthdata barely overlaps',`${p1(r.fp,r.ch)} of challenged sessions are flagged, and almost none of them carry a label, so the model's estimate stands.`]);
+});
+$('fpsays').innerHTML=S.map(([h,p])=>`<div><h3>${esc(h)}</h3><p>${p}</p></div>`).join('');}
 }
 </script>
 </body></html>

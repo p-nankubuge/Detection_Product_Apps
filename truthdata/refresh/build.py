@@ -1,7 +1,7 @@
 """Daily truthdata refresh. See README.md for the order of steps.
   python3 build.py keys      raw/volume.json (+ raw/names.json)  -> ../keys_30d.json, raw/keys.json
   python3 build.py classify  raw/ttrates.json                    -> ../tt_class.json, ../tt_raw.txt
-  python3 build.py page      raw/funnel.json, raw/gap.json        -> ../funnel_30d.json, ../gap_buckets_30d.json, ../index.html
+  python3 build.py page      raw/funnel.json, raw/gap.json, raw/fp.json -> ../funnel_30d.json, ../gap_buckets_30d.json, ../fp_30d.json, ../index.html
 """
 import json, os, re, sys, datetime as dt
 from sql import EXCLUDE
@@ -61,12 +61,20 @@ def page():
         if pk in EXCLUDE: continue
         f = fun.get(pk, {}); b = B.get(pk, {})
         rows.append(dict(pk=pk, name=name, acct=acct, last=last, nl=f.get('nl', z), l=f.get('l', z), b={k: b.get(k, 0) for k in ['strong', 'moderate', 'weak', 'keyonly', 'none', 'holdout']}))
+    fpf = os.path.join(RAW, 'fp.json')
+    FPC = [{k: (r[k] if k == 'public_key' else int(r[k] or 0)) for k in ('public_key', 'ch', 'fp', 'fp_bad', 'fp_good', 'nofp_good', 'nofp_bad')}
+           for r in rows_of(json.load(open(fpf)))] if os.path.exists(fpf) else json.load(open(os.path.join(OUT, 'fp_30d.json')))
+    FPC = [r for r in FPC if r['public_key'] not in EXCLUDE]
+    json.dump(FPC, open(os.path.join(OUT, 'fp_30d.json'), 'w'), indent=0)
+    nm = {k[0]: (k[1], k[2]) for k in K}
+    fpc = [dict(pk=r['public_key'], name=nm.get(r['public_key'], (r['public_key'], ''))[0], acct=nm.get(r['public_key'], ('', ''))[1],
+                **{k: r[k] for k in ('ch', 'fp', 'fp_bad', 'fp_good', 'nofp_good', 'nofp_bad')}) for r in FPC]
     tts = [{k: t[k] for k in ('tt', 'tier', 'nr', 'lr', 'lift', 'basis', 'nh')} for t in T]
     svg = open(LOGO).read(); svg = svg[svg.find('<svg'):]
     svg = svg.replace('<svg', '<svg role="img" aria-label="Arkose Labs" style="height:28px;width:auto;display:block"', 1)
     today = dt.datetime.now(dt.timezone.utc).date()
     d = lambda x: f'{x.day} {x:%b %Y}'
-    data = json.dumps(dict(rows=rows, tts=tts), separators=(',', ':')).replace('</', '<\\/')
+    data = json.dumps(dict(rows=rows, tts=tts, fpc=fpc), separators=(',', ':')).replace('</', '<\\/')
     s = open(os.path.join(H, 'page.html')).read()
     for a, b in {'__SVG__': svg, '__NKEYS__': str(len(rows)), '__FROM__': d(today - dt.timedelta(days=30)), '__TO__': d(today - dt.timedelta(days=1)),
                  '__ASOFJS__': f'{today.year},{today.month - 1},{today.day}', '__ASOF__': d(today), '__DATA__': data}.items():

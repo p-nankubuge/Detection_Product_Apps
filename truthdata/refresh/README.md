@@ -17,7 +17,10 @@ All queries run through the Superset Production connector: `execute_sql` with `d
 3. **Funnel**: run `python3 sql.py funnel raw/keys.json` → `raw/funnel.json`.
 4. **Gap**: run `python3 sql.py gap raw/keys.json` → `raw/gap.json`. This must run after step 2,
    because it uses the new Strong and Moderate lists.
-5. **Page**: `python3 build.py page`. It refuses to build if funnel and gap totals disagree.
+5. **FP check**: run `python3 sql.py fpcheck raw/keys.json` → `raw/fp.json`. Only keys in
+   `arkoselabs.risk_band_assessments` come back (today Uber SMS, Blizzard Key 2, GitLab, Payoneer Key 3).
+   If it fails, skip it: the page reuses the last committed `fp_30d.json`.
+6. **Page**: `python3 build.py page`. It refuses to build if funnel and gap totals disagree.
 
 If a funnel or gap query times out, split `raw/keys.json` into batches (biggest keys alone, e.g. 5 / 5 / rest),
 build the SQL for each batch from a temporary keys file, run them, and concatenate the rows.
