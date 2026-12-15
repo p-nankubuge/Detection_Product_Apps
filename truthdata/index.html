@@ -98,11 +98,11 @@ footer{background:#18181B;color:#939395;font-size:14px}
         </g>
     </g>
 </svg>
-</span><span>Detection Product · Truthdata coverage</span></nav>
+</span><span>Detection Product · Truthdata coverage · refreshed 15 Dec 2026</span></nav>
 
 <section class="band hero"><div class="wrap">
-<h1>78% of fraud the customer labelled went through with no challenge</h1>
-<p>Customer labels in <code>truth_data_history</code> for 39 production keys (Roblox excluded), sessions created 15 Nov – 14 Dec 2026, joined to each session's challenge outcome. Most of the fraud we let through fired no telltale at all; only a small share carried a strong global telltale that had no pressure behind it.</p>
+<h1 id="h1">Truthdata coverage</h1>
+<p>Customer labels in <code>truth_data_history</code> for 39 production keys (Roblox excluded), sessions created 15 Nov 2026 – 14 Dec 2026, joined to each session's challenge outcome. Most of the fraud we let through fired no telltale at all; only a small share carried a strong global telltale that had no pressure behind it.</p>
 <div class="figs" id="figs"></div>
 </div></section>
 
@@ -127,12 +127,7 @@ footer{background:#18181B;color:#939395;font-size:14px}
 
 <section class="band"><div class="wrap">
 <h2>What the gap says</h2>
-<div class="grid">
-<div><h3>The gap is mostly silence</h3><p>267K of the 364K transparent fraud sessions fired nothing. On the Bumble and Badoo keys 79–95% of missed fraud is silent. That needs new signal, not pressure tuning.</p></div>
-<div><h3>Where something fired, it is mostly weak</h3><p>52K sessions fired only false-positive-prone or rare global telltales, led by <code>g-reputation-hosting</code>. On Figma and Payoneer it fires on 31% of good users and 6% of fraud, so it is not safe to pressure.</p></div>
-<div><h3>Strong but unpressured: small, and ready to act on</h3><p>11.6K sessions carried a strong global telltale with no pressure on that key. Payoneer (6.6K) and Blizzard (1.8K) hold most of them. On Payoneer, <code>g-email-intel-ml-score-very-high-confidence</code> fired on 4.6K missed fraud; Figma already pressures its mirror of that telltale.</p></div>
-<div><h3>Challenged fraud mostly gets through anyway</h3><p>93% of challenged Nonlegit sessions (93.7K of 100.8K) still solved and verified. Catching fraud at the challenge decision is only half the job; the puzzle is not stopping it.</p></div>
-</div></div></section>
+<div class="grid" id="says"></div></div></section>
 
 <section class="band panel" id="tts"><div class="wrap">
 <h2>Global telltale strength from truthdata</h2>
@@ -144,7 +139,7 @@ footer{background:#18181B;color:#939395;font-size:14px}
 
 <section class="band"><div class="wrap">
 <h2>Key-level mirrors seen in the gap</h2>
-<p class="lede">Key telltales (<code>&lt;key prefix&gt;-h-…</code> mirror a global one) that fired on transparent fraud, and whether Dataswan has a pressure on them.</p>
+<p class="lede">Key telltales (<code>&lt;key prefix&gt;-h-…</code> mirror a global one) that fired on transparent fraud, and whether Dataswan has a pressure on them. Checked by hand on 15 Dec 2026; not refreshed daily.</p>
 <div class="mir">
 <div class="card"><h3>No pressure</h3><ul>
 <li><code>bumblecc3f-h-…-really-old-sdk-build-versions</code>: 7,252 missed fraud on Bumble Key 4</li>
@@ -177,12 +172,12 @@ footer{background:#18181B;color:#939395;font-size:14px}
 <div><h3>Lift is measured on two keys</h3><p>Only Figma Key 2 and Payoneer Key 3 send both labels in volume, so telltale lift uses them whenever the telltale fired 100+ times there. Otherwise it uses all keys, where good sessions are mostly Uber SMS; treat those rows as rougher.</p></div>
 <div><h3>"Verified" only tells you something after a challenge</h3><p>Transparent sessions are almost all verified by definition. Verified is the useful number for challenged sessions, where it means the puzzle was solved.</p></div>
 <div><h3>Most feeds are one-sided</h3><p>Uber SMS Key 1 is all Legit; the Bumble, Badoo and Blizzard keys are all Nonlegit. Those keys show missed fraud or friction, never both.</p></div>
-<div><h3>Feeds stop early December</h3><p>All 14 Bumble-account keys have no labels after 5 Dec; Airbnb and some Skydance keys stop 5–7 Dec. Possibly batch cadence rather than a broken feed; check with the data owners before reading recent weeks.</p></div>
+<div id="stale"></div>
 </div></div></section>
 
 <section class="band panel"><div class="wrap">
 <h2>Method</h2>
-<p class="lede">Athena, run 15 Dec 2026. A session is <b>transparent</b> if <code>prod_finance_session_lvl_product</code> shows a transparent decision and never a challenge in the window; <b>challenged</b> if it shows any challenge. Every labelled session matched. Gap groups are assigned in order: holdout, strong, moderate, other global, key-only, none.</p>
+<p class="lede">Athena, refreshed daily; this run 15 Dec 2026. A session is <b>transparent</b> if <code>prod_finance_session_lvl_product</code> shows a transparent decision and never a challenge in the window; <b>challenged</b> if it shows any challenge. Gap groups are assigned in order: holdout, strong, moderate, other global, key-only, none.</p>
 <button id="cp">Copy SQL</button>
 <pre id="sql">-- Transparent fraud sessions by strongest telltale group (one batch of keys)
 WITH t AS (
@@ -229,8 +224,25 @@ const sum=(f)=>R.reduce((s,r)=>s+f(r),0);
 const NL=sum(r=>r.nl.n),L=sum(r=>r.l.n),NT=sum(r=>r.nl.t),NC=sum(r=>r.nl.c),NCV=sum(r=>r.nl.cv);
 const BK=[['strong','Strong global telltale','var(--red)','Fired, but no pressure on this key'],['moderate','Moderate global telltale','var(--orange)','Fires 2–5× more on fraud'],['weak','Other global telltales only','var(--blue)','FP-prone or too rare to grade'],['keyonly','Key telltales only','var(--grey)','No global telltale fired'],['none','Nothing fired','var(--none)','No detection signal at all'],['holdout','Payoneer holdout','var(--green)','Deliberately left transparent']];
 const BT={};BK.forEach(([k])=>BT[k]=sum(r=>r.b[k]));
+
+$('h1').textContent=pct(NT,NL)+' of fraud the customer labelled went through with no challenge';
+const GRs=R.filter(r=>r.nl.t>0).sort((a,b)=>b.nl.t-a.nl.t);
+const top10=GRs.slice(0,10),quiet=top10.filter(r=>r.b.none/r.nl.t>=.75),qa=[...new Set(quiet.map(r=>r.acct))];
+const k=n=>n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':fmt(n);
+const st=[...R].filter(r=>r.b.strong>0).sort((a,b)=>b.b.strong-a.b.strong).slice(0,2);
+const fpTop=TT.filter(t=>t.tier==='FP-prone').sort((a,b)=>b.nh-a.nh)[0];
+const sn=r=>r.name.split(' - ')[0]+' '+(r.name.match(/Key \d+/)||[''])[0];
+$('says').innerHTML=[
+ ['The gap is mostly silence',`${k(BT.none)} of the ${k(NT)} transparent fraud sessions fired nothing. On ${quiet.length} of the ${top10.length} keys with the biggest gaps${qa.length?' ('+qa.map(esc).join(', ')+')':''}, three-quarters or more of missed fraud is silent. That needs new signal, not pressure tuning.`],
+ ['Where something fired, it is mostly weak',`${k(BT.weak)} sessions fired only false-positive-prone or rare global telltales`+(fpTop?`, led by <code>${esc(fpTop.tt)}</code>, which fires on ${fpTop.lr.toFixed(0)}% of good sessions and ${fpTop.nr.toFixed(0)}% of fraud (${esc(fpTop.basis)})`:'')+'. Not safe to pressure.'],
+ ['Strong but unpressured: small, and ready to act on',`${k(BT.strong)} sessions carried a strong global telltale with no pressure on that key`+(st.length?`, led by ${st.map(r=>esc(sn(r))+' ('+k(r.b.strong)+')').join(' and ')}`:'')+'. These are the first candidates for a key-level mirror with pressure.'],
+ ['Challenged fraud mostly gets through anyway',`${pct(NCV,NC)} of challenged Nonlegit sessions (${k(NCV)} of ${k(NC)}) still solved and verified. Catching fraud at the challenge decision is only half the job.`]
+].map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+const stale=R.filter(r=>age(r.last)>=8);
+const accts=[...new Set(stale.map(r=>r.acct))];
+$('stale').innerHTML=stale.length?`<h3>${stale.length} key${stale.length>1?'s':''} sent no labels in 8+ days</h3><p>${accts.map(esc).join(', ')}. Possibly batch cadence rather than a broken feed; check with the data owners before reading recent weeks.</p>`:'<h3>All feeds are current</h3><p>Every key sent labels in the last 7 days.</p>';
 $('figs').innerHTML=[
- [fmt(NL+L),'labelled sessions on 39 keys'],
+ [fmt(NL+L),'labelled sessions on '+R.length+' keys'],
  [pct(NT,NL),fmt(NT)+' fraud sessions transparent','hot'],
  [pct(BT.none,NT),'of those fired no telltale'],
  [pct(BT.strong,NT),'fired a strong global telltale'],

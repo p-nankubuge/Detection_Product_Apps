@@ -96,4 +96,3 @@ g-timezone-anomaly-ru 0 89 0 11
 g-os-impersonation-win 84 87 1 27
 g-mobile-sdk-android-x86-runtime 0 87 0 0
 g-page-level-biometrics-touch-exact-replay 5032 60 15 57
-g-header-fetch-chrome-placeholder 0 0 0 0

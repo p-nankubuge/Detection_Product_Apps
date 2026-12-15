@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Production truthdata coverage</title>
+<meta name="claude:search" content="Truthdata coverage report for 39 production public keys (Roblox excluded), last 30 days. Shows for customer-labelled sessions which were challenged and verified versus transparent, and for transparent fraud sessions (missed detections) which telltales fired: strong global telltales with no pressure, moderate ones, false-positive-prone ones, key-only telltales or nothing. Includes a lift-based strength table for global telltales, key-level mirror pressure notes, label volume and feed freshness, and the SQL used.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#18181B);--ink:light-dark(#18181B,#fff);--sub:light-dark(#4E4E4E,#B4B4B6);--rule:light-dark(#EEEEEE,#2c2c31);--red:#C91D1F;--blue:#1077B6;--orange:#E67600;--green:#2AA763;--grey:#939395;--none:light-dark(#DCDCDE,#3a3a40);--panel:light-dark(#f6f6f6,#202024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+code{font-size:.9em;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);background:#fff;border-bottom:1px solid #EEEEEE;color:#4E4E4E;font-size:14px;font-weight:500}
+.hero{background:#18181B;color:#fff}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 14px;max-width:22ch}
+.hero p{color:#cfcfd1;max-width:70ch;margin:0}
+.hero code{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:24px;margin-top:36px;border-top:1px solid #3a3a40;padding-top:24px}
+.figs b{display:block;font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1.1}
+.figs span{color:#cfcfd1;font-size:15px}
+.figs .hot b{color:#ff6b6d}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:600;margin:0 0 8px}
+h3{font-size:19px;font-weight:600;margin:0 0 6px}
+.lede{color:var(--sub);max-width:72ch;margin:0 0 24px}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+button,select{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.key{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin-bottom:14px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.rows{display:grid;gap:2px}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,3fr);gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.row.g2{grid-template-columns:minmax(0,2fr) minmax(0,5fr)}
+.row.g3{grid-template-columns:minmax(0,2.2fr) minmax(0,3fr) 92px}
+.nm{font-size:15px;line-height:1.3}.nm small{display:block;color:var(--sub);font-size:13px}
+.hd{font-size:13px;font-weight:600;color:var(--sub);border-bottom:1.5px solid var(--ink)}
+.bar{display:flex;height:18px;background:var(--panel);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.big .bar{height:34px;border-radius:4px}
+.val{font-size:13px;color:var(--sub);margin-top:3px}
+.val b{color:var(--ink);font-weight:600}
+.fr{font-size:13px;font-weight:500;text-align:right}
+.fr.ok{color:var(--green)}.fr.lag{color:var(--orange)}.fr.old{color:var(--red)}
+@media(max-width:700px){.row,.row.g2{grid-template-columns:minmax(0,1fr)}.row.g3{grid-template-columns:minmax(0,1fr) 80px}.row.g3 .b{grid-column:1/-1;order:3}.hd{display:none}}
+.mlab{display:none;font-size:12px;color:var(--sub)}
+@media(max-width:700px){.mlab{display:block}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.grid p{margin:0;color:var(--sub)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 24px;margin:18px 0 26px}
+.legend div{font-size:14px;color:var(--sub);line-height:1.4}
+.legend b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.legend .n{font-size:22px;font-weight:600;color:var(--ink)}
+.panel{background:var(--panel)}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-weight:600;color:var(--sub);background:var(--panel);position:sticky;top:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td code{font-size:13px}
+.tier{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;color:#fff}
+.tier.Strong{background:var(--red)}.tier.Moderate{background:var(--orange)}.tier.FP-prone{background:#4E4E4E}
+.mir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:20px}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--sub);font-size:15px}
+.card li{margin:4px 0}
+.card li code{color:var(--ink)}
+pre{overflow-x:auto;background:var(--panel);padding:16px;border-radius:6px;font-size:13px;line-height:1.5}
+footer{background:#18181B;color:#939395;font-size:14px}
+.more{margin-top:14px}
+</style></head><body>
+<nav><span>__SVG__</span><span>Detection Product · Truthdata coverage · refreshed __ASOF__</span></nav>
+
+<section class="band hero"><div class="wrap">
+<h1 id="h1">Truthdata coverage</h1>
+<p>Customer labels in <code>truth_data_history</code> for __NKEYS__ production keys (Roblox excluded), sessions created __FROM__ – __TO__, joined to each session's challenge outcome. Most of the fraud we let through fired no telltale at all; only a small share carried a strong global telltale that had no pressure behind it.</p>
+<div class="figs" id="figs"></div>
+</div></section>
+
+<section class="band" id="funnel"><div class="wrap">
+<h2>Where labelled sessions land</h2>
+<p class="lede">For each key: of the sessions the customer labelled Nonlegit, how many we challenged versus let through transparently; and the same for sessions labelled Legit. Transparent fraud is the detection gap. Challenged good users are friction.</p>
+<div class="key"><span><i class="sw" style="background:var(--green)"></i>Fraud, challenged</span><span><i class="sw" style="background:var(--red)"></i>Fraud, transparent (missed)</span><span><i class="sw" style="background:var(--orange)"></i>Good, challenged</span><span><i class="sw" style="background:var(--blue)"></i>Good, transparent</span></div>
+<div class="ctrl"><button id="f15" aria-pressed="true">Top 15</button><button id="fall" aria-pressed="false">All __NKEYS__ keys</button></div>
+<div class="row hd"><div>Key</div><div>Labelled Nonlegit</div><div>Labelled Legit</div></div>
+<div class="rows" id="frows"></div>
+</div></section>
+
+<section class="band panel" id="gap"><div class="wrap">
+<h2>What fired on the fraud we let through</h2>
+<p class="lede">Every transparent Nonlegit session, put in the first group that applies, top to bottom. <code>g-sdc-enable</code> is ignored; it marks no threat. Global telltale strength comes from the table further down.</p>
+<div class="big"><div class="bar" id="allbar" role="img"></div></div>
+<div class="legend" id="leg"></div>
+<div class="ctrl"><button id="g12" aria-pressed="true">Top 12</button><button id="gall" aria-pressed="false">All keys with a gap</button></div>
+<div class="row g2 hd"><div>Key</div><div>Transparent fraud sessions, by strongest signal fired</div></div>
+<div class="rows" id="grows"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What the gap says</h2>
+<div class="grid" id="says"></div></div></section>
+
+<section class="band panel" id="tts"><div class="wrap">
+<h2>Global telltale strength from truthdata</h2>
+<p class="lede">Fire rate on labelled fraud against fire rate on labelled good sessions. <b>Strong</b>: fires 5× more on fraud, or never on good. <b>Moderate</b>: 2–5×. <b>FP-prone</b>: fires on 3% or more of good sessions, or under 2×. No global telltale carries pressure: Dataswan lists no pressures for any <code>g-</code> telltale, so each acts only through a key-level mirror.</p>
+<div class="ctrl" id="tf"><button data-t="" aria-pressed="true">All</button><button data-t="Strong" aria-pressed="false">Strong</button><button data-t="Moderate" aria-pressed="false">Moderate</button><button data-t="FP-prone" aria-pressed="false">FP-prone</button></div>
+<div class="tw"><table><thead><tr><th>Telltale</th><th>Tier</th><th class="r">Fraud hits</th><th class="r">Fires on fraud</th><th class="r">Fires on good</th><th class="r">Lift</th><th>Basis</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<button class="more" id="tmore">Show all</button>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Key-level mirrors seen in the gap</h2>
+<p class="lede">Key telltales (<code>&lt;key prefix&gt;-h-…</code> mirror a global one) that fired on transparent fraud, and whether Dataswan has a pressure on them. Checked by hand on 15 Dec 2026; not refreshed daily.</p>
+<div class="mir">
+<div class="card"><h3>No pressure</h3><ul>
+<li><code>bumblecc3f-h-…-really-old-sdk-build-versions</code>: 7,252 missed fraud on Bumble Key 4</li>
+<li><code>blizzard2-h-td-firefox-clienthello…</code>: 3,501 on Blizzard Key 2</li>
+<li><code>blizzard2-h-email-*</code> mirrors</li>
+<li><code>bumble85ad-h-di-susp-device-parameter-spoofing</code></li>
+<li><code>hornet4fdb-h-excessive-digit</code></li>
+<li><code>payoneere3ef-h-char-repetition</code>, <code>payoneere3ef-h-patternvolume</code></li>
+</ul></div>
+<div class="card"><h3>Has pressure</h3><ul>
+<li><code>figmaa207-h-email-disposable-domain</code>: <code>sweatshop_defence</code>, sec-level minimum 30</li>
+<li><code>figmaa207-h-email-intel-ml-score-very-high-confidence</code>: <code>ML_defence</code></li>
+<li><code>figmaa207-h-tt-edu-email-suffix</code>: allowlist</li>
+<li><code>payoneere3ef-c-control-group-allowlist</code>: <code>customer_transparent</code>, a deliberate holdout (2,603 sessions, shown in green above)</li>
+</ul></div>
+</div></div></section>
+
+<section class="band panel" id="volume"><div class="wrap">
+<h2>Label volume and feed freshness</h2>
+<p class="lede">Labelled sessions per key, and the date of the key's latest labelled session.</p>
+<div class="key"><span><i class="sw" style="background:var(--red)"></i>Nonlegit</span><span><i class="sw" style="background:var(--blue)"></i>Legit</span><span style="color:var(--green)">● ≤2 days</span><span style="color:var(--orange)">● 3–7 days</span><span style="color:var(--red)">● 8+ days</span></div>
+<div class="ctrl"><button id="v15" aria-pressed="true">Top 15</button><button id="vall" aria-pressed="false">All __NKEYS__ keys</button>
+<select id="acct" aria-label="Filter by account"><option value="">All accounts</option></select></div>
+<div class="rows" id="vrows"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Read with care</h2>
+<div class="grid">
+<div><h3>Lift is measured on two keys</h3><p>Only Figma Key 2 and Payoneer Key 3 send both labels in volume, so telltale lift uses them whenever the telltale fired 100+ times there. Otherwise it uses all keys, where good sessions are mostly Uber SMS; treat those rows as rougher.</p></div>
+<div><h3>"Verified" only tells you something after a challenge</h3><p>Transparent sessions are almost all verified by definition. Verified is the useful number for challenged sessions, where it means the puzzle was solved.</p></div>
+<div><h3>Most feeds are one-sided</h3><p>Uber SMS Key 1 is all Legit; the Bumble, Badoo and Blizzard keys are all Nonlegit. Those keys show missed fraud or friction, never both.</p></div>
+<div id="stale"></div>
+</div></div></section>
+
+<section class="band panel"><div class="wrap">
+<h2>Method</h2>
+<p class="lede">Athena, refreshed daily; this run __ASOF__. A session is <b>transparent</b> if <code>prod_finance_session_lvl_product</code> shows a transparent decision and never a challenge in the window; <b>challenged</b> if it shows any challenge. Gap groups are assigned in order: holdout, strong, moderate, other global, key-only, none.</p>
+<button id="cp">Copy SQL</button>
+<pre id="sql">-- Transparent fraud sessions by strongest telltale group (one batch of keys)
+WITH t AS (
+  SELECT arkose_session_id, public_key,
+         array_distinct(flatten(array_agg(telltale_list))) AS tl
+  FROM starfleet_production.truth_data_history
+  WHERE ingest_timestamp &gt; date_add('day', -35, current_date)
+    AND session_create_timestamp &gt;= date_add('day', -30, current_date)
+    AND public_key IN (...) AND is_legit = 'Nonlegit'
+  GROUP BY 1, 2
+), f AS (
+  SELECT session
+  FROM starfleet_production.prod_finance_session_lvl_product
+  WHERE timestamp &gt;= date_add('day', -31, current_date) AND public_key IN (...)
+  GROUP BY 1
+  HAVING bool_or(session_was_transparent) AND NOT bool_or(session_was_challenged)
+), g AS (
+  SELECT t.public_key, filter(t.tl, x -&gt; x &lt;&gt; 'g-sdc-enable') AS tl
+  FROM t JOIN f ON t.arkose_session_id = f.session
+)
+SELECT public_key,
+  CASE WHEN contains(tl, 'payoneere3ef-c-control-group-allowlist') THEN 'holdout'
+       WHEN cardinality(array_intersect(tl, ARRAY[/* Strong list */])) &gt; 0 THEN 'strong'
+       WHEN cardinality(array_intersect(tl, ARRAY[/* Moderate list */])) &gt; 0 THEN 'moderate'
+       WHEN any_match(tl, x -&gt; x LIKE 'g-%') THEN 'weak'
+       WHEN cardinality(tl) &gt; 0 THEN 'keyonly'
+       ELSE 'none' END AS bucket,
+  count(*) AS n
+FROM g GROUP BY 1, 2</pre>
+</div></section>
+<footer class="band"><div class="wrap">Arkose Labs internal · Key names and telltale pressures from Dataswan · Data as of __ASOF__</div></footer>
+
+<script>
+{
+const {rows:R,tts:TT}=__DATA__;
+const asOf=new Date(__ASOFJS__);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+const $=id=>document.getElementById(id);
+const age=d=>{const [y,m,dd]=d.split('-').map(Number);return Math.round((asOf-new Date(y,m-1,dd))/864e5)};
+const short=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+const sum=(f)=>R.reduce((s,r)=>s+f(r),0);
+const NL=sum(r=>r.nl.n),L=sum(r=>r.l.n),NT=sum(r=>r.nl.t),NC=sum(r=>r.nl.c),NCV=sum(r=>r.nl.cv);
+const BK=[['strong','Strong global telltale','var(--red)','Fired, but no pressure on this key'],['moderate','Moderate global telltale','var(--orange)','Fires 2–5× more on fraud'],['weak','Other global telltales only','var(--blue)','FP-prone or too rare to grade'],['keyonly','Key telltales only','var(--grey)','No global telltale fired'],['none','Nothing fired','var(--none)','No detection signal at all'],['holdout','Payoneer holdout','var(--green)','Deliberately left transparent']];
+const BT={};BK.forEach(([k])=>BT[k]=sum(r=>r.b[k]));
+
+$('h1').textContent=pct(NT,NL)+' of fraud the customer labelled went through with no challenge';
+const GRs=R.filter(r=>r.nl.t>0).sort((a,b)=>b.nl.t-a.nl.t);
+const top10=GRs.slice(0,10),quiet=top10.filter(r=>r.b.none/r.nl.t>=.75),qa=[...new Set(quiet.map(r=>r.acct))];
+const k=n=>n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':fmt(n);
+const st=[...R].filter(r=>r.b.strong>0).sort((a,b)=>b.b.strong-a.b.strong).slice(0,2);
+const fpTop=TT.filter(t=>t.tier==='FP-prone').sort((a,b)=>b.nh-a.nh)[0];
+const sn=r=>r.name.split(' - ')[0]+' '+(r.name.match(/Key \d+/)||[''])[0];
+$('says').innerHTML=[
+ ['The gap is mostly silence',`${k(BT.none)} of the ${k(NT)} transparent fraud sessions fired nothing. On ${quiet.length} of the ${top10.length} keys with the biggest gaps${qa.length?' ('+qa.map(esc).join(', ')+')':''}, three-quarters or more of missed fraud is silent. That needs new signal, not pressure tuning.`],
+ ['Where something fired, it is mostly weak',`${k(BT.weak)} sessions fired only false-positive-prone or rare global telltales`+(fpTop?`, led by <code>${esc(fpTop.tt)}</code>, which fires on ${fpTop.lr.toFixed(0)}% of good sessions and ${fpTop.nr.toFixed(0)}% of fraud (${esc(fpTop.basis)})`:'')+'. Not safe to pressure.'],
+ ['Strong but unpressured: small, and ready to act on',`${k(BT.strong)} sessions carried a strong global telltale with no pressure on that key`+(st.length?`, led by ${st.map(r=>esc(sn(r))+' ('+k(r.b.strong)+')').join(' and ')}`:'')+'. These are the first candidates for a key-level mirror with pressure.'],
+ ['Challenged fraud mostly gets through anyway',`${pct(NCV,NC)} of challenged Nonlegit sessions (${k(NCV)} of ${k(NC)}) still solved and verified. Catching fraud at the challenge decision is only half the job.`]
+].map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+const stale=R.filter(r=>age(r.last)>=8);
+const accts=[...new Set(stale.map(r=>r.acct))];
+$('stale').innerHTML=stale.length?`<h3>${stale.length} key${stale.length>1?'s':''} sent no labels in 8+ days</h3><p>${accts.map(esc).join(', ')}. Possibly batch cadence rather than a broken feed; check with the data owners before reading recent weeks.</p>`:'<h3>All feeds are current</h3><p>Every key sent labels in the last 7 days.</p>';
+$('figs').innerHTML=[
+ [fmt(NL+L),'labelled sessions on '+R.length+' keys'],
+ [pct(NT,NL),fmt(NT)+' fraud sessions transparent','hot'],
+ [pct(BT.none,NT),'of those fired no telltale'],
+ [pct(BT.strong,NT),'fired a strong global telltale'],
+ [pct(NCV,NC),'of challenged fraud still verified']
+].map(f=>`<div class="${f[2]||''}"><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('');
+const toggle=(a,b,fn)=>{let all=false;const set=v=>{all=v;a.setAttribute('aria-pressed',String(!v));b.setAttribute('aria-pressed',String(v));fn(all)};a.onclick=()=>set(false);b.onclick=()=>set(true);fn(false)};
+const seg=(parts,max)=>parts.map(([v,c,t])=>v?`<i style="width:${v/max*100}%;background:${c}" title="${esc(t)}: ${fmt(v)}"></i>`:'').join('');
+const nm=r=>`<div class="nm">${esc(r.name)}<small>${esc(r.acct)}</small></div>`;
+// funnel
+const FR=[...R].sort((a,b)=>b.nl.t-a.nl.t||b.nl.n-a.nl.n||b.l.n-a.l.n);
+toggle($('f15'),$('fall'),all=>{
+ const rs=all?FR:FR.slice(0,15);
+ const mx=Math.max(...rs.map(r=>Math.max(r.nl.n,r.l.n)));
+ $('frows').innerHTML=rs.map(r=>`<div class="row">${nm(r)}
+ <div><span class="mlab">Labelled Nonlegit</span>${r.nl.n?`<div class="bar">${seg([[r.nl.c,'var(--green)','Challenged'],[r.nl.t,'var(--red)','Transparent']],mx)}</div>
+ <div class="val"><b>${pct(r.nl.t,r.nl.n)} transparent</b> · ${fmt(r.nl.t)} of ${fmt(r.nl.n)}${r.nl.c?` · ${pct(r.nl.cv,r.nl.c)} of challenged verified`:''}</div>`:'<div class="val">No Nonlegit labels</div>'}</div>
+ <div><span class="mlab">Labelled Legit</span>${r.l.n?`<div class="bar">${seg([[r.l.c,'var(--orange)','Challenged'],[r.l.t,'var(--blue)','Transparent']],mx)}</div>
+ <div class="val"><b>${pct(r.l.c,r.l.n)} challenged</b> · ${fmt(r.l.c)} of ${fmt(r.l.n)}</div>`:'<div class="val">No Legit labels</div>'}</div></div>`).join('');
+});
+// gap
+$('allbar').innerHTML=seg(BK.map(([k,l,c])=>[BT[k],c,l]),NT);
+$('allbar').setAttribute('aria-label','Transparent fraud sessions by strongest signal: '+BK.map(([k,l])=>l+' '+fmt(BT[k])).join(', '));
+$('leg').innerHTML=BK.map(([k,l,c,d])=>`<div><span class="n">${fmt(BT[k])}</span> <span>(${pct(BT[k],NT)})</span><b><i class="sw" style="background:${c}"></i>${esc(l)}</b>${esc(d)}</div>`).join('');
+const GR=R.filter(r=>r.nl.t>0).sort((a,b)=>b.nl.t-a.nl.t);
+toggle($('g12'),$('gall'),all=>{
+ const rs=all?GR:GR.slice(0,12);
+ $('grows').innerHTML=rs.map(r=>{const t=r.nl.t;const top=BK.filter(([k])=>r.b[k]).map(([k,l])=>`${l.toLowerCase()} ${pct(r.b[k],t)}`).slice(0,3).join(' · ');
+ return `<div class="row g2">${nm(r)}<div><div class="bar">${seg(BK.map(([k,l,c])=>[r.b[k],c,l]),t)}</div>
+ <div class="val"><b>${fmt(t)}</b> transparent fraud · ${esc(top)}</div></div></div>`}).join('');
+});
+// tt table
+let tier='',tall=false;
+const drawT=()=>{const rs=TT.filter(t=>!tier||t.tier===tier).sort((a,b)=>b.nh-a.nh);const show=tall?rs:rs.slice(0,20);
+ $('tbody').innerHTML=show.map(t=>`<tr><td><code>${esc(t.tt)}</code></td><td><span class="tier ${esc(t.tier)}">${esc(t.tier)}</span></td><td class="r">${fmt(t.nh)}</td><td class="r">${t.nr.toFixed(1)}%</td><td class="r">${t.lr.toFixed(1)}%</td><td class="r">${t.lr===0?'∞':t.lift.toFixed(1)+'×'}</td><td>${esc(t.basis)}</td></tr>`).join('');
+ $('tmore').hidden=rs.length<=20;$('tmore').textContent=tall?'Show top 20':`Show all ${rs.length}`;};
+$('tf').querySelectorAll('button').forEach(b=>b.onclick=()=>{tier=b.dataset.t;$('tf').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawT()});
+$('tmore').onclick=()=>{tall=!tall;drawT()};drawT();
+// volume
+const VR=[...R].sort((a,b)=>(b.nl.n+b.l.n)-(a.nl.n+a.l.n));
+const sel=$('acct');[...new Set(R.map(r=>r.acct))].sort().forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;sel.appendChild(o)});
+let vall=false;
+const drawV=()=>{let rs=VR.filter(r=>!sel.value||r.acct===sel.value);if(!vall&&!sel.value)rs=rs.slice(0,15);
+ const mx=Math.max(...rs.map(r=>r.nl.n+r.l.n));
+ $('vrows').innerHTML=rs.map(r=>{const a=age(r.last);return `<div class="row g3">${nm(r)}
+ <div class="b"><div class="bar">${seg([[r.nl.n,'var(--red)','Nonlegit'],[r.l.n,'var(--blue)','Legit']],mx)}</div>
+ <div class="val">${fmt(r.nl.n+r.l.n)} · ${fmt(r.nl.n)} Nonlegit · ${fmt(r.l.n)} Legit</div></div>
+ <div class="fr ${a<=2?'ok':a<=7?'lag':'old'}">${short(r.last)}<br>${a}d ago</div></div>`}).join('')};
+$('v15').onclick=()=>{vall=false;$('v15').setAttribute('aria-pressed','true');$('vall').setAttribute('aria-pressed','false');drawV()};
+$('vall').onclick=()=>{vall=true;$('vall').setAttribute('aria-pressed','true');$('v15').setAttribute('aria-pressed','false');drawV()};
+sel.onchange=drawV;drawV();
+$('cp').onclick=async e=>{try{await navigator.clipboard.writeText($('sql').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked: select the text'}};
+}
+</script>
+</body></html>
