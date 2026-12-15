@@ -2,57 +2,77 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Production truthdata coverage</title>
-<meta name="claude:search" content="A report on which production public keys receive truthdata labels, ranked by labelled-session volume over the last 30 days. Shows each key's Nonlegit and Legit label mix as stacked bars and how recently each feed delivered labels. It is the first part of a truthdata coverage analysis that will go on to challenged, verified and transparent sessions and the gaps where labels are missing.">
+<meta name="claude:search" content="Truthdata coverage report for 39 production public keys (Roblox excluded), last 30 days. Shows for customer-labelled sessions which were challenged and verified versus transparent, and for transparent fraud sessions (missed detections) which telltales fired: strong global telltales with no pressure, moderate ones, false-positive-prone ones, key-only telltales or nothing. Includes a lift-based strength table for global telltales, key-level mirror pressure notes, label volume and feed freshness, and the SQL used.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#18181B);--ink:light-dark(#18181B,#fff);--sub:light-dark(#4E4E4E,#B4B4B6);--rule:light-dark(#EEEEEE,#2c2c31);--red:#C91D1F;--blue:#1077B6;--orange:#E67600;--green:#2AA763;--panel:light-dark(#f6f6f6,#202024)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#18181B);--ink:light-dark(#18181B,#fff);--sub:light-dark(#4E4E4E,#B4B4B6);--rule:light-dark(#EEEEEE,#2c2c31);--red:#C91D1F;--blue:#1077B6;--orange:#E67600;--green:#2AA763;--grey:#939395;--none:light-dark(#DCDCDE,#3a3a40);--panel:light-dark(#f6f6f6,#202024)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Outfit',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+code{font-size:.9em;overflow-wrap:anywhere}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px);background:#fff;border-bottom:1px solid #EEEEEE;color:#4E4E4E;font-size:14px;font-weight:500}
 .hero{background:#18181B;color:#fff}
-.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 14px;max-width:20ch}
-.hero p{color:#cfcfd1;max-width:68ch;margin:0}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;margin-top:36px;border-top:1px solid #3a3a40;padding-top:24px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:700;margin:0 0 14px;max-width:22ch}
+.hero p{color:#cfcfd1;max-width:70ch;margin:0}
+.hero code{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:24px;margin-top:36px;border-top:1px solid #3a3a40;padding-top:24px}
 .figs b{display:block;font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1.1}
 .figs span{color:#cfcfd1;font-size:15px}
 .figs .hot b{color:#ff6b6d}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.15;font-weight:600;margin:0 0 8px}
-.lede{color:var(--sub);max-width:70ch;margin:0 0 24px}
+h3{font-size:19px;font-weight:600;margin:0 0 6px}
+.lede{color:var(--sub);max-width:72ch;margin:0 0 24px}
 .ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
 button,select{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:4px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 button:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--sub)}
+.key{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin-bottom:14px}
 .sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .rows{display:grid;gap:2px}
-.row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,3fr) 92px;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,3fr);gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.row.g2{grid-template-columns:minmax(0,2fr) minmax(0,5fr)}
+.row.g3{grid-template-columns:minmax(0,2.2fr) minmax(0,3fr) 92px}
 .nm{font-size:15px;line-height:1.3}.nm small{display:block;color:var(--sub);font-size:13px}
+.hd{font-size:13px;font-weight:600;color:var(--sub);border-bottom:1.5px solid var(--ink)}
 .bar{display:flex;height:18px;background:var(--panel);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%}
+.big .bar{height:34px;border-radius:4px}
 .val{font-size:13px;color:var(--sub);margin-top:3px}
+.val b{color:var(--ink);font-weight:600}
 .fr{font-size:13px;font-weight:500;text-align:right}
 .fr.ok{color:var(--green)}.fr.lag{color:var(--orange)}.fr.old{color:var(--red)}
-@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) 80px}.row .b{grid-column:1/-1;order:3}}
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
-.notes h3{font-size:19px;font-weight:600;margin:0 0 6px}
-.notes p{margin:0;color:var(--sub)}
-.next{background:var(--panel)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:20px}
-.step{background:var(--bg);border-radius:8px;padding:20px;border:1px solid var(--rule)}
-.step h3{margin:0 0 6px;font-size:19px;font-weight:600}
-.step p{margin:0;color:var(--sub);font-size:15px}
-.tag{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:99px;margin-bottom:10px;background:var(--ink);color:var(--bg)}
-.tag.todo{background:transparent;color:var(--sub);border:1px solid var(--sub)}
+@media(max-width:700px){.row,.row.g2{grid-template-columns:minmax(0,1fr)}.row.g3{grid-template-columns:minmax(0,1fr) 80px}.row.g3 .b{grid-column:1/-1;order:3}.hd{display:none}}
+.mlab{display:none;font-size:12px;color:var(--sub)}
+@media(max-width:700px){.mlab{display:block}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}
+.grid p{margin:0;color:var(--sub)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 24px;margin:18px 0 26px}
+.legend div{font-size:14px;color:var(--sub);line-height:1.4}
+.legend b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.legend .n{font-size:22px;font-weight:600;color:var(--ink)}
+.panel{background:var(--panel)}
+.tw{overflow-x:auto;border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font-weight:600;color:var(--sub);background:var(--panel);position:sticky;top:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td code{font-size:13px}
+.tier{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;color:#fff}
+.tier.Strong{background:var(--red)}.tier.Moderate{background:var(--orange)}.tier.FP-prone{background:#4E4E4E}
+.mir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:20px}
+.card ul{margin:8px 0 0;padding-left:18px;color:var(--sub);font-size:15px}
+.card li{margin:4px 0}
+.card li code{color:var(--ink)}
 pre{overflow-x:auto;background:var(--panel);padding:16px;border-radius:6px;font-size:13px;line-height:1.5}
 footer{background:#18181B;color:#939395;font-size:14px}
+.more{margin-top:14px}
 </style></head><body>
-<nav><span><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg role="img" aria-label="Arkose Labs" style="height:28px;width:auto;display:block" width="100%" height="100%" viewBox="0 0 1725 311" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+<nav><span><svg role="img" aria-label="Arkose Labs" style="height:28px;width:auto;display:block" width="100%" height="100%" viewBox="0 0 1725 311" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
     <g transform="matrix(1,0,0,1,-24759.720045,-763.650217)">
         <g transform="matrix(4.166667,0,0,4.166667,21909.574443,54.650217)">
             <g transform="matrix(0.956667,0,0,0.956667,25.278804,-384.094661)">
@@ -77,97 +97,191 @@ footer{background:#18181B;color:#939395;font-size:14px}
             </g>
         </g>
     </g>
-</svg></span><span>Detection Product · Truthdata coverage</span></nav>
+</svg>
+</span><span>Detection Product · Truthdata coverage</span></nav>
 
 <section class="band hero"><div class="wrap">
-<h1>Four keys carry 69% of production truthdata</h1>
-<p>Labelled sessions in <code>truth_data_history</code> by public key, for sessions created 15 Nov – 14 Dec 2026. Most feeds send one label class only, and many have gone quiet since 5 Dec.</p>
+<h1>78% of fraud the customer labelled went through with no challenge</h1>
+<p>Customer labels in <code>truth_data_history</code> for 39 production keys (Roblox excluded), sessions created 15 Nov – 14 Dec 2026, joined to each session's challenge outcome. Most of the fraud we let through fired no telltale at all; only a small share carried a strong global telltale that had no pressure behind it.</p>
 <div class="figs" id="figs"></div>
 </div></section>
 
-<section class="band" id="volume"><div class="wrap">
-<h2>Keys ranked by labelled-session volume</h2>
-<p class="lede">Each bar is a key's distinct labelled sessions, split by label. The right column is the date of the key's latest labelled session.</p>
-<div class="ctrl">
-<button id="b15" aria-pressed="true">Top 15</button><button id="ball" aria-pressed="false">All 41 keys</button>
-<select id="acct" aria-label="Filter by account"><option value="">All accounts</option></select>
-<div class="key"><span><i class="sw" style="background:var(--red)"></i>Nonlegit</span><span><i class="sw" style="background:var(--blue)"></i>Legit</span><span style="color:var(--green)">● ≤2 days</span><span style="color:var(--orange)">● 3–7 days</span><span style="color:var(--red)">● 8+ days</span></div>
-</div>
-<div class="rows" id="rows"></div>
+<section class="band" id="funnel"><div class="wrap">
+<h2>Where labelled sessions land</h2>
+<p class="lede">For each key: of the sessions the customer labelled Nonlegit, how many we challenged versus let through transparently; and the same for sessions labelled Legit. Transparent fraud is the detection gap. Challenged good users are friction.</p>
+<div class="key"><span><i class="sw" style="background:var(--green)"></i>Fraud, challenged</span><span><i class="sw" style="background:var(--red)"></i>Fraud, transparent (missed)</span><span><i class="sw" style="background:var(--orange)"></i>Good, challenged</span><span><i class="sw" style="background:var(--blue)"></i>Good, transparent</span></div>
+<div class="ctrl"><button id="f15" aria-pressed="true">Top 15</button><button id="fall" aria-pressed="false">All 39 keys</button></div>
+<div class="row hd"><div>Key</div><div>Labelled Nonlegit</div><div>Labelled Legit</div></div>
+<div class="rows" id="frows"></div>
 </div></section>
 
-<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
-<h2>What this means for coverage analysis</h2>
-<div class="notes">
-<div><h3>Only three keys can measure both errors</h3><p>Payoneer Key 3, Figma Key 2 and Grab Key 1 send real volumes of both Nonlegit and Legit labels. Everywhere else we can estimate recall (fraud caught) or false-positive rate, not both.</p></div>
-<div><h3>Uber is all Legit, Roblox Signup all Nonlegit</h3><p>The two biggest feeds are one-sided and in opposite directions. Uber SMS Key 1 (228K) can only show friction on good users; Roblox Signup Key 2 (220K) can only show missed fraud.</p></div>
-<div><h3>Bumble feeds stop on 5 Dec</h3><p>All 14 Bumble-account keys, plus Airbnb and some Skydance keys, have no labelled sessions after 5–7 Dec. Roblox stops 25–30 Nov. This may be ingest lag or batch cadence rather than a broken feed; to confirm with the data owners before reading recent weeks.</p></div>
-</div></div></section>
-
-<section class="band next" id="next"><div class="wrap">
-<h2>Next: where the labels land in the funnel</h2>
-<p class="lede">For each key above, join labelled sessions to <code>prod_session_summary</code> and split all traffic three ways.</p>
-<div class="steps">
-<div class="step"><span class="tag">Done</span><h3>Keys with truthdata</h3><p>41 production keys, ranked by labelled volume and label mix.</p></div>
-<div class="step"><span class="tag todo">Next</span><h3>Challenged and verified</h3><p>Of labelled sessions, how many were challenged, solved and verified. Nonlegit-but-verified is the leak.</p></div>
-<div class="step"><span class="tag todo">Next</span><h3>Transparent</h3><p>Labelled sessions that passed with no challenge. Nonlegit here are missed detections; Legit here is the goal.</p></div>
-<div class="step"><span class="tag todo">Next</span><h3>The gap</h3><p>Key traffic with no truthdata at all, by key and by outcome, so we know which decisions are never scored.</p></div>
-</div></div></section>
+<section class="band panel" id="gap"><div class="wrap">
+<h2>What fired on the fraud we let through</h2>
+<p class="lede">Every transparent Nonlegit session, put in the first group that applies, top to bottom. <code>g-sdc-enable</code> is ignored; it marks no threat. Global telltale strength comes from the table further down.</p>
+<div class="big"><div class="bar" id="allbar" role="img"></div></div>
+<div class="legend" id="leg"></div>
+<div class="ctrl"><button id="g12" aria-pressed="true">Top 12</button><button id="gall" aria-pressed="false">All keys with a gap</button></div>
+<div class="row g2 hd"><div>Key</div><div>Transparent fraud sessions, by strongest signal fired</div></div>
+<div class="rows" id="grows"></div>
+</div></section>
 
 <section class="band"><div class="wrap">
-<h2>Method</h2>
-<p class="lede">Athena, <code>starfleet_production.truth_data_history</code>, run 15 Dec 2026. A session counts once per label; a session carrying both labels would count in each (no key showed overlap in this window).</p>
-<button id="cp">Copy SQL</button>
-<pre id="sql">SELECT public_key,
-  COUNT(DISTINCT arkose_session_id) AS labelled_sessions,
-  COUNT(DISTINCT CASE WHEN is_legit = 'Nonlegit' THEN arkose_session_id END) AS nonlegit,
-  COUNT(DISTINCT CASE WHEN is_legit = 'Legit' THEN arkose_session_id END) AS legit,
-  MIN(session_create_timestamp) AS first_ts,
-  MAX(session_create_timestamp) AS last_ts
-FROM starfleet_production.truth_data_history
-WHERE ingest_timestamp &gt; date_add('day', -35, current_date)
-  AND session_create_timestamp &gt;= date_add('day', -30, current_date)
-GROUP BY 1
-ORDER BY 2 DESC</pre>
+<h2>What the gap says</h2>
+<div class="grid">
+<div><h3>The gap is mostly silence</h3><p>267K of the 364K transparent fraud sessions fired nothing. On the Bumble and Badoo keys 79–95% of missed fraud is silent. That needs new signal, not pressure tuning.</p></div>
+<div><h3>Where something fired, it is mostly weak</h3><p>52K sessions fired only false-positive-prone or rare global telltales, led by <code>g-reputation-hosting</code>. On Figma and Payoneer it fires on 31% of good users and 6% of fraud, so it is not safe to pressure.</p></div>
+<div><h3>Strong but unpressured: small, and ready to act on</h3><p>11.6K sessions carried a strong global telltale with no pressure on that key. Payoneer (6.6K) and Blizzard (1.8K) hold most of them. On Payoneer, <code>g-email-intel-ml-score-very-high-confidence</code> fired on 4.6K missed fraud; Figma already pressures its mirror of that telltale.</p></div>
+<div><h3>Challenged fraud mostly gets through anyway</h3><p>93% of challenged Nonlegit sessions (93.7K of 100.8K) still solved and verified. Catching fraud at the challenge decision is only half the job; the puzzle is not stopping it.</p></div>
+</div></div></section>
+
+<section class="band panel" id="tts"><div class="wrap">
+<h2>Global telltale strength from truthdata</h2>
+<p class="lede">Fire rate on labelled fraud against fire rate on labelled good sessions. <b>Strong</b>: fires 5× more on fraud, or never on good. <b>Moderate</b>: 2–5×. <b>FP-prone</b>: fires on 3% or more of good sessions, or under 2×. No global telltale carries pressure: Dataswan lists no pressures for any <code>g-</code> telltale, so each acts only through a key-level mirror.</p>
+<div class="ctrl" id="tf"><button data-t="" aria-pressed="true">All</button><button data-t="Strong" aria-pressed="false">Strong</button><button data-t="Moderate" aria-pressed="false">Moderate</button><button data-t="FP-prone" aria-pressed="false">FP-prone</button></div>
+<div class="tw"><table><thead><tr><th>Telltale</th><th>Tier</th><th class="r">Fraud hits</th><th class="r">Fires on fraud</th><th class="r">Fires on good</th><th class="r">Lift</th><th>Basis</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<button class="more" id="tmore">Show all</button>
 </div></section>
-<footer class="band"><div class="wrap">Arkose Labs internal · Key names resolved via Dataswan · Data as of 15 Dec 2026</div></footer>
+
+<section class="band"><div class="wrap">
+<h2>Key-level mirrors seen in the gap</h2>
+<p class="lede">Key telltales (<code>&lt;key prefix&gt;-h-…</code> mirror a global one) that fired on transparent fraud, and whether Dataswan has a pressure on them.</p>
+<div class="mir">
+<div class="card"><h3>No pressure</h3><ul>
+<li><code>bumblecc3f-h-…-really-old-sdk-build-versions</code>: 7,252 missed fraud on Bumble Key 4</li>
+<li><code>blizzard2-h-td-firefox-clienthello…</code>: 3,501 on Blizzard Key 2</li>
+<li><code>blizzard2-h-email-*</code> mirrors</li>
+<li><code>bumble85ad-h-di-susp-device-parameter-spoofing</code></li>
+<li><code>hornet4fdb-h-excessive-digit</code></li>
+<li><code>payoneere3ef-h-char-repetition</code>, <code>payoneere3ef-h-patternvolume</code></li>
+</ul></div>
+<div class="card"><h3>Has pressure</h3><ul>
+<li><code>figmaa207-h-email-disposable-domain</code>: <code>sweatshop_defence</code>, sec-level minimum 30</li>
+<li><code>figmaa207-h-email-intel-ml-score-very-high-confidence</code>: <code>ML_defence</code></li>
+<li><code>figmaa207-h-tt-edu-email-suffix</code>: allowlist</li>
+<li><code>payoneere3ef-c-control-group-allowlist</code>: <code>customer_transparent</code>, a deliberate holdout (2,603 sessions, shown in green above)</li>
+</ul></div>
+</div></div></section>
+
+<section class="band panel" id="volume"><div class="wrap">
+<h2>Label volume and feed freshness</h2>
+<p class="lede">Labelled sessions per key, and the date of the key's latest labelled session.</p>
+<div class="key"><span><i class="sw" style="background:var(--red)"></i>Nonlegit</span><span><i class="sw" style="background:var(--blue)"></i>Legit</span><span style="color:var(--green)">● ≤2 days</span><span style="color:var(--orange)">● 3–7 days</span><span style="color:var(--red)">● 8+ days</span></div>
+<div class="ctrl"><button id="v15" aria-pressed="true">Top 15</button><button id="vall" aria-pressed="false">All 39 keys</button>
+<select id="acct" aria-label="Filter by account"><option value="">All accounts</option></select></div>
+<div class="rows" id="vrows"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Read with care</h2>
+<div class="grid">
+<div><h3>Lift is measured on two keys</h3><p>Only Figma Key 2 and Payoneer Key 3 send both labels in volume, so telltale lift uses them whenever the telltale fired 100+ times there. Otherwise it uses all keys, where good sessions are mostly Uber SMS; treat those rows as rougher.</p></div>
+<div><h3>"Verified" only tells you something after a challenge</h3><p>Transparent sessions are almost all verified by definition. Verified is the useful number for challenged sessions, where it means the puzzle was solved.</p></div>
+<div><h3>Most feeds are one-sided</h3><p>Uber SMS Key 1 is all Legit; the Bumble, Badoo and Blizzard keys are all Nonlegit. Those keys show missed fraud or friction, never both.</p></div>
+<div><h3>Feeds stop early December</h3><p>All 14 Bumble-account keys have no labels after 5 Dec; Airbnb and some Skydance keys stop 5–7 Dec. Possibly batch cadence rather than a broken feed; check with the data owners before reading recent weeks.</p></div>
+</div></div></section>
+
+<section class="band panel"><div class="wrap">
+<h2>Method</h2>
+<p class="lede">Athena, run 15 Dec 2026. A session is <b>transparent</b> if <code>prod_finance_session_lvl_product</code> shows a transparent decision and never a challenge in the window; <b>challenged</b> if it shows any challenge. Every labelled session matched. Gap groups are assigned in order: holdout, strong, moderate, other global, key-only, none.</p>
+<button id="cp">Copy SQL</button>
+<pre id="sql">-- Transparent fraud sessions by strongest telltale group (one batch of keys)
+WITH t AS (
+  SELECT arkose_session_id, public_key,
+         array_distinct(flatten(array_agg(telltale_list))) AS tl
+  FROM starfleet_production.truth_data_history
+  WHERE ingest_timestamp &gt; date_add('day', -35, current_date)
+    AND session_create_timestamp &gt;= date_add('day', -30, current_date)
+    AND public_key IN (...) AND is_legit = 'Nonlegit'
+  GROUP BY 1, 2
+), f AS (
+  SELECT session
+  FROM starfleet_production.prod_finance_session_lvl_product
+  WHERE timestamp &gt;= date_add('day', -31, current_date) AND public_key IN (...)
+  GROUP BY 1
+  HAVING bool_or(session_was_transparent) AND NOT bool_or(session_was_challenged)
+), g AS (
+  SELECT t.public_key, filter(t.tl, x -&gt; x &lt;&gt; 'g-sdc-enable') AS tl
+  FROM t JOIN f ON t.arkose_session_id = f.session
+)
+SELECT public_key,
+  CASE WHEN contains(tl, 'payoneere3ef-c-control-group-allowlist') THEN 'holdout'
+       WHEN cardinality(array_intersect(tl, ARRAY[/* Strong list */])) &gt; 0 THEN 'strong'
+       WHEN cardinality(array_intersect(tl, ARRAY[/* Moderate list */])) &gt; 0 THEN 'moderate'
+       WHEN any_match(tl, x -&gt; x LIKE 'g-%') THEN 'weak'
+       WHEN cardinality(tl) &gt; 0 THEN 'keyonly'
+       ELSE 'none' END AS bucket,
+  count(*) AS n
+FROM g GROUP BY 1, 2</pre>
+</div></section>
+<footer class="band"><div class="wrap">Arkose Labs internal · Key names and telltale pressures from Dataswan · Data as of 15 Dec 2026</div></footer>
 
 <script>
 {
-const D=[["30000F36-CADF-490C-929A-C6A7DD8B33C4", "Uber - SMS - Production - Key 1", "Uber Inc", 0, 228005, "2026-12-12"], ["A2A14B1D-1AF3-C791-9BBC-EE33CC7A0A6F", "Roblox Signup - Key 2", "Roblox Corporation", 220183, 0, "2026-11-25"], ["CC3F2AEA-6C11-493B-A83B-7BA702D7525F", "Bumble - SMS - Mobile - Production - Key 4", "Bumble", 111875, 0, "2026-12-05"], ["85AD0329-8516-4C2D-AC57-3519CAA3240D", "Badoo - Social - Web - Production - Key 5", "Bumble", 99115, 0, "2026-12-05"], ["E3EFEFBF-8DE4-42ED-9E7F-92F35B1FD3CF", "Payoneer - CLM - Registration - Key 3", "Payoneer", 55963, 6969, "2026-12-14"], ["E8A75615-1CBA-5DFF-8032-D16BCF234E10", "Blizzard - Production - ROW Registration - Key 2", "Blizzard Entertainment Inc.", 57264, 0, "2026-12-13"], ["89C573F3-B0C9-40B8-9EEE-9873289C301E", "Badoo - Social - Mobile - Production - Key 6", "Bumble", 47314, 0, "2026-12-05"], ["A207F8A1-ED09-4325-ACE6-C8E26A458FBA", "Figma - Registration - Production - Key 2", "Figma", 14367, 17971, "2026-12-14"], ["C812C939-02DB-4F5A-991B-0888C9FBB11B", "Badoo - SMS - Mobile - Production - Key 8", "Bumble", 18913, 0, "2026-12-05"], ["12D76D4C-5EDF-4EB4-A84D-042C497A9610", "GitLab - Production - Sign Up & Identity Verification - Key 1", "Gitlab Inc", 15544, 28, "2026-12-14"], ["3515A340-B7C5-46F9-B049-98D04BE7CA60", "Badoo - SMS - Web - Production - Key 7", "Bumble", 15523, 0, "2026-12-05"], ["476068BF-9607-4799-B53D-966BE98E2B81", "Roblox - Production - Login - Key 1", "Roblox Corporation", 9849, 13, "2026-11-30"], ["06A0678C-C410-48EA-A18A-DC519C2B5877", "Digital Ocean - Account Sign-up - Production Key 2", "DigitalOcean, Inc.", 5879, 0, "2026-12-14"], ["44C599E8-3429-4510-8CB3-88BFD0811515", "Bumble - Social - Mobile - Production - Key 2", "Bumble", 5175, 0, "2026-12-05"], ["963556DD-38CC-4C84-B9D1-F70F6B881B7B", "Grab - Login + Rego - Production - Key 1", "Grab Inc", 296, 4328, "2026-12-13"], ["513F48D7-3DCD-468D-8557-EFF418CF794D", "Airbnb - Account Lookup - Production Key 6", "Airbnb Inc.", 4343, 0, "2026-12-07"], ["1835D7BA-4402-4162-BF79-442C8CE6CE7C", "FlashGap - Social - Mobile - Production - Key 11", "FlashGap SAS", 3672, 24, "2026-12-10"], ["4FDBF9EF-B787-48E4-8891-F065A8076184", "Hornet - Registration - SDK Android - Production - Key 2", "Hornet", 1919, 0, "2026-12-14"], ["26AA6D55-8C04-4BD7-8A71-F66E707C8C42", "Hornet - Registration - Web - Production - Key 1", "Hornet", 1092, 0, "2026-12-14"], ["F5BFC1A8-941A-4092-B3F4-E494C9C7879A", "ChatAndDate - Social - Web - Production - Key 10", "Bumble", 900, 0, "2026-12-05"], ["0ACEB66C-A72D-4E21-881B-33C26D24D857", "Friends - SMS - Mobile - Production - Key 16", "Bumble", 864, 0, "2026-12-05"], ["27EE8B77-7F62-44B8-9AE9-87E0A88ACE93", "ChatAndDate - Social - Mobile - Production - Key 13", "Bumble", 787, 0, "2026-12-05"], ["51975FD6-CDA1-4D4B-A7BB-D64A05FCED9B", "Docusign - Abuse and Signup - Production - Key 2", "Docusign Inc", 696, 7, "2026-12-14"], ["2F0D6CB5-ACAC-4EA9-9B2A-A5F90A2DF15E", "Airbnb - Phone number OTP - Production Key 5", "Airbnb Inc.", 601, 0, "2026-12-07"], ["825DD2FA-D899-455F-970A-9E2453663EEA", "Hornet - Registration - SDK iOS - Production - Key 3", "Hornet", 518, 0, "2026-12-14"], ["DF7842A7-733A-4C02-AB97-AACE0A631836", "TVN - Login - Prod - Key 27", "Skydance", 480, 0, "2026-12-13"], ["852AF3F3-77B8-478D-85E9-45039143E640", "Airbnb - Account login - Production Key 2", "Airbnb Inc.", 270, 0, "2026-12-07"], ["046650CC-537E-470D-B992-AD1B3ADF6405", "Friends - Social - Mobile - Production - Key 15", "Bumble", 190, 0, "2026-12-05"], ["B0217B00-2CA4-41CC-925D-1EEB57BFFC2F", "WBD Bolt/Beam - Login - Production - Key 8", "Skydance", 110, 0, "2026-12-07"], ["717C7D7F-8ED2-4587-AF41-E7E34907A6FB", "Bumble - SMS - Web - Production - Key 3", "Bumble", 107, 0, "2026-12-05"], ["6AD1BCD9-F17C-460A-A994-F9A89F11BC6E", "ChatAndDate - SMS - Mobile - Production - Key 14", "Bumble", 103, 0, "2026-12-05"], ["42887D34-B283-4723-AD25-26299EB55AC9", "HornetX - Registration - Web - Production - Key 4", "Hornet", 65, 0, "2026-12-14"], ["0373782E-2C64-4F1F-8EAB-8D7FF1713967", "Getty Images - Sign In, Oauth, SSO, PWD Reset - Prod - Key 3", "Getty Images", 44, 0, "2026-11-29"], ["36D668DB-3171-41C7-8B22-73013C62CD38", "ChatAndDate - SMS - Web - Production - Key 17", "Bumble", 35, 0, "2026-12-05"], ["A0DE7B75-1138-44F2-B132-ED188CEB66F3", "Databricks - Sign-Up - Production - Key 1", "Databricks", 27, 0, "2026-12-14"], ["73C53A42-FEEA-4097-8B08-F9F3E8B143CE", "Bumble - Social - Web - Production - Key 1", "Bumble", 24, 0, "2026-12-05"], ["E2B95E32-21FE-4E68-8BB0-0AB02AC2BCEC", "Arkose Command Center Login - Production Key 1", "Arkose Command Center", 3, 11, "2026-12-12"], ["BE959DA0-888F-474C-93DF-7CB6B7F4F2F4", "TVN - Register/PW Reset/Other - Prod - Key 28", "Skydance", 11, 0, "2026-11-23"], ["09CB1E22-0FB7-4AD8-957C-4F06CAFB3C7E", "WBD - FUSE/Konto - Login - Production - Key 3", "Skydance", 9, 0, "2026-12-07"], ["9E720074-0602-42DD-B539-FAEA47262462", "Airbnb - Account create - Production Key 3", "Airbnb Inc.", 2, 0, "2026-12-03"], ["FE296399-FDEA-2EA2-8CD5-50F6E3157ECA", "Discovery - GIP Login - Production - Key 1", "Skydance", 2, 0, "2026-11-21"]].map(r=>({pk:r[0],name:r[1],acct:r[2],bad:r[3],good:r[4],last:r[5],tot:r[3]+r[4]}));
+const {rows:R,tts:TT}={"rows":[{"pk":"30000F36-CADF-490C-929A-C6A7DD8B33C4","name":"Uber - SMS - Production - Key 1","acct":"Uber Inc","last":"2026-12-12","nl":{"n":0,"c":0,"cv":0,"t":0},"l":{"n":228005,"c":228005,"cv":227978,"t":0},"b":{"strong":0,"moderate":0,"weak":0,"keyonly":0,"none":0,"holdout":0}},{"pk":"CC3F2AEA-6C11-493B-A83B-7BA702D7525F","name":"Bumble - SMS - Mobile - Production - Key 4","acct":"Bumble","last":"2026-12-05","nl":{"n":111875,"c":14529,"cv":13557,"t":97346},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":925,"moderate":102,"weak":6776,"keyonly":7225,"none":82318,"holdout":0}},{"pk":"85AD0329-8516-4C2D-AC57-3519CAA3240D","name":"Badoo - Social - Web - Production - Key 5","acct":"Bumble","last":"2026-12-05","nl":{"n":99115,"c":9876,"cv":9010,"t":89239},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":395,"moderate":4260,"weak":10844,"keyonly":1197,"none":72543,"holdout":0}},{"pk":"E3EFEFBF-8DE4-42ED-9E7F-92F35B1FD3CF","name":"Payoneer - CLM - Registration - Key 3","acct":"Payoneer","last":"2026-12-14","nl":{"n":56758,"c":8821,"cv":6625,"t":47937},"l":{"n":7059,"c":7059,"cv":6738,"t":0},"b":{"strong":6644,"moderate":6124,"weak":10681,"keyonly":954,"none":20931,"holdout":2603}},{"pk":"E8A75615-1CBA-5DFF-8032-D16BCF234E10","name":"Blizzard - Production - ROW Registration - Key 2","acct":"Blizzard Entertainment Inc.","last":"2026-12-13","nl":{"n":57264,"c":34263,"cv":34262,"t":23001},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":1782,"moderate":2649,"weak":8092,"keyonly":4195,"none":6283,"holdout":0}},{"pk":"89C573F3-B0C9-40B8-9EEE-9873289C301E","name":"Badoo - Social - Mobile - Production - Key 6","acct":"Bumble","last":"2026-12-05","nl":{"n":47314,"c":1899,"cv":1732,"t":45415},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":604,"moderate":80,"weak":7469,"keyonly":31,"none":37231,"holdout":0}},{"pk":"A207F8A1-ED09-4325-ACE6-C8E26A458FBA","name":"Figma - Registration - Production - Key 2","acct":"Figma","last":"2026-12-14","nl":{"n":14379,"c":11344,"cv":11341,"t":3035},"l":{"n":17986,"c":3200,"cv":3200,"t":14786},"b":{"strong":355,"moderate":164,"weak":830,"keyonly":59,"none":1627,"holdout":0}},{"pk":"C812C939-02DB-4F5A-991B-0888C9FBB11B","name":"Badoo - SMS - Mobile - Production - Key 8","acct":"Bumble","last":"2026-12-05","nl":{"n":18913,"c":3588,"cv":3009,"t":15325},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":43,"moderate":3,"weak":1643,"keyonly":494,"none":13142,"holdout":0}},{"pk":"12D76D4C-5EDF-4EB4-A84D-042C497A9610","name":"GitLab - Production - Sign Up & Identity Verification - Key 1","acct":"Gitlab Inc","last":"2026-12-14","nl":{"n":15557,"c":1013,"cv":1012,"t":14544},"l":{"n":29,"c":4,"cv":3,"t":25},"b":{"strong":20,"moderate":576,"weak":2718,"keyonly":405,"none":10825,"holdout":0}},{"pk":"3515A340-B7C5-46F9-B049-98D04BE7CA60","name":"Badoo - SMS - Web - Production - Key 7","acct":"Bumble","last":"2026-12-05","nl":{"n":15523,"c":5484,"cv":4869,"t":10039},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":349,"moderate":853,"weak":574,"keyonly":345,"none":7918,"holdout":0}},{"pk":"06A0678C-C410-48EA-A18A-DC519C2B5877","name":"Digital Ocean - Account Sign-up - Production Key 2","acct":"DigitalOcean, Inc.","last":"2026-12-14","nl":{"n":5880,"c":3789,"cv":3789,"t":2091},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":206,"moderate":339,"weak":231,"keyonly":276,"none":1039,"holdout":0}},{"pk":"44C599E8-3429-4510-8CB3-88BFD0811515","name":"Bumble - Social - Mobile - Production - Key 2","acct":"Bumble","last":"2026-12-05","nl":{"n":5175,"c":64,"cv":48,"t":5111},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":23,"moderate":9,"weak":235,"keyonly":2,"none":4842,"holdout":0}},{"pk":"963556DD-38CC-4C84-B9D1-F70F6B881B7B","name":"Grab - Login + Rego - Production - Key 1","acct":"Grab Inc","last":"2026-12-13","nl":{"n":296,"c":296,"cv":296,"t":0},"l":{"n":4328,"c":4328,"cv":4328,"t":0},"b":{"strong":0,"moderate":0,"weak":0,"keyonly":0,"none":0,"holdout":0}},{"pk":"513F48D7-3DCD-468D-8557-EFF418CF794D","name":"Airbnb - Account Lookup - Production Key 6","acct":"Airbnb Inc.","last":"2026-12-07","nl":{"n":4343,"c":365,"cv":365,"t":3978},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":71,"moderate":259,"weak":480,"keyonly":2,"none":3166,"holdout":0}},{"pk":"1835D7BA-4402-4162-BF79-442C8CE6CE7C","name":"FlashGap - Social - Mobile - Production - Key 11","acct":"FlashGap SAS","last":"2026-12-10","nl":{"n":3672,"c":2766,"cv":1661,"t":906},"l":{"n":24,"c":24,"cv":16,"t":0},"b":{"strong":6,"moderate":67,"weak":177,"keyonly":1,"none":655,"holdout":0}},{"pk":"4FDBF9EF-B787-48E4-8891-F065A8076184","name":"Hornet - Registration - SDK Android - Production - Key 2","acct":"Hornet","last":"2026-12-14","nl":{"n":1922,"c":484,"cv":451,"t":1438},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":54,"moderate":66,"weak":256,"keyonly":2,"none":1060,"holdout":0}},{"pk":"26AA6D55-8C04-4BD7-8A71-F66E707C8C42","name":"Hornet - Registration - Web - Production - Key 1","acct":"Hornet","last":"2026-12-14","nl":{"n":1095,"c":645,"cv":292,"t":450},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":33,"moderate":19,"weak":143,"keyonly":29,"none":226,"holdout":0}},{"pk":"F5BFC1A8-941A-4092-B3F4-E494C9C7879A","name":"ChatAndDate - Social - Web - Production - Key 10","acct":"Bumble","last":"2026-12-05","nl":{"n":900,"c":271,"cv":207,"t":629},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":24,"moderate":23,"weak":181,"keyonly":0,"none":401,"holdout":0}},{"pk":"0ACEB66C-A72D-4E21-881B-33C26D24D857","name":"Friends - SMS - Mobile - Production - Key 16","acct":"Bumble","last":"2026-12-05","nl":{"n":864,"c":720,"cv":695,"t":144},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":0,"weak":7,"keyonly":5,"none":132,"holdout":0}},{"pk":"27EE8B77-7F62-44B8-9AE9-87E0A88ACE93","name":"ChatAndDate - Social - Mobile - Production - Key 13","acct":"Bumble","last":"2026-12-05","nl":{"n":787,"c":17,"cv":17,"t":770},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":5,"moderate":1,"weak":140,"keyonly":0,"none":624,"holdout":0}},{"pk":"51975FD6-CDA1-4D4B-A7BB-D64A05FCED9B","name":"Docusign - Abuse and Signup - Production - Key 2","acct":"Docusign Inc","last":"2026-12-14","nl":{"n":717,"c":117,"cv":117,"t":600},"l":{"n":7,"c":0,"cv":0,"t":7},"b":{"strong":25,"moderate":1,"weak":112,"keyonly":0,"none":462,"holdout":0}},{"pk":"2F0D6CB5-ACAC-4EA9-9B2A-A5F90A2DF15E","name":"Airbnb - Phone number OTP - Production Key 5","acct":"Airbnb Inc.","last":"2026-12-07","nl":{"n":601,"c":53,"cv":53,"t":548},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":37,"weak":101,"keyonly":0,"none":410,"holdout":0}},{"pk":"825DD2FA-D899-455F-970A-9E2453663EEA","name":"Hornet - Registration - SDK iOS - Production - Key 3","acct":"Hornet","last":"2026-12-14","nl":{"n":518,"c":183,"cv":176,"t":335},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":6,"moderate":24,"weak":61,"keyonly":0,"none":244,"holdout":0}},{"pk":"DF7842A7-733A-4C02-AB97-AACE0A631836","name":"TVN - Login - Prod - Key 27","acct":"Skydance","last":"2026-12-13","nl":{"n":480,"c":0,"cv":0,"t":480},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":17,"moderate":3,"weak":451,"keyonly":0,"none":9,"holdout":0}},{"pk":"852AF3F3-77B8-478D-85E9-45039143E640","name":"Airbnb - Account login - Production Key 2","acct":"Airbnb Inc.","last":"2026-12-07","nl":{"n":270,"c":34,"cv":33,"t":236},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":7,"weak":34,"keyonly":2,"none":193,"holdout":0}},{"pk":"046650CC-537E-470D-B992-AD1B3ADF6405","name":"Friends - Social - Mobile - Production - Key 15","acct":"Bumble","last":"2026-12-05","nl":{"n":190,"c":11,"cv":10,"t":179},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":1,"moderate":0,"weak":33,"keyonly":0,"none":145,"holdout":0}},{"pk":"B0217B00-2CA4-41CC-925D-1EEB57BFFC2F","name":"WBD Bolt/Beam - Login - Production - Key 8","acct":"Skydance","last":"2026-12-07","nl":{"n":110,"c":1,"cv":1,"t":109},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":5,"moderate":0,"weak":29,"keyonly":0,"none":75,"holdout":0}},{"pk":"717C7D7F-8ED2-4587-AF41-E7E34907A6FB","name":"Bumble - SMS - Web - Production - Key 3","acct":"Bumble","last":"2026-12-05","nl":{"n":107,"c":35,"cv":30,"t":72},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":0,"weak":7,"keyonly":7,"none":58,"holdout":0}},{"pk":"6AD1BCD9-F17C-460A-A994-F9A89F11BC6E","name":"ChatAndDate - SMS - Mobile - Production - Key 14","acct":"Bumble","last":"2026-12-05","nl":{"n":103,"c":23,"cv":22,"t":80},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":0,"weak":5,"keyonly":4,"none":71,"holdout":0}},{"pk":"42887D34-B283-4723-AD25-26299EB55AC9","name":"HornetX - Registration - Web - Production - Key 4","acct":"Hornet","last":"2026-12-14","nl":{"n":65,"c":22,"cv":22,"t":43},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":0,"weak":14,"keyonly":15,"none":14,"holdout":0}},{"pk":"0373782E-2C64-4F1F-8EAB-8D7FF1713967","name":"Getty Images - Sign In, Oauth, SSO, PWD Reset - Prod - Key 3","acct":"Getty Images","last":"2026-11-29","nl":{"n":44,"c":6,"cv":6,"t":38},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":3,"moderate":0,"weak":26,"keyonly":0,"none":9,"holdout":0}},{"pk":"36D668DB-3171-41C7-8B22-73013C62CD38","name":"ChatAndDate - SMS - Web - Production - Key 17","acct":"Bumble","last":"2026-12-05","nl":{"n":35,"c":10,"cv":8,"t":25},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":0,"weak":1,"keyonly":1,"none":23,"holdout":0}},{"pk":"A0DE7B75-1138-44F2-B132-ED188CEB66F3","name":"Databricks - Sign-Up - Production - Key 1","acct":"Databricks","last":"2026-12-14","nl":{"n":27,"c":21,"cv":21,"t":6},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":0,"weak":1,"keyonly":1,"none":4,"holdout":0}},{"pk":"73C53A42-FEEA-4097-8B08-F9F3E8B143CE","name":"Bumble - Social - Web - Production - Key 1","acct":"Bumble","last":"2026-12-05","nl":{"n":24,"c":4,"cv":4,"t":20},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":0,"weak":0,"keyonly":0,"none":20,"holdout":0}},{"pk":"E2B95E32-21FE-4E68-8BB0-0AB02AC2BCEC","name":"Arkose Command Center Login - Production Key 1","acct":"Arkose Command Center","last":"2026-12-12","nl":{"n":3,"c":0,"cv":0,"t":3},"l":{"n":11,"c":4,"cv":0,"t":7},"b":{"strong":3,"moderate":0,"weak":0,"keyonly":0,"none":0,"holdout":0}},{"pk":"BE959DA0-888F-474C-93DF-7CB6B7F4F2F4","name":"TVN - Register/PW Reset/Other - Prod - Key 28","acct":"Skydance","last":"2026-11-23","nl":{"n":11,"c":0,"cv":0,"t":11},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":0,"weak":11,"keyonly":0,"none":0,"holdout":0}},{"pk":"09CB1E22-0FB7-4AD8-957C-4F06CAFB3C7E","name":"WBD - FUSE/Konto - Login - Production - Key 3","acct":"Skydance","last":"2026-12-07","nl":{"n":9,"c":0,"cv":0,"t":9},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":0,"weak":1,"keyonly":8,"none":0,"holdout":0}},{"pk":"9E720074-0602-42DD-B539-FAEA47262462","name":"Airbnb - Account create - Production Key 3","acct":"Airbnb Inc.","last":"2026-12-03","nl":{"n":2,"c":0,"cv":0,"t":2},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":0,"weak":0,"keyonly":0,"none":2,"holdout":0}},{"pk":"FE296399-FDEA-2EA2-8CD5-50F6E3157ECA","name":"Discovery - GIP Login - Production - Key 1","acct":"Skydance","last":"2026-11-21","nl":{"n":2,"c":0,"cv":0,"t":2},"l":{"n":0,"c":0,"cv":0,"t":0},"b":{"strong":0,"moderate":0,"weak":2,"keyonly":0,"none":0,"holdout":0}}],"tts":[{"tt":"g-reputation-hosting","tier":"FP-prone","nr":5.925,"lr":31.152,"lift":0.2,"basis":"Figma+Payoneer","nh":46923},{"tt":"g-email-intel-ml-score-high-confidence","tier":"FP-prone","nr":21.107,"lr":6.009,"lift":3.5,"basis":"Figma+Payoneer","nh":23127},{"tt":"g-email-intel-ml-score-very-high-confidence","tier":"Strong","nr":12.9,"lr":2.416,"lift":5.3,"basis":"Figma+Payoneer","nh":13828},{"tt":"g-spoofing-webgl-dimensions","tier":"Moderate","nr":1.476,"lr":0.295,"lift":5.0,"basis":"Figma+Payoneer","nh":11663},{"tt":"g-email-patternvolume-lowrisk","tier":"FP-prone","nr":5.72,"lr":5.61,"lift":1.0,"basis":"Figma+Payoneer","nh":11302},{"tt":"g-email-disposable-domain","tier":"Strong","nr":13.986,"lr":0.435,"lift":32.1,"basis":"Figma+Payoneer","nh":11242},{"tt":"g-email-domainvolume-lowrisk","tier":"FP-prone","nr":4.164,"lr":4.783,"lift":0.9,"basis":"Figma+Payoneer","nh":10645},{"tt":"g-email-rule-char-repetition-transitions","tier":"Moderate","nr":6.693,"lr":1.625,"lift":4.1,"basis":"Figma+Payoneer","nh":10581},{"tt":"g-email-rule-excessive-digit-patterns-high-risk","tier":"Moderate","nr":8.111,"lr":2.947,"lift":2.8,"basis":"Figma+Payoneer","nh":7655},{"tt":"g-email-rule-velocity-low-risk-single-key","tier":"FP-prone","nr":6.763,"lr":3.186,"lift":2.1,"basis":"Figma+Payoneer","nh":5292},{"tt":"g-email-rule-automated-handle-pattern","tier":"FP-prone","nr":2.211,"lr":1.126,"lift":2.0,"basis":"Figma+Payoneer","nh":4836},{"tt":"g-spoofing-math-fingerprint-chrome-android-mismatch","tier":"Strong","nr":0.565,"lr":0.04,"lift":14.2,"basis":"Figma+Payoneer","nh":3979},{"tt":"g-email-intel-ml-score-critical-confidence","tier":"FP-prone","nr":2.74,"lr":4.504,"lift":0.6,"basis":"Figma+Payoneer","nh":3170},{"tt":"g-email-patternvolume-highrisk","tier":"FP-prone","nr":0.682,"lr":1.593,"lift":0.4,"basis":"Figma+Payoneer","nh":2837},{"tt":"g-email-rule-moderate-mixed-abnormal-handle-composition","tier":"Strong","nr":2.037,"lr":0.327,"lift":6.2,"basis":"Figma+Payoneer","nh":2654},{"tt":"g-dp-spoofing-browser-values","tier":"FP-prone","nr":0.188,"lr":0.112,"lift":1.7,"basis":"Figma+Payoneer","nh":2190},{"tt":"g-email-rule-velocity-high-risk-single-key","tier":"FP-prone","nr":2.74,"lr":1.485,"lift":1.8,"basis":"Figma+Payoneer","nh":2132},{"tt":"g-reputation-proxy","tier":"FP-prone","nr":0.231,"lr":0.467,"lift":0.5,"basis":"Figma+Payoneer","nh":1684},{"tt":"g-email-rule-suspicious-handle-length","tier":"FP-prone","nr":1.227,"lr":2.324,"lift":0.5,"basis":"Figma+Payoneer","nh":1660},{"tt":"g-di-dict-1-match-short-term-threshold-exceeded-1x","tier":"Moderate","nr":2.031,"lr":0.994,"lift":2.0,"basis":"Figma+Payoneer","nh":1608},{"tt":"g-bot-headless-navigator-webdriver-faked","tier":"Moderate","nr":0.342,"lr":0.086,"lift":4.0,"basis":"All keys","nh":1589},{"tt":"g-header-anomaly-accept-language-mismatch","tier":"FP-prone","nr":1.296,"lr":5.183,"lift":0.3,"basis":"Figma+Payoneer","nh":1563},{"tt":"g-email-handle-risky","tier":"FP-prone","nr":0.798,"lr":0.623,"lift":1.3,"basis":"Figma+Payoneer","nh":1408},{"tt":"g-email-domainvolume-highrisk","tier":"FP-prone","nr":0.482,"lr":2.2,"lift":0.2,"basis":"Figma+Payoneer","nh":1360},{"tt":"g-email-characters-repeated","tier":"FP-prone","nr":0.856,"lr":0.439,"lift":1.9,"basis":"Figma+Payoneer","nh":1264},{"tt":"g-di-dict-1-match-short-term-threshold-exceeded-5x","tier":"Moderate","nr":1.694,"lr":0.787,"lift":2.2,"basis":"Figma+Payoneer","nh":1208},{"tt":"g-ip-velocity-short-term-abuse-2x","tier":"Strong","nr":0.258,"lr":0.036,"lift":7.2,"basis":"All keys","nh":1201},{"tt":"g-di-high-risk-signature-exceeding-short-term-threshold","tier":"FP-prone","nr":0.8,"lr":0.607,"lift":1.3,"basis":"Figma+Payoneer","nh":1182},{"tt":"g-email-gibberish-handle-high-risk","tier":"FP-prone","nr":0.651,"lr":0.862,"lift":0.8,"basis":"Figma+Payoneer","nh":1127},{"tt":"g-ip-velocity-short-term-abuse","tier":"FP-prone","nr":0.202,"lr":0.2,"lift":1.0,"basis":"Figma+Payoneer","nh":1034},{"tt":"g-bot-headless-browser-vm","tier":"FP-prone","nr":1.406,"lr":7.906,"lift":0.2,"basis":"Figma+Payoneer","nh":1006},{"tt":"g-browser-automation-puppeteer","tier":"FP-prone","nr":0.932,"lr":0.866,"lift":1.1,"basis":"Figma+Payoneer","nh":898},{"tt":"g-header-anomaly-ua-length","tier":"Strong","nr":1.067,"lr":0.052,"lift":20.6,"basis":"Figma+Payoneer","nh":897},{"tt":"g-browser-objects-spoofing-chrome","tier":"Strong","nr":1.227,"lr":0.14,"lift":8.8,"basis":"Figma+Payoneer","nh":897},{"tt":"g-email-rule-is-subdomain","tier":"FP-prone","nr":0.623,"lr":4.324,"lift":0.1,"basis":"Figma+Payoneer","nh":877},{"tt":"g-email-rule-email-rule-mixed-alphanumeric-special-pattern","tier":"FP-prone","nr":0.455,"lr":0.391,"lift":1.2,"basis":"Figma+Payoneer","nh":870},{"tt":"g-browser-spoofing-brave","tier":"Moderate","nr":0.186,"lr":0.047,"lift":4.0,"basis":"All keys","nh":867},{"tt":"g-di-dict-1-match-short-term-threshold-exceeded-10x","tier":"Moderate","nr":1.029,"lr":0.272,"lift":3.8,"basis":"Figma+Payoneer","nh":732},{"tt":"g-email-rule-abnormal-handle-casing","tier":"Moderate","nr":0.974,"lr":0.279,"lift":3.5,"basis":"Figma+Payoneer","nh":701},{"tt":"g-spoofing-math-fingerprint-chrome-windows-mismatch","tier":"FP-prone","nr":0.239,"lr":0.16,"lift":1.5,"basis":"Figma+Payoneer","nh":697},{"tt":"g-email-recentdomain-mediumrisk","tier":"Strong","nr":0.706,"lr":0.032,"lift":22.1,"basis":"Figma+Payoneer","nh":660},{"tt":"g-ip-velocity-long-term-abuse-4x","tier":"Strong","nr":0.132,"lr":0.003,"lift":37.8,"basis":"All keys","nh":615},{"tt":"g-email-moderate-abnormal-handle-composition","tier":"FP-prone","nr":0.429,"lr":0.459,"lift":0.9,"basis":"Figma+Payoneer","nh":613},{"tt":"g-spoofing-math-fingerprint-ios-safari-mismatch","tier":"FP-prone","nr":0.13,"lr":0.093,"lift":1.4,"basis":"All keys","nh":606},{"tt":"g-mobile-sdk-adb-enabled","tier":"Strong","nr":0.129,"lr":0.0,"lift":null,"basis":"All keys","nh":599},{"tt":"g-spoofing-webgl-ios-desktop-gpu","tier":"Strong","nr":0.128,"lr":0.021,"lift":6.2,"basis":"All keys","nh":594},{"tt":"g-di-high-risk-signature-exceeding-long-term-threshold","tier":"FP-prone","nr":0.801,"lr":0.403,"lift":2.0,"basis":"Figma+Payoneer","nh":570},{"tt":"g-reputation-bad-isp","tier":"Moderate","nr":0.121,"lr":0.032,"lift":3.8,"basis":"All keys","nh":564},{"tt":"g-ip-velocity-long-term-abuse-2x","tier":"Strong","nr":0.117,"lr":0.021,"lift":5.7,"basis":"All keys","nh":542},{"tt":"g-di-high-risk-signature-exceeding-4x-short-term-threshold","tier":"Moderate","nr":0.205,"lr":0.084,"lift":2.4,"basis":"Figma+Payoneer","nh":523},{"tt":"g-mobile-sdk-ios-device-spoofing","tier":"Strong","nr":0.111,"lr":0.0,"lift":null,"basis":"All keys","nh":517},{"tt":"g-email-recentdomain-highrisk","tier":"FP-prone","nr":0.343,"lr":0.327,"lift":1.0,"basis":"Figma+Payoneer","nh":505},{"tt":"g-email-extreme-abnormal-handle-composition","tier":"FP-prone","nr":0.34,"lr":0.395,"lift":0.9,"basis":"Figma+Payoneer","nh":504},{"tt":"g-bot-headless-browser","tier":"Moderate","nr":0.106,"lr":0.035,"lift":3.0,"basis":"All keys","nh":495},{"tt":"g-bot-headless-selenium","tier":"Moderate","nr":0.106,"lr":0.035,"lift":3.0,"basis":"All keys","nh":491},{"tt":"g-ip-connection-type-velocity-short-term-abuse-wifi","tier":"FP-prone","nr":0.202,"lr":0.132,"lift":1.5,"basis":"Figma+Payoneer","nh":484},{"tt":"g-ip-velocity-long-term-abuse","tier":"FP-prone","nr":0.097,"lr":0.268,"lift":0.4,"basis":"All keys","nh":453},{"tt":"g-bot-invalid-user-agent-format","tier":"Strong","nr":0.095,"lr":0.002,"lift":48.8,"basis":"All keys","nh":441},{"tt":"g-dp-spoofing-fp-hash-and-fp-missing","tier":"Strong","nr":0.082,"lr":0.008,"lift":10.0,"basis":"All keys","nh":380},{"tt":"g-email-gibberish-handle-medium-risk-global","tier":"Moderate","nr":0.308,"lr":0.1,"lift":3.1,"basis":"Figma+Payoneer","nh":380},{"tt":"g-email-velocity-lowrisk","tier":"Strong","nr":0.485,"lr":0.092,"lift":5.3,"basis":"Figma+Payoneer","nh":377},{"tt":"g-bot-headless-browser-baseline-pressure-increase","tier":"Strong","nr":0.077,"lr":0.002,"lift":49.8,"basis":"All keys","nh":360},{"tt":"g-bot-headless-selenium-baseline-pressure-increase","tier":"Strong","nr":0.077,"lr":0.002,"lift":49.7,"basis":"All keys","nh":359},{"tt":"g-reputation-tor","tier":"Strong","nr":0.075,"lr":0.008,"lift":9.7,"basis":"All keys","nh":350},{"tt":"g-browser-automation-swiftshader","tier":"Moderate","nr":0.159,"lr":0.068,"lift":2.3,"basis":"Figma+Payoneer","nh":350},{"tt":"g-dp-firefox-browser-webkit","tier":"Strong","nr":0.072,"lr":0.002,"lift":46.7,"basis":"All keys","nh":337},{"tt":"g-di-bad-signature-list-match","tier":"FP-prone","nr":0.332,"lr":0.511,"lift":0.6,"basis":"Figma+Payoneer","nh":336},{"tt":"g-os-impersonation-appleos","tier":"FP-prone","nr":0.072,"lr":0.097,"lift":0.7,"basis":"All keys","nh":334},{"tt":"g-fp-encryption-failed-v2-symmetric-key","tier":"Strong","nr":0.07,"lr":0.0,"lift":null,"basis":"All keys","nh":325},{"tt":"g-dp-spoofing-user-agent","tier":"FP-prone","nr":0.065,"lr":0.05,"lift":1.3,"basis":"All keys","nh":304},{"tt":"g-timezone-anomaly-vn","tier":"Moderate","nr":0.063,"lr":0.02,"lift":3.1,"basis":"All keys","nh":291},{"tt":"g-email-rule-dot-insertion-low","tier":"Strong","nr":0.254,"lr":0.044,"lift":5.8,"basis":"Figma+Payoneer","nh":289},{"tt":"g-di-medium-risk-signature-exceeding-short-term-threshold","tier":"Strong","nr":0.057,"lr":0.0,"lift":null,"basis":"All keys","nh":265},{"tt":"g-email-recentdomain-lowrisk","tier":"Moderate","nr":0.308,"lr":0.076,"lift":4.1,"basis":"Figma+Payoneer","nh":261},{"tt":"g-browser-spoofing-firefox","tier":"Strong","nr":0.054,"lr":0.0,"lift":140.1,"basis":"All keys","nh":253},{"tt":"g-dp-invalid-resolution","tier":"Strong","nr":0.05,"lr":0.0,"lift":null,"basis":"All keys","nh":231},{"tt":"g-browser-automation-playwright","tier":"FP-prone","nr":0.049,"lr":0.186,"lift":0.3,"basis":"All keys","nh":230},{"tt":"g-page-level-biometrics-mouse-exact-replay","tier":"FP-prone","nr":0.242,"lr":0.523,"lift":0.5,"basis":"Figma+Payoneer","nh":216},{"tt":"g-spoofing-android-emulator-webgl","tier":"Strong","nr":0.045,"lr":0.002,"lift":19.5,"basis":"All keys","nh":211},{"tt":"g-dp-spoofing-webgl-ios-mismatch","tier":"Strong","nr":0.045,"lr":0.007,"lift":6.8,"basis":"All keys","nh":210},{"tt":"g-ip-connection-type-velocity-short-term-abuse-wifi-15x","tier":"Strong","nr":0.044,"lr":0.001,"lift":56.2,"basis":"All keys","nh":203},{"tt":"g-ai-muse-agent","tier":"Moderate","nr":0.181,"lr":0.044,"lift":4.1,"basis":"Figma+Payoneer","nh":200},{"tt":"g-email-rule-long-subaddress","tier":"Strong","nr":0.042,"lr":0.004,"lift":9.8,"basis":"All keys","nh":194},{"tt":"g-fingerprint-age-over-1-day-old","tier":"Moderate","nr":0.04,"lr":0.015,"lift":2.7,"basis":"All keys","nh":187},{"tt":"g-email-domain-invalid","tier":"Strong","nr":0.04,"lr":0.008,"lift":5.1,"basis":"All keys","nh":186},{"tt":"g-ip-velocity-short-term-abuse-4x","tier":"Moderate","nr":0.032,"lr":0.008,"lift":4.1,"basis":"All keys","nh":148},{"tt":"g-browser-api-check-hash-chrome-windows-mismatch","tier":"Moderate","nr":0.029,"lr":0.009,"lift":3.2,"basis":"All keys","nh":137},{"tt":"g-ip-connection-type-velocity-short-term-abuse-mobile","tier":"Strong","nr":0.029,"lr":0.004,"lift":7.4,"basis":"All keys","nh":133},{"tt":"g-mobile-sdk-virtualised-device","tier":"Strong","nr":0.026,"lr":0.0,"lift":null,"basis":"All keys","nh":120},{"tt":"g-ip-connection-type-velocity-short-term-abuse-wired","tier":"Strong","nr":0.025,"lr":0.0,"lift":null,"basis":"All keys","nh":118},{"tt":"g-mobile-sdk-automated-ui","tier":"Strong","nr":0.022,"lr":0.0,"lift":null,"basis":"All keys","nh":104},{"tt":"g-spoofing-stealth-gpu-non-mac","tier":"Strong","nr":0.022,"lr":0.002,"lift":11.1,"basis":"All keys","nh":100},{"tt":"g-mobile-sdk-adb-unheld-device","tier":"Strong","nr":0.02,"lr":0.0,"lift":null,"basis":"All keys","nh":94},{"tt":"g-ai-grok-bot-agent","tier":"FP-prone","nr":0.02,"lr":0.157,"lift":0.1,"basis":"All keys","nh":93},{"tt":"g-timezone-anomaly-ru","tier":"Strong","nr":0.019,"lr":0.0,"lift":null,"basis":"All keys","nh":89},{"tt":"g-os-impersonation-win","tier":"FP-prone","nr":0.019,"lr":0.033,"lift":0.6,"basis":"All keys","nh":87},{"tt":"g-mobile-sdk-android-x86-runtime","tier":"Strong","nr":0.019,"lr":0.0,"lift":null,"basis":"All keys","nh":87},{"tt":"g-page-level-biometrics-touch-exact-replay","tier":"FP-prone","nr":0.013,"lr":1.955,"lift":0.0,"basis":"All keys","nh":60}]};
 const asOf=new Date(2026,11,15);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>n.toLocaleString('en-US');
+const fmt=n=>Number(n).toLocaleString('en-US');
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+const $=id=>document.getElementById(id);
 const age=d=>{const [y,m,dd]=d.split('-').map(Number);return Math.round((asOf-new Date(y,m-1,dd))/864e5)};
-const cls=a=>a<=2?'ok':a<=7?'lag':'old';
 const short=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
-const tot=D.reduce((s,r)=>s+r.tot,0),bad=D.reduce((s,r)=>s+r.bad,0);
-const stale=D.filter(r=>age(r.last)>=8);
-document.getElementById('figs').innerHTML=[
- [fmt(tot),'labelled sessions, 30 days'],
- [D.length,'production keys with truthdata'],
- [Math.round(bad/tot*100)+'%','of labels are Nonlegit'],
- [stale.length+' keys','no labels in the last 8 days','hot']
-].map(f=>`<div class="${f[2]||''}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
-const sel=document.getElementById('acct');
-[...new Set(D.map(r=>r.acct))].sort().forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;sel.appendChild(o)});
-let all=false;
-const draw=()=>{
- let rs=D.filter(r=>!sel.value||r.acct===sel.value);
- if(!all&&!sel.value) rs=rs.slice(0,15);
- const max=Math.max(...rs.map(r=>r.tot));
- document.getElementById('rows').innerHTML=rs.map(r=>{const a=age(r.last);return `<div class="row">
- <div class="nm">${esc(r.name)}<small>${esc(r.acct)}</small></div>
- <div class="b"><div class="bar"><i style="width:${r.bad/max*100}%;background:var(--red)"></i><i style="width:${r.good/max*100}%;background:var(--blue)"></i></div>
- <div class="val">${fmt(r.tot)} · ${fmt(r.bad)} Nonlegit · ${fmt(r.good)} Legit</div></div>
- <div class="fr ${cls(a)}">${short(r.last)}<br>${a}d ago</div></div>`}).join('');
-};
-const b15=document.getElementById('b15'),ball=document.getElementById('ball');
-b15.onclick=()=>{all=false;b15.setAttribute('aria-pressed','true');ball.setAttribute('aria-pressed','false');draw()};
-ball.onclick=()=>{all=true;ball.setAttribute('aria-pressed','true');b15.setAttribute('aria-pressed','false');draw()};
-sel.onchange=draw;
-document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('sql').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked: select the text'}};
-draw();
+const sum=(f)=>R.reduce((s,r)=>s+f(r),0);
+const NL=sum(r=>r.nl.n),L=sum(r=>r.l.n),NT=sum(r=>r.nl.t),NC=sum(r=>r.nl.c),NCV=sum(r=>r.nl.cv);
+const BK=[['strong','Strong global telltale','var(--red)','Fired, but no pressure on this key'],['moderate','Moderate global telltale','var(--orange)','Fires 2–5× more on fraud'],['weak','Other global telltales only','var(--blue)','FP-prone or too rare to grade'],['keyonly','Key telltales only','var(--grey)','No global telltale fired'],['none','Nothing fired','var(--none)','No detection signal at all'],['holdout','Payoneer holdout','var(--green)','Deliberately left transparent']];
+const BT={};BK.forEach(([k])=>BT[k]=sum(r=>r.b[k]));
+$('figs').innerHTML=[
+ [fmt(NL+L),'labelled sessions on 39 keys'],
+ [pct(NT,NL),fmt(NT)+' fraud sessions transparent','hot'],
+ [pct(BT.none,NT),'of those fired no telltale'],
+ [pct(BT.strong,NT),'fired a strong global telltale'],
+ [pct(NCV,NC),'of challenged fraud still verified']
+].map(f=>`<div class="${f[2]||''}"><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join('');
+const toggle=(a,b,fn)=>{let all=false;const set=v=>{all=v;a.setAttribute('aria-pressed',String(!v));b.setAttribute('aria-pressed',String(v));fn(all)};a.onclick=()=>set(false);b.onclick=()=>set(true);fn(false)};
+const seg=(parts,max)=>parts.map(([v,c,t])=>v?`<i style="width:${v/max*100}%;background:${c}" title="${esc(t)}: ${fmt(v)}"></i>`:'').join('');
+const nm=r=>`<div class="nm">${esc(r.name)}<small>${esc(r.acct)}</small></div>`;
+// funnel
+const FR=[...R].sort((a,b)=>b.nl.t-a.nl.t||b.nl.n-a.nl.n||b.l.n-a.l.n);
+toggle($('f15'),$('fall'),all=>{
+ const rs=all?FR:FR.slice(0,15);
+ const mx=Math.max(...rs.map(r=>Math.max(r.nl.n,r.l.n)));
+ $('frows').innerHTML=rs.map(r=>`<div class="row">${nm(r)}
+ <div><span class="mlab">Labelled Nonlegit</span>${r.nl.n?`<div class="bar">${seg([[r.nl.c,'var(--green)','Challenged'],[r.nl.t,'var(--red)','Transparent']],mx)}</div>
+ <div class="val"><b>${pct(r.nl.t,r.nl.n)} transparent</b> · ${fmt(r.nl.t)} of ${fmt(r.nl.n)}${r.nl.c?` · ${pct(r.nl.cv,r.nl.c)} of challenged verified`:''}</div>`:'<div class="val">No Nonlegit labels</div>'}</div>
+ <div><span class="mlab">Labelled Legit</span>${r.l.n?`<div class="bar">${seg([[r.l.c,'var(--orange)','Challenged'],[r.l.t,'var(--blue)','Transparent']],mx)}</div>
+ <div class="val"><b>${pct(r.l.c,r.l.n)} challenged</b> · ${fmt(r.l.c)} of ${fmt(r.l.n)}</div>`:'<div class="val">No Legit labels</div>'}</div></div>`).join('');
+});
+// gap
+$('allbar').innerHTML=seg(BK.map(([k,l,c])=>[BT[k],c,l]),NT);
+$('allbar').setAttribute('aria-label','Transparent fraud sessions by strongest signal: '+BK.map(([k,l])=>l+' '+fmt(BT[k])).join(', '));
+$('leg').innerHTML=BK.map(([k,l,c,d])=>`<div><span class="n">${fmt(BT[k])}</span> <span>(${pct(BT[k],NT)})</span><b><i class="sw" style="background:${c}"></i>${esc(l)}</b>${esc(d)}</div>`).join('');
+const GR=R.filter(r=>r.nl.t>0).sort((a,b)=>b.nl.t-a.nl.t);
+toggle($('g12'),$('gall'),all=>{
+ const rs=all?GR:GR.slice(0,12);
+ $('grows').innerHTML=rs.map(r=>{const t=r.nl.t;const top=BK.filter(([k])=>r.b[k]).map(([k,l])=>`${l.toLowerCase()} ${pct(r.b[k],t)}`).slice(0,3).join(' · ');
+ return `<div class="row g2">${nm(r)}<div><div class="bar">${seg(BK.map(([k,l,c])=>[r.b[k],c,l]),t)}</div>
+ <div class="val"><b>${fmt(t)}</b> transparent fraud · ${esc(top)}</div></div></div>`}).join('');
+});
+// tt table
+let tier='',tall=false;
+const drawT=()=>{const rs=TT.filter(t=>!tier||t.tier===tier).sort((a,b)=>b.nh-a.nh);const show=tall?rs:rs.slice(0,20);
+ $('tbody').innerHTML=show.map(t=>`<tr><td><code>${esc(t.tt)}</code></td><td><span class="tier ${esc(t.tier)}">${esc(t.tier)}</span></td><td class="r">${fmt(t.nh)}</td><td class="r">${t.nr.toFixed(1)}%</td><td class="r">${t.lr.toFixed(1)}%</td><td class="r">${t.lr===0?'∞':t.lift.toFixed(1)+'×'}</td><td>${esc(t.basis)}</td></tr>`).join('');
+ $('tmore').hidden=rs.length<=20;$('tmore').textContent=tall?'Show top 20':`Show all ${rs.length}`;};
+$('tf').querySelectorAll('button').forEach(b=>b.onclick=()=>{tier=b.dataset.t;$('tf').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));drawT()});
+$('tmore').onclick=()=>{tall=!tall;drawT()};drawT();
+// volume
+const VR=[...R].sort((a,b)=>(b.nl.n+b.l.n)-(a.nl.n+a.l.n));
+const sel=$('acct');[...new Set(R.map(r=>r.acct))].sort().forEach(a=>{const o=document.createElement('option');o.value=a;o.textContent=a;sel.appendChild(o)});
+let vall=false;
+const drawV=()=>{let rs=VR.filter(r=>!sel.value||r.acct===sel.value);if(!vall&&!sel.value)rs=rs.slice(0,15);
+ const mx=Math.max(...rs.map(r=>r.nl.n+r.l.n));
+ $('vrows').innerHTML=rs.map(r=>{const a=age(r.last);return `<div class="row g3">${nm(r)}
+ <div class="b"><div class="bar">${seg([[r.nl.n,'var(--red)','Nonlegit'],[r.l.n,'var(--blue)','Legit']],mx)}</div>
+ <div class="val">${fmt(r.nl.n+r.l.n)} · ${fmt(r.nl.n)} Nonlegit · ${fmt(r.l.n)} Legit</div></div>
+ <div class="fr ${a<=2?'ok':a<=7?'lag':'old'}">${short(r.last)}<br>${a}d ago</div></div>`}).join('')};
+$('v15').onclick=()=>{vall=false;$('v15').setAttribute('aria-pressed','true');$('vall').setAttribute('aria-pressed','false');drawV()};
+$('vall').onclick=()=>{vall=true;$('vall').setAttribute('aria-pressed','true');$('v15').setAttribute('aria-pressed','false');drawV()};
+sel.onchange=drawV;drawV();
+$('cp').onclick=async e=>{try{await navigator.clipboard.writeText($('sql').textContent);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked: select the text'}};
 }
 </script>
 </body></html>
