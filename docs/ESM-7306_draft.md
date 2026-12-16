@@ -27,9 +27,167 @@ euploading.com, costcrown.com, kosave.com, knyda.com, woodkeys.com, 5ivedom.com,
 ### Domain denied (1)
 mailinator.com (also disposable and malicious MX IP)
 
-### Domain risk score: proximity to known bad domains, malware, phishing
-- **High (70+):** gmeil.com, iclud.com, gmaol.com, gmaiil.com, gmaail.com, jmail.com, gmil.com, iclound.com, iclond.com, dropmail.me, digdig.org, instaddr.ch, mail.grokbot.com, gmail.co.com, hotml.com, live.cm, gmaio.com (phishing 27), boxfi.uk / kywa.uk / adadad.uk (malware), the `.uk` temp-mail set (91), most NNgmail.com (100)
-- **Medium (40-69):** euploading.com (53), costcrown/kosave/knyda/woodkeys/5ivedom/mirafone (54), gmail10p.com (50, phishing 13), agmail.com (51), icloud.cm (48), icloued.com (53), fldubai.com (53), getnada.com (53), 123gmail.com (57), 150/2011/317gmail.com (46)
+### Domain risk score: proximity, malware, phishing, spam (every domain, nothing dropped)
+Scores are 0-100 and come from production `EMAIL__DOMAIN_RISK_SCORE_COMPONENTS` over the last 7 days. Proximity is how close the domain is to known bad domains; 100 means 100% close. Bands use the proposed thresholds: **High** 70+, **Medium** 40-69, **Low** under 40.
+
+**Summary (136 domains)**
+- **High (70+): 35 domains.** Almost all are proximity-driven: 30 at proximity 91-100 with no malware or phishing score.
+- **Medium (40-69): 17 domains.** All are proximity 46-57.
+- **Low (<40): 14 domains.** These include temp-mail that only the disposable or MX IP rules catch: mailinator.com (13), guerrillamailblock.com (19), fusioninbox.com (38), necub.com (20), sudomail.com (15) and passinbox.com (0).
+- **No production score (n/s): 70 domains.** They weren't in production Email Intel traffic in the last 7 days. Most are ssmo restaurant domains and rare dxweb domains.
+
+**Domains with a malware, phishing or spam score (5)**
+- kywa.uk: malware 72, phishing 40, spam 11, proximity 91
+- gmaio.com: malware 16, phishing 27, spam 1, proximity 100
+- gmail10p.com: malware 3, phishing 13, spam 46, proximity 50
+- boxfi.uk: malware 6, phishing 6, spam 5, proximity 91
+- adadad.uk: malware 5, phishing 3, spam 2, proximity 91
+- necub.com (malware 12, phishing 7, spam 1) also has these scores, but it is in the Low band at 20 overall.
+
+None of these flags fire on their own today. Proximity, malware and phishing only feed the overall score, which is checked by `high_risk_domain` (90+) and `med_risk_domain` (75-89). Both of those rules also need a volume spike.
+
+**Anomaly:** gmaail.com has proximity 16 but an overall score of 100.
+
+**Full table** (sorted by sign-ups; n/s = not seen in production in the last 7 days)
+
+| Domain | Total | mx_portal | ssmo | dxweb | Proximity | Malware | Phishing | Spam | Risk score | Band (40/70) | Age (days) | MX valid | MX IP malicious |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| euploading.com | 190 | 71 | 58 | 61 | 53 | 0 | 0 | 0 | 53 | Medium | 7479 | Yes | Yes |
+| instmail.uk | 54 | 0 | 0 | 54 | 91 | 0 | 0 | 0 | 91 | High | 1371 | Yes |  |
+| boxfi.uk | 39 | 0 | 0 | 39 | 91 | 6 | 6 | 5 | 91 | High | 765 | Yes |  |
+| gimail.com | 29 | 0 | 0 | 29 | 15 | 0 | 0 | 0 | 15 | Low | 8400 | No |  |
+| gamil.com | 26 | 0 | 4 | 22 | 8 | 0 | 0 | 0 | 8 | Low | 10397 | Yes |  |
+| instaddr.ch | 21 | 0 | 0 | 21 | 100 | 0 | 0 | 0 | 100 | High | - | Yes |  |
+| gmeil.com | 16 | 0 | 0 | 16 | 100 | 0 | 0 | 0 | 100 | High | 4210 | Yes |  |
+| iclud.com | 15 | 0 | 0 | 15 | 100 | 0 | 0 | 0 | 100 | High | 5697 | Yes |  |
+| guerrillamailblock.com | 13 | 7 | 0 | 6 | 19 | 0 | 0 | 0 | 19 | Low | 6498 | Yes | Yes |
+| gnail.com | 10 | 0 | 0 | 10 | 11 | 0 | 0 | 0 | 11 | Low | 8435 | Yes |  |
+| iclod.com | 10 | 0 | 0 | 10 | 19 | 0 | 0 | 0 | 19 | Low | 8116 | Yes |  |
+| send4.uk | 8 | 0 | 0 | 8 | 91 | 0 | 0 | 0 | 91 | High | 1064 | Yes |  |
+| gmail10p.com | 6 | 0 | 0 | 6 | 50 | 3 | 13 | 46 | 50 | Medium | 1510 | Yes |  |
+| perumaxnet.com | 6 | 0 | 0 | 6 | n/s | n/s | n/s | n/s | n/s | n/s | 54 | n/s |  |
+| hotmai.com | 5 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | Low | 10609 | Yes |  |
+| embarqmail.com | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | Low | 7540 | Yes |  |
+| knyda.com | 4 | 0 | 0 | 4 | 54 | 0 | 0 | 0 | 54 | Medium | 3044 | Yes | Yes |
+| mail.euploading.com | 4 | 0 | 0 | 4 | n/s | n/s | n/s | n/s | n/s | n/s | 7479 | n/s |  |
+| gmail.com.com | 3 | 0 | 0 | 3 | 15 | 0 | 0 | 0 | 15 | Low | 11571 | Yes |  |
+| gmil.com | 3 | 0 | 0 | 3 | 100 | 0 | 0 | 0 | 100 | High | 9939 | Yes |  |
+| jmail.com | 3 | 0 | 0 | 3 | 100 | 0 | 0 | 0 | 100 | High | 11154 | Yes |  |
+| urbantreat.org | 3 | 0 | 3 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 422 | n/s |  |
+| 5ivedom.com | 2 | 0 | 1 | 1 | 54 | 0 | 0 | 0 | 54 | Medium | 8143 | Yes | Yes |
+| agmail.com | 2 | 0 | 0 | 2 | 51 | 0 | 0 | 0 | 51 | Medium | 9386 | Yes |  |
+| digdig.org | 2 | 0 | 2 | 0 | 100 | 0 | 0 | 0 | 100 | High | 2182 | Yes |  |
+| fldubai.com | 2 | 0 | 2 | 0 | 53 | 0 | 0 | 0 | 53 | Medium | 6748 | Yes | Yes |
+| gmail.co.com | 2 | 0 | 0 | 2 | 100 | 0 | 0 | 0 | 100 | High | 4183 | No |  |
+| gmaio.com | 2 | 0 | 0 | 2 | 100 | 16 | 27 | 1 | 100 | High | 8294 | Yes |  |
+| gmaol.com | 2 | 0 | 0 | 2 | 100 | 0 | 0 | 0 | 100 | High | 8294 | Yes |  |
+| instaddr.uk | 2 | 0 | 0 | 2 | 91 | 0 | 0 | 0 | 91 | High | 1674 | Yes |  |
+| mail.grokbot.com | 2 | 0 | 0 | 2 | 100 | 0 | 0 | 0 | 100 | High | 2579 | No |  |
+| mirafone.com | 2 | 0 | 0 | 2 | 54 | 0 | 0 | 0 | 54 | Medium | 6321 | Yes | Yes |
+| passinbox.com | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | Low | 1404 | Yes |  |
+| 101gmail.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 3534 | n/s |  |
+| 123gmail.com | 1 | 0 | 0 | 1 | 57 | 0 | 0 | 0 | 57 | Medium | 4436 | Yes |  |
+| 150gmail.com | 1 | 0 | 0 | 1 | 46 | 0 | 0 | 0 | 46 | Medium | 3367 | Yes |  |
+| 1990gmail.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 3368 | n/s |  |
+| 2003gmail.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 3353 | Yes |  |
+| 2011gmail.com | 1 | 0 | 0 | 1 | 46 | 0 | 0 | 0 | 46 | Medium | 3534 | Yes |  |
+| 223gmail.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 3367 | n/s |  |
+| 23gmail.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 4699 | Yes |  |
+| 25icloud.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 303 | n/s |  |
+| 317gmail.com | 1 | 0 | 0 | 1 | 46 | 0 | 0 | 0 | 46 | Medium | 3466 | Yes | Yes |
+| 363gmail.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 3232 | n/s |  |
+| 371gmail.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 313 | n/s |  |
+| 64gmail.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 3589 | Yes |  |
+| 67gmail.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 3589 | Yes |  |
+| 68gmail.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 3592 | Yes |  |
+| 6gamil.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 700 | n/s |  |
+| 78gmail.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 3603 | Yes |  |
+| 80gmail.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 3597 | Yes |  |
+| 81gmail.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 3597 | Yes |  |
+| 93gmail.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 3592 | Yes |  |
+| 94gmail.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 3589 | n/s |  |
+| aapexart.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 38 | n/s |  |
+| adadad.uk | 1 | 0 | 0 | 1 | 91 | 5 | 3 | 2 | 91 | High | 577 | Yes |  |
+| airsmtp.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 1757 | n/s |  |
+| arepastina.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 6 | n/s |  |
+| aristonbrunch.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 54 | n/s |  |
+| bamboxedandloaded.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 33 | n/s |  |
+| bangban.uk | 1 | 0 | 0 | 1 | 91 | 0 | 0 | 0 | 91 | High | 1213 | Yes |  |
+| bickfordfoods.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 29 | n/s |  |
+| bionicossofia.casa | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 6 | n/s |  |
+| bishkekshawerma.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 13 | n/s |  |
+| biteandgo.net | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 691 | n/s |  |
+| breakfastfoundry.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 8 | n/s |  |
+| brightsidecafepgh.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 13 | n/s |  |
+| brotherscargovanlogistics.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 2 | n/s |  |
+| californiachickenandgyro.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 39 | n/s |  |
+| caribbeanroses.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 49 | n/s |  |
+| chearg.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 48 | n/s |  |
+| coltfinancial.net | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 47 | n/s |  |
+| costcrown.com | 1 | 0 | 0 | 1 | 54 | 0 | 0 | 0 | 54 | Medium | 1942 | Yes | Yes |
+| dencoffeemn.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 41 | n/s |  |
+| donalolacompany.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 49 | n/s |  |
+| driverhteam.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 143 | n/s |  |
+| dropmail.me | 1 | 1 | 0 | 0 | 100 | 0 | 0 | 0 | 100 | High | 4969 | Yes | Yes |
+| eatferro.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 12 | n/s |  |
+| eliatw.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 9 | n/s |  |
+| ellyslapatrona.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 11 | n/s |  |
+| enssupplycompany.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 47 | n/s |  |
+| fireandfry.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 55 | n/s |  |
+| firstfruitscafe.org | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 104 | n/s |  |
+| fusioninbox.com | 1 | 0 | 0 | 1 | 38 | 0 | 0 | 0 | 38 | Low | 919 | Yes |  |
+| garciastaqueriagilroy.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 7 | n/s |  |
+| getnada.com | 1 | 1 | 0 | 0 | 53 | 0 | 0 | 0 | 53 | Medium | 3669 | Yes | Yes |
+| gilmail.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 7502 | n/s |  |
+| gimaill.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 3470 | n/s |  |
+| gmaail.com | 1 | 0 | 0 | 1 | 16 | 0 | 0 | 0 | 100 | High | 8295 | Yes |  |
+| gmaiil.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 8295 | Yes |  |
+| hotml.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 10579 | Yes |  |
+| hunnyspizza.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 36 | n/s |  |
+| iclond.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 5486 | Yes |  |
+| icloud.cm | 1 | 0 | 0 | 1 | 48 | 0 | 0 | 0 | 48 | Medium | 3518 | No |  |
+| icloued.com | 1 | 0 | 0 | 1 | 53 | 0 | 0 | 0 | 53 | Medium | 5710 | Yes |  |
+| iclound.com | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 5426 | Yes |  |
+| ilritrovo.com.au | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | - | n/s |  |
+| islandcornergrill.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 36 | n/s |  |
+| iteropmail.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 286 | n/s |  |
+| kalyecantina.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 34 | n/s |  |
+| kevajuicelhc.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 43 | n/s |  |
+| kosave.com | 1 | 0 | 0 | 1 | 54 | 0 | 0 | 0 | 54 | Medium | 1948 | Yes | Yes |
+| kywa.uk | 1 | 0 | 0 | 1 | 91 | 72 | 40 | 11 | 91 | High | 210 | Yes |  |
+| lhatc.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 503 | n/s |  |
+| live.cm | 1 | 0 | 0 | 1 | 100 | 0 | 0 | 0 | 100 | High | 3024 | Yes |  |
+| lolosgyrokitchenandmore.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 10 | n/s |  |
+| lordofthewings.restaurant | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 28 | n/s |  |
+| mail4.uk | 1 | 0 | 0 | 1 | 91 | 0 | 0 | 0 | 91 | High | 943 | Yes |  |
+| mailinator.com | 1 | 1 | 0 | 0 | 13 | 0 | 0 | 0 | 13 | Low | 8568 | Yes | Yes |
+| market2789.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 14 | n/s |  |
+| mightymenweb.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 15 | n/s |  |
+| mynichegate.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 59 | n/s |  |
+| necub.com | 1 | 0 | 0 | 1 | 20 | 12 | 7 | 1 | 20 | Low | 516 | Yes |  |
+| nemomo.org | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 457 | n/s |  |
+| panchitoslemoore.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 28 | n/s |  |
+| pasturekitchen.co | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 500 | n/s |  |
+| phocafe.ca | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 5 | n/s |  |
+| pizzadouglass.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 2 | n/s |  |
+| priscillasvegancookies.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 7 | n/s |  |
+| robbdoyle.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 95 | n/s |  |
+| savatv.com | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 154 | n/s |  |
+| sayfanicoppell.com | 1 | 1 | 0 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 354 | n/s |  |
+| sendapp.uk | 1 | 0 | 1 | 0 | 91 | 0 | 0 | 0 | 91 | High | 1187 | Yes |  |
+| shorelinehp.net | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 49 | n/s |  |
+| sudomail.com | 1 | 0 | 1 | 0 | 15 | 0 | 0 | 0 | 15 | Low | 4833 | Yes |  |
+| sweetandsqueezedsisters.org | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 44 | n/s |  |
+| theartisanspantryfamily.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 24 | n/s |  |
+| thechaicornerkitchen.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 24 | n/s |  |
+| thegrazingdahlia.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 9 | n/s |  |
+| thelabsales.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 26 | n/s |  |
+| thelittlepizzashopofstaug.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 15 | n/s |  |
+| websend.net | 1 | 0 | 0 | 1 | n/s | n/s | n/s | n/s | n/s | n/s | 1582 | n/s |  |
+| wickeddovebeverages.com | 1 | 0 | 1 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 50 | n/s |  |
+| woodkeys.com | 1 | 0 | 0 | 1 | 54 | 0 | 0 | 0 | 54 | Medium | 6687 | Yes | Yes |
+| xoilachuoi.us | 1 | 1 | 0 | 0 | n/s | n/s | n/s | n/s | n/s | n/s | 16 | n/s |  |
+| yahoo.com.com | 1 | 0 | 0 | 1 | 13 | 0 | 0 | 0 | 13 | Low | 11571 | Yes |  |
 
 ### Recently registered domain (54 domains under 1 year old; 45 under 60 days)
 Domain age in days at sign-up is shown in brackets.
