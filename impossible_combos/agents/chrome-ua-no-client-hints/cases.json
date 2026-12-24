@@ -1,0 +1,6 @@
+[
+  {"name": "Dec 5 pattern: Chrome 159 without hints", "expect": true, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__header_order": "host:user-agent:accept:accept-language"}},
+  {"name": "real Chrome", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__header_order": "host:sec-ch-ua-platform:user-agent:sec-ch-ua:accept:accept-language"}},
+  {"name": "very old Chrome", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "80.0", "cdn__header_order": "host:user-agent:accept:accept-language"}},
+  {"name": "Edge on iPhone", "expect": false, "row": {"os": "iOS", "browser_name": "Microsoft Edge", "browser_version": "158.0", "cdn__header_order": "host:user-agent:accept:accept-language"}}
+]

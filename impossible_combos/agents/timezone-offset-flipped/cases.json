@@ -1,0 +1,7 @@
+[
+  {"name": "Sao Paulo reporting -180", "expect": true, "row": {"timezone": "america/sao_paulo", "fp_timezone_offset": -180, "ymdh": "2026/12/22/15"}},
+  {"name": "Sao Paulo reporting +180", "expect": false, "row": {"timezone": "america/sao_paulo", "fp_timezone_offset": 180, "ymdh": "2026/12/22/15"}},
+  {"name": "New York in summer", "expect": false, "row": {"timezone": "america/new_york", "fp_timezone_offset": 240, "ymdh": "2026/07/01/12"}},
+  {"name": "London in winter is zero", "expect": false, "row": {"timezone": "europe/london", "fp_timezone_offset": 0, "ymdh": "2026/12/22/15"}},
+  {"name": "unknown zone", "expect": false, "row": {"timezone": "mars/base", "fp_timezone_offset": 60, "ymdh": "2026/12/22/15"}}
+]

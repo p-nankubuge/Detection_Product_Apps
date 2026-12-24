@@ -1,0 +1,5 @@
+[
+  {"name": "Firefox sending Chrome hints", "expect": true, "row": {"os": "Windows", "browser_name": "Firefox", "cdn__header_order": "host:sec-ch-ua-platform:user-agent:sec-ch-ua:accept:accept-language"}},
+  {"name": "real Firefox", "expect": false, "row": {"os": "Windows", "browser_name": "Firefox", "cdn__header_order": "host:user-agent:accept:accept-language"}},
+  {"name": "real Chrome", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__header_order": "host:sec-ch-ua-platform:user-agent:sec-ch-ua:accept:accept-language"}}
+]

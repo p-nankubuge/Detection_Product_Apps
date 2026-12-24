@@ -1,0 +1,16 @@
+{
+  "summary": "Named time zone and UTC offset have opposite signs",
+  "status": "watch",
+  "when": [
+    {
+      "field": "tz_offset_flipped",
+      "op": "eq",
+      "value": true,
+      "why": "Browsers derive both from the same clock"
+    }
+  ],
+  "traps": [
+    "Real people in UTC+8 with a tool that renames the zone to Los Angeles look the same.",
+    "fp_timezone_offset is positive west of Greenwich."
+  ]
+}

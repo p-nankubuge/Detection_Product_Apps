@@ -1,0 +1,26 @@
+{
+  "summary": "Firefox or Safari sending sec-ch-ua, which only Chromium does",
+  "status": "candidate",
+  "when": [
+    {
+      "field": "browser",
+      "op": "in",
+      "value": [
+        "Firefox",
+        "Firefox Mobile",
+        "Safari",
+        "Mobile Safari"
+      ],
+      "why": "Claims Firefox or Safari"
+    },
+    {
+      "field": "header_order",
+      "op": "matches",
+      "value": "sec-ch-ua",
+      "why": "Chromium-only header present"
+    }
+  ],
+  "traps": [
+    "Chrome users with a user-agent switcher."
+  ]
+}

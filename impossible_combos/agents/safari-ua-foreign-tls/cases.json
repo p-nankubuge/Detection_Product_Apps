@@ -1,0 +1,4 @@
+[
+  {"name": "iPhone Safari with a Chrome handshake", "expect": true, "row": {"os": "iOS", "browser_name": "Mobile Safari", "cdn__ja4_hash": "t13d1517h2_8daaf6152771_937be626dbce"}},
+  {"name": "real iPhone Safari", "expect": false, "row": {"os": "iOS", "browser_name": "Mobile Safari", "cdn__ja4_hash": "q13d0311h3_55b375c5d22e_f2a83c8e78ae"}}
+]

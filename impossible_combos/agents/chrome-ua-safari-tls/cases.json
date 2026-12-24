@@ -1,0 +1,7 @@
+[
+  {"name": "Dec 5 pattern: Windows Chrome 159 on Safari TLS", "expect": true, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__ja4_hash": "t13d2013h1_a09f3c656075_7f0f34a4126d"}},
+  {"name": "real Windows Chrome", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__ja4_hash": "t13d1517h2_8daaf6152771_937be626dbce"}},
+  {"name": "Chrome on iPhone really uses Apple TLS", "expect": false, "row": {"os": "iOS", "browser_name": "Chrome Mobile iOS", "cdn__ja4_hash": "t13d2013h1_a09f3c656075_7f0f34a4126d"}},
+  {"name": "Mac Chrome goes to the watch agent", "expect": false, "row": {"os": "OS X", "browser_name": "Chrome", "cdn__ja4_hash": "t13d2013h1_a09f3c656075_7f0f34a4126d"}},
+  {"name": "JA4 missing", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0"}}
+]

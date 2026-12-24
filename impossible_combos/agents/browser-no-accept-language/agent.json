@@ -1,0 +1,30 @@
+{
+  "summary": "A mainstream browser that sends no Accept-Language header",
+  "status": "watch",
+  "when": [
+    {
+      "field": "family",
+      "op": "in",
+      "value": [
+        "chromium",
+        "gecko",
+        "webkit"
+      ],
+      "why": "Claims a mainstream browser"
+    },
+    {
+      "field": "header_order",
+      "op": "not_empty",
+      "why": "Headers were captured"
+    },
+    {
+      "field": "accept_language",
+      "op": "empty",
+      "why": "Every mainstream browser sends this header"
+    }
+  ],
+  "traps": [
+    "About 0.2% of passed traffic on other keys looks like this, so it is watch only. Do not use it alone.",
+    "Server-side integrations and privacy proxies can drop the header."
+  ]
+}

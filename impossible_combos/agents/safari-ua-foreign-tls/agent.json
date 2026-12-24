@@ -1,0 +1,27 @@
+{
+  "summary": "Safari, but the TLS handshake is Chrome's or Firefox's",
+  "status": "candidate",
+  "when": [
+    {
+      "field": "browser",
+      "op": "in",
+      "value": [
+        "Safari",
+        "Mobile Safari"
+      ],
+      "why": "Claims Safari"
+    },
+    {
+      "field": "ja4_owner",
+      "op": "in",
+      "value": [
+        "chromium",
+        "gecko"
+      ],
+      "why": "Handshake belongs to another browser"
+    }
+  ],
+  "traps": [
+    "TLS-inspecting antivirus and corporate proxies replace the browser's handshake."
+  ]
+}

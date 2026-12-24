@@ -1,0 +1,43 @@
+{
+  "summary": "Modern Chrome/Edge that never sends sec-ch-ua headers",
+  "status": "watch",
+  "when": [
+    {
+      "field": "browser",
+      "op": "in",
+      "value": [
+        "Chrome",
+        "Chrome Mobile",
+        "Microsoft Edge"
+      ],
+      "why": "Claims Chrome or Edge"
+    },
+    {
+      "field": "browser_major",
+      "op": "gt",
+      "value": 89,
+      "why": "These versions always send client hints over HTTPS"
+    },
+    {
+      "field": "header_order",
+      "op": "not_matches",
+      "value": "sec-ch-ua",
+      "why": "No client-hint header present"
+    }
+  ],
+  "unless": [
+    {
+      "field": "os",
+      "op": "in",
+      "value": [
+        "iOS",
+        "iPadOS"
+      ],
+      "why": "iOS browsers never send them"
+    }
+  ],
+  "traps": [
+    "About 2.4% of passed traffic on other keys looks like this, so it is watch only. Do not use it alone.",
+    "Header-stripping proxies."
+  ]
+}

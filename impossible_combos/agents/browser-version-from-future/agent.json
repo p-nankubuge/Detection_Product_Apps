@@ -1,0 +1,16 @@
+{
+  "summary": "A Chrome, Edge or Firefox version that has not been released",
+  "status": "candidate",
+  "when": [
+    {
+      "field": "versions_ahead",
+      "op": "gt",
+      "value": 2,
+      "why": "More than two versions past the newest seen in trusted traffic"
+    }
+  ],
+  "traps": [
+    "Retrain max_versions monthly or new releases will be flagged.",
+    "Safari is left out: a real iOS app reports a junk version."
+  ]
+}

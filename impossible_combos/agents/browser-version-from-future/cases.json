@@ -1,0 +1,6 @@
+[
+  {"name": "Dec 18 pattern: Firefox 211", "expect": true, "row": {"os": "Windows", "browser_name": "Firefox", "browser_version": "211.0"}},
+  {"name": "newest Firefox", "expect": false, "row": {"os": "Windows", "browser_name": "Firefox", "browser_version": "163.0"}},
+  {"name": "beta Firefox", "expect": false, "row": {"os": "Windows", "browser_name": "Firefox", "browser_version": "165.0"}},
+  {"name": "no version", "expect": false, "row": {"os": "Windows", "browser_name": "Firefox"}}
+]

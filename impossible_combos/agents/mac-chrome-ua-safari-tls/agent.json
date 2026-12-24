@@ -1,0 +1,27 @@
+{
+  "summary": "Chrome on macOS, but the TLS handshake is Safari's",
+  "status": "watch",
+  "when": [
+    {
+      "field": "family",
+      "op": "eq",
+      "value": "chromium",
+      "why": "Claims a Chromium browser"
+    },
+    {
+      "field": "os",
+      "op": "eq",
+      "value": "OS X",
+      "why": "Mac only"
+    },
+    {
+      "field": "ja4_owner",
+      "op": "eq",
+      "value": "webkit",
+      "why": "Handshake belongs to Apple's network stack"
+    }
+  ],
+  "traps": [
+    "Appears on other keys at a low rate and passes there. Possible legitimate cause (unproven): iPhone/iPad browsers requesting the desktop site."
+  ]
+}

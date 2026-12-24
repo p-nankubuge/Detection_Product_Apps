@@ -1,0 +1,28 @@
+{
+  "summary": "Windows, but the graphics driver is a phone, Apple or Linux one",
+  "status": "candidate",
+  "when": [
+    {
+      "field": "os",
+      "op": "eq",
+      "value": "Windows",
+      "why": "Claims Windows"
+    },
+    {
+      "field": "gpu",
+      "op": "matches",
+      "value": "(?i)adreno|mali-|powervr|apple|metal|mesa|opengl",
+      "why": "Phone, Apple or Linux graphics"
+    },
+    {
+      "field": "gpu",
+      "op": "not_matches",
+      "value": "Direct3D|D3D(9|11)",
+      "why": "Direct3D would make it a real Windows driver"
+    }
+  ],
+  "traps": [
+    "Windows-on-Arm laptops report Adreno with Direct3D and are excluded.",
+    "Virtual machines and remote desktops can report OpenGL on real Windows."
+  ]
+}

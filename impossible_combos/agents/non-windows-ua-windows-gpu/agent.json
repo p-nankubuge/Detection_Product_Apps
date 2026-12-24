@@ -1,0 +1,29 @@
+{
+  "summary": "Android, Linux, macOS or iOS, but the graphics driver is Direct3D (Windows only)",
+  "status": "candidate",
+  "when": [
+    {
+      "field": "os",
+      "op": "in",
+      "value": [
+        "Android",
+        "GNU/Linux",
+        "Ubuntu",
+        "OS X",
+        "iOS",
+        "iPadOS",
+        "Chrome OS"
+      ],
+      "why": "Claims a non-Windows system"
+    },
+    {
+      "field": "gpu",
+      "op": "matches",
+      "value": "Direct3D|D3D(9|11)",
+      "why": "Direct3D only exists on Windows"
+    }
+  ],
+  "traps": [
+    "A small steady trickle passes on most keys, likely Windows users with a user-agent switcher."
+  ]
+}

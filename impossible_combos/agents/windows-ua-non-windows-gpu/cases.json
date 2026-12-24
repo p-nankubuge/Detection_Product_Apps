@@ -1,0 +1,6 @@
+[
+  {"name": "Windows with Linux Mesa graphics", "expect": true, "row": {"os": "Windows", "webgl_unmasked_renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics 620, OpenGL 4.6)"}},
+  {"name": "Windows with phone graphics", "expect": true, "row": {"os": "Windows", "webgl_unmasked_renderer": "ANGLE (Qualcomm, Adreno (TM) 740, OpenGL ES 3.2)"}},
+  {"name": "Windows-on-Arm laptop", "expect": false, "row": {"os": "Windows", "webgl_unmasked_renderer": "ANGLE (Qualcomm, Qualcomm(R) Adreno(TM) X1-85 GPU Direct3D11 vs_5_0 ps_5_0, D3D11)"}},
+  {"name": "real Linux", "expect": false, "row": {"os": "GNU/Linux", "webgl_unmasked_renderer": "ANGLE (Intel, Mesa Intel(R) UHD Graphics 620, OpenGL 4.6)"}}
+]

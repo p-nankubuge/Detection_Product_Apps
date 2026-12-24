@@ -1,0 +1,6 @@
+[
+  {"name": "Android with a Direct3D GPU", "expect": true, "row": {"os": "Android", "webgl_unmasked_renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)"}},
+  {"name": "real Android", "expect": false, "row": {"os": "Android", "webgl_unmasked_renderer": "ANGLE (Qualcomm, Adreno (TM) 740, OpenGL ES 3.2)"}},
+  {"name": "real Windows", "expect": false, "row": {"os": "Windows", "webgl_unmasked_renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)"}},
+  {"name": "GPU hidden", "expect": false, "row": {"os": "Android", "webgl_unmasked_renderer": ""}}
+]

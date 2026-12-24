@@ -1,0 +1,38 @@
+{
+  "summary": "Firefox, but the TLS handshake is Chrome's or Safari's",
+  "status": "candidate",
+  "when": [
+    {
+      "field": "browser",
+      "op": "in",
+      "value": [
+        "Firefox",
+        "Firefox Mobile"
+      ],
+      "why": "Claims Firefox"
+    },
+    {
+      "field": "ja4_owner",
+      "op": "in",
+      "value": [
+        "chromium",
+        "webkit"
+      ],
+      "why": "Handshake belongs to another browser"
+    }
+  ],
+  "unless": [
+    {
+      "field": "os",
+      "op": "in",
+      "value": [
+        "iOS",
+        "iPadOS"
+      ],
+      "why": "Firefox on iOS uses Apple's stack"
+    }
+  ],
+  "traps": [
+    "Compare the whole JA4. Current Firefox shares Chrome's cipher section (8daaf6152771), so matching on that alone flags real users."
+  ]
+}

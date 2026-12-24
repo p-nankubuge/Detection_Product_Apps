@@ -1,0 +1,6 @@
+[
+  {"name": "Nov 28 pattern: Chrome without the header", "expect": true, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__header_order": "host:user-agent:accept", "header_accept_language": ""}},
+  {"name": "real Chrome", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__header_order": "host:sec-ch-ua-platform:user-agent:sec-ch-ua:accept:accept-language", "header_accept_language": "en-US,en;q=0.9"}},
+  {"name": "unknown client", "expect": false, "row": {"browser_name": null, "os": null, "cdn__header_order": "host:user-agent"}},
+  {"name": "headers not captured", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0"}}
+]

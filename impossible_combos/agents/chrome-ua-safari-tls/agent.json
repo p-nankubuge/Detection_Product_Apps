@@ -1,0 +1,33 @@
+{
+  "summary": "Chrome/Edge on Windows, Linux or Android, but the TLS handshake is Safari's",
+  "status": "candidate",
+  "when": [
+    {
+      "field": "family",
+      "op": "eq",
+      "value": "chromium",
+      "why": "Claims a Chromium browser"
+    },
+    {
+      "field": "os",
+      "op": "in",
+      "value": [
+        "Windows",
+        "GNU/Linux",
+        "Ubuntu",
+        "Android",
+        "Chrome OS"
+      ],
+      "why": "Safari's TLS stack does not exist on these"
+    },
+    {
+      "field": "ja4_owner",
+      "op": "eq",
+      "value": "webkit",
+      "why": "Handshake belongs to Apple's network stack"
+    }
+  ],
+  "traps": [
+    "Mac Chrome is split into mac-chrome-ua-safari-tls because other keys show passed traffic with it."
+  ]
+}

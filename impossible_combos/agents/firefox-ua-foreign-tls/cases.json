@@ -1,0 +1,6 @@
+[
+  {"name": "Firefox 157 with a Chrome handshake", "expect": true, "row": {"os": "Windows", "browser_name": "Firefox", "cdn__ja4_hash": "t13d1517h2_8daaf6152771_937be626dbce"}},
+  {"name": "Dec 4-8 wave handshake is Firefox's own", "expect": false, "row": {"os": "Windows", "browser_name": "Firefox", "cdn__ja4_hash": "t13d1517h2_8daaf6152771_3cbfd9057e0d"}},
+  {"name": "unknown JA4 gives no verdict", "expect": false, "row": {"os": "Windows", "browser_name": "Firefox", "cdn__ja4_hash": "t13d9999h2_8daaf6152771_000000000000"}},
+  {"name": "Firefox on iOS", "expect": false, "row": {"os": "iOS", "browser_name": "Firefox", "cdn__ja4_hash": "t13d2013h1_a09f3c656075_7f0f34a4126d"}}
+]
