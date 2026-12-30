@@ -106,3 +106,12 @@ Each case has a key, a time window (UTC) and a signature, so it can be replayed.
 
 ### L5. Chrome major release / iOS release day
 - **Expected:** never-seen UA / OS version is neutral; single-field drift stays Band A/B.
+
+### L6. Adobe ARP FF K8: one key-wide threshold flags common Chrome (ESM-7257)
+- **Key:** `BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C`. Example pair, 7 Dec 2026, same user / IP (Vodafone Egypt, ASN 24835) / Intel UHD `0x00009BC4` / Windows 10:
+  - Chrome 158 `12718eef189703349.6169612105`: JA4 `q13d0312h3_55b375c5d22e_178839b6cec1`, dict 7, ST 79 / LT 2,783 → ratio 5.27 / 3.09 → High (global score 91), ARP rejected.
+  - Edge 158 `91518eef1c85c8395.9064837805`: JA4 `q13d0311h3_55b375c5d22e_653d80c3fe9d`, dict 7, ST 25 / LT 724 → 1.67 / 0.80 → Low.
+- **Threshold:** one value for the whole key (threshold = count / ratio; LT = ST × 60), recomputed once a day with the 12:30 UTC dictionary build. ST went 100 (25 Nov) → 15 (7 Dec) → 200 (15 Dec) → 15 (24 Dec) → 20 (30 Dec) while traffic, dict mix and per-signature counts stayed steady; LT breach rate swung 1.2% to 13.5% of the key.
+- **Dict mix (stable):** dict 7 ≈ 20% of key traffic, 31 ≈ 14%, 15 ≈ 10%, 3 ≈ 5%, 1 < 1%, 63 ≈ 50%.
+- **Per-dict ST counts, 24–30 Dec (session-weighted, 1/1024 sample, uncleaned):** p99 dict 1 ≈ 23, 3 ≈ 474, 7 ≈ 363, 15 ≈ 107, 31 ≈ 44, 63 ≈ 83. Current single threshold (15–20) breaches 36% of dict 3 and 23% of dict 7 sessions vs 3% of dict 31.
+- **Expected:** per-dict thresholds stop flagging common dict 3/7 signatures; the Chrome session above should not breach.
