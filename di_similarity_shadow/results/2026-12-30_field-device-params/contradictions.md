@@ -110,7 +110,24 @@ Format: fraud let through (expected at random) → lift. Genuine: actual (expect
 - **Five checks flipped from "no signal" to "strong": 1a, 1b, 4a, 4b, 6d.** In each case the December fraud sits on a few keys (Blizzard, Badoo, Bumble SMS Mobile, DigitalOcean) and genuine users are at or below random. Read this as **campaigns**: an attacker's tool got one of these values wrong in December and not in November. They are worth a penalty, not a strong one: they will help when an attacker makes that mistake, and they cost little because genuine users rarely trip them.
 - **5b (server-shaped Linux) fell apart.** Its November strength was almost all Roblox, which has no December labels, and in December it hits 133 Uber genuine users, ten times more than random. It is dropped to Neutral.
 - **6a, the iPhone-cores check**, held on five keys in December, and Uber's genuine hits went from 9 to 3 (about what random would give). This supports the user's view that Uber is the outlier. It stays strong Suspicious under D-23.
-- **Watch the volume on Uber.** 2b fires on 1.3 million Uber sessions in 3 days (21% High). Uber's genuine labels hit it at about the random rate, so as a penalty it is fine, but it must not become Bad.
+- **Watch the volume on Uber.** 2b fires on 1.3 million Uber sessions in 3 days, but 99.7% of them are already challenged and only 0.02% pass (`q16` below). Only about 3,700 went through without a challenge.
+
+### Uber's 1.3 million check-2b sessions: challenged or transparent? (`q16`, 2–4 Dec, mobile OS only)
+
+| Uber sessions | Sessions | Verified | Verify rate | Rated High | Genuine labels |
+|---|---:|---:|---:|---:|---:|
+| 2b, Android, **challenged** | 1,294,983 | 227 | 0.02% | 270,890 | 4 |
+| 2b, Android, **transparent** | 3,677 | 2,595 | 71% | 3,145 | 0 |
+| 2b, iOS, challenged | 362 | 30 | 8% | 66 | 2 |
+| 2b, iOS, transparent | 11 | 3 | | 6 | 0 |
+| Other Android, challenged | 16,456,924 | 51,359 | 0.3% | 12,994,857 | 15,433 |
+| Other Android, transparent | 10,674,520 | 6,422,818 | 60% | 17,169 | 0 |
+| Other iOS, challenged | 707,647 | 39,764 | 5.6% | 139,866 | 8,638 |
+| Other iOS, transparent | 8,680,694 | 3,644,279 | 42% | 30,861 | 0 |
+
+- **99.7% of Uber's 2b sessions are already challenged, and almost none pass:** 227 verified out of 1.29 million. That is a tenth of the pass rate of Uber's other challenged Android traffic (0.3%). This looks like an attack that today's challenge is already stopping, not 1.3 million real users.
+- **Only 3,688 of Uber's 2b sessions went through transparently (no challenge)**, and 2,598 of those were verified. These are the ones a 2b penalty would change. 86% of the transparent Android ones (3,145 of 3,677) were rated High, yet they were still let through without a challenge.
+- **Uber's genuine labels only ever land on challenged sessions:** 0 labels on 19.4 million transparent sessions, 24,071 on challenged ones. So Uber's "genuine" means "a person who was challenged and passed", and Uber says nothing about transparent traffic. This also answers the open question of which sessions Uber labels.
 
 ## Classification (updated after both windows; supersedes the November-only proposal)
 

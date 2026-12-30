@@ -1,0 +1,10 @@
+q16 result (30 Dec). latest_product_mode was NULL on every row. No session was "neither" challenged nor transparent.
+grp | ios | path | sessions | verified | high | legit_labels
+C2b | Android | challenged | 1,294,983 | 227 | 270,890 | 4
+C2b | Android | transparent | 3,677 | 2,595 | 3,145 | 0
+C2b | iOS | challenged | 362 | 30 | 66 | 2
+C2b | iOS | transparent | 11 | 3 | 6 | 0
+other | Android | challenged | 16,456,924 | 51,359 | 12,994,857 | 15,433
+other | Android | transparent | 10,674,520 | 6,422,818 | 17,169 | 0
+other | iOS | transparent | 8,680,694 | 3,644,279 | 30,861 | 0
+other | iOS | challenged | 707,647 | 39,764 | 139,866 | 8,638
