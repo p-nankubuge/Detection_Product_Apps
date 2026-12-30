@@ -94,6 +94,66 @@ Notes:
 
 U5 bots ≈ 727k · U4 headless ≈ 421k · U7a ≈ 42k · U16 ≈ 2.0M · U19b ≈ 1.6M · U17 ≈ 720k · U2b ≈ 14k.
 
+## Round 2 (30 Dec): the six check families the user asked for (q4, q5, q6)
+
+The user asked for six more kinds of UA check: **typos** against a maintained word list, **delimiter / whitespace glitches**, **version syntax and frozen-token violations**, **version skew inside one UA**, **internal OS contradictions** and **known automation library signatures**. Same windows, sample and baselines as q2–q3. q5 grades each rule; q6 shows the top 3 UAs per rule, so we can see whether a real app writes the string.
+
+Reading the numbers: **lift** = High rate vs the keys' normal (Nov / Dec). **Keys up** = keys where the rule's High rate is ≥ 1.5× normal, out of keys with ≥ 30 hits. Cut-offs are the strict D-25 ones (user, 30 Dec: "cut-offs work"; the ceiling fix is not used).
+
+### The maintained word list (`ua_word_list.csv`)
+
+A browser writes its own words, so it never misspells them. The check looks only at the slots a browser writes: a word right before `/version` (`Chrome/`, `Safari/` ...) and an OS word right before its version number (`Android 14`). A word there is a **typo** if it is a wrong-case copy of a correct word, or one letter off (two for words of 7+ letters) with the same first letter, and it is not on the list itself. The list has three parts:
+
+- **Correct words** (Mozilla, AppleWebKit, Chrome, Safari, Firefox, Version, Gecko, Mobile, CriOS, FxiOS, EdgiOS, SamsungBrowser, Android, Windows, iPhone ...).
+- **Deliberate variants to protect:** `Andr0id` (Sony BRAVIA TV) and `Chr0me` (LG TV). These TVs misspell on purpose; their traffic looks normal (lift 0.83).
+- **Typos seen:** `Andriod`, `ApplewebKit`, `AppleWebkit`, `CHROME`, all-lower-case `mozilla`, `WindowsCE`. The user's examples (`Mzoilla`, `Androd`, `Chrom`, `Safri`) are on the list too; none appeared in this sample.
+- **Look-alikes that are not typos** (`CrOS`, Ecosia `android@`, model names like `iPhone9,4`, `Vision 7`, `itel`) sit outside the browser-written slots or are real names. They are listed so nobody adds them by mistake.
+
+Anything new that the check flags and is not on the list gets reviewed once and added to one of the parts.
+
+### Results and grades
+
+| Rule | What it checks | Sampled hits Nov / Dec | Lift Nov / Dec | Keys up Nov / Dec | Grade |
+|---|---|---|---|---|---|
+| T1 | typo in a browser-written word (incl. T2 whole UA lower-cased) | 399 / 376 | 3.45 / 4.61 | 2/5 · 1/3 | **Bad** (user: a misspelt browser word is Bad; proxy agrees) |
+| T0 | known deliberate variant (Andr0id, Chr0me) | 11 / 4 | 1.19 / 0 | — | **Good** (protect) |
+| A1 | browser-automation tool (HeadlessChrome, PhantomJS, Puppeteer, Playwright, Selenium ...) | 11,006 / 13,518 | 2.12 / 1.67 | 25/39 · 13/29 | **Bad** (same as U4) |
+| A2 | HTTP library / script (node-fetch, python-requests, curl, okhttp, Java ...) | 205 / 237 | 1.69 / 1.37 | 0/1 · 0/2 | **Bad when the UA starts with the library name**. The "anywhere in the UA" version also caught an Android app (15 hits, 0% High), so it must be anchored to the start |
+| V2 | Chrome version not 4 numbers (`Chrome/120`, `Chrome/ 110.0.0.0`) | 127 / 99 | 2.56 / 2.26 | 2/2 · 0/1 | **Bad** by logic (declared bots like Bravebot are already caught by U5) |
+| V3 | Chrome minor version not 0 | 1,450 / 29 | 1.65 / 1.07 | 1/3 · 0/0 | **Bad** by logic. Includes the `Chrome/777.7.7.8` strings on `Mac OS X 77_7_8` (0% High, probably someone's test or monitor) |
+| V5 | leading zero in a version | 1 / 0 | — | — | **Bad** by logic (too rare to measure) |
+| V9 | desktop Firefox with `Gecko/` not `20100101` | 92 / 62 | 1.85 / 3.37 | 0/0 · 0/0 | **Bad** by logic |
+| K1 | Firefox `rv:` differs from `Firefox/` (allowing the 109 freeze) | 48 / 38 | 3.68 / 3.19 | 0/0 · 0/0 | **Bad** by logic |
+| K2 | Firefox `Gecko/` version differs from `Firefox/` | 685 / 79 | 1.70 / 3.03 | 2/2 · 1/1 | **Bad** by logic (e.g. `Gecko/17974150`, `rv:157.0esr Gecko/20211610`) |
+| K5 | Chrome ≥ 120 on Android ≤ 7 | 7,068 / 6,622 | 7.77 / 5.36 | 5/6 · 5/7 | **Bad** by logic, and Strong by numbers too. Nearly all are `Nexus 5X Build/MMB29P` with a current Chrome: the phone string Google's crawlers and page-test tools use, 100% High |
+| K6 | iOS Safari `Version/` differs from the iOS version | 213 / 226 | 4.55 / 7.62 | 2/2 · 2/2 | **Bad** by logic. One cluster to check: iOS 14_4 with `Version/26.6` (59 hits, 0% High) |
+| O3 | `Win64` with `WOW64`, or `Win64` without `x64` | 21 / 5 | 1.73 / 1.61 | — | **Bad** by logic (rare) |
+| V8 | plain desktop Chrome ≥ 110 whose platform text is not one of the frozen values | 4,605 / 6,657 | 4.45 / 4.45 | 14/19 · 13/19 | **Strong** (passes both dates). Not Bad yet: besides monitors and crawlers (Catchpoint 67% High, Storebot-Google 100%), 287 hits of `X11; Ubuntu; Linux x86_64` with Chrome 158 are 0% High, which suggests something real writes it |
+| V1 | `Mozilla/` not `5.0` (Mozilla/4.0 MSIE 7.0 compatible) | 156 / 40 | 1.93 / 1.59 | 1/1 · 0/0 | **Medium** (1–2 keys). Not Bad: Windows apps that embed the old IE control really send this |
+| V4 | Chrome patch number > 400 | 822 / 410 | 1.65 / 2.23 | 1/2 · 1/2 | **Medium** (1–2 keys) |
+| V6 | Chrome UA with `Safari/` not 537.36 | 105 / 65 | 2.59 / 1.87 | 0/1 · 0/1 | **Medium** (1–2 keys). Many are cut off at `Safari/537.3`, so they may be truncated on the way in, not faked |
+| O2 | desktop platform with a mobile token | 172 / 220 | 4.38 / 2.91 | 1/2 · 0/2 | **Medium** overall, but it is two things: Windows + `Mobile Safari` is 100% High (looks Bad by logic), while Mac + engine 605 + `Mobile/` is the iPad in-app browser (0% High, Good). Split not yet measured |
+| K3 | Edge major differs from its Chrome major | 942 / 683 | 1.63 / 1.10 | 1/2 · 0/1 | **Medium** (one date). Android in-app browsers (`wv`) add an Edge token with their own number |
+| K4 | browser too new for Windows 7 / 8 / XP | 327 / 636 | 2.59 / 0.73 | 3/4 · 2/3 | **Medium** (one date). Biggest clusters (Chrome 158 on NT 6.1 / 6.3) are 0% High: Chromium forks that still support Windows 7 exist |
+| W2 | glitch inside the platform brackets (`; )`, double space, missing space) | 3,142 / 2,785 | 1.92 / 1.17 | 3/6 · 3/6 | **Medium** (one date). Top strings are a Samsung A13 in-app browser writing `; )` (16% High) |
+| W3 | `(KHTML, like Gecko)` malformed | 251 / 102 | 1.71 / 1.19 | 1/2 · 0/1 | **Medium** (one date). Rigor monitor 100% High; a phone in-app browser writing `(KHTML,like Gecko)` 0–30% |
+| W1 | unbalanced brackets | 14 / 18 | 2.34 / 0.53 | — | Neutral (too few, mixed) |
+| W4 | missing or double space between core tokens | 808 / 963 | 1.48 / 0.58 | 2/5 · 0/3 | Neutral (ShapBot, Morpho, VivoBrowser write double spaces) |
+| W5 | control character, tab, or space at the start or end | 21,385 / 185 | 0.56 / 0.65 | 0/6 · 0/1 | Neutral. One integration added a trailing space to normal Chrome UAs on 12 Nov |
+| V7 | iOS frozen tokens broken (`Mobile/` not 15E148, `Safari/` not 604.1) | 7,964 / 11,047 | 1.05 / 0.30 | 4/25 · 1/23 | **Good**: iOS in-app browsers write the real build (`Mobile/24B15`, no `Safari/`); 1–2% High |
+| V9m | Mac Firefox ≥ 87 not frozen at 10.15 | 335 / 379 | 1.29 / 1.18 | 1/3 · 1/3 | Neutral. **Rule was wrong**: the freeze only caps newer macOS at 10.15, so Firefox 115 ESR on macOS 10.12–10.14 shows the real version. The corrected rule (Firefox reporting macOS > 10.15) was not run |
+| O1 | two OS families in the platform brackets | 173 / 166 | 0.86 / 0.58 | 0/1 · 0/1 | Neutral. **Rule bug**: Samsung tablet model `SM-X115` contains "X11". Needs a whole-token match; not re-run |
+| O4 | iPhone / iPad wording swapped | 3,112 / 28 | 0.52 / 1.46 | 1/6 · 0/0 | Neutral / Good: an app writes `iPad; iPad15,7; CPU iPhone OS` (3–7% High) |
+| V10 | Android WebView `Version/` not 4.0 | 1 / 1 | — | — | no evidence |
+
+### What this round adds to the lists
+
+- **Bad (new):** typos against the word list (T1); HTTP-library UAs anchored at the start (A2); Chrome version not 4 numbers (V2); Chrome minor ≠ 0 (V3); leading zeros (V5); desktop Firefox `Gecko/` ≠ 20100101 (V9); Firefox `rv:` ≠ version (K1); Firefox `Gecko/` version ≠ version (K2); Chrome ≥ 120 on Android ≤ 7 (K5); iOS Safari version ≠ iOS version (K6); Win64 + WOW64 (O3). A1 = U4, already Bad.
+- **Strong (new):** unfrozen desktop Chrome platform (V8).
+- **Medium (new):** V1, V4, V6, O2, K3, K4, W2, W3.
+- **Neutral / Good:** W1, W4, W5, V7 (Good), V9m and O1 (rules need fixing), O4, T0 (Good, protected).
+- **Same lesson as round 1:** whitespace glitches and "frozen token" breaks are mostly real in-app browsers, not fakes. Version skew inside one UA (the K rules) is where the clear Bad signals are.
+
 ## What was not done
 
 - **Sampling:** 1/32, one day per date. Rare rules (U6 in Dec, U9b, U13 in Dec, U14) have < 70 sampled hits; they rest on logic.
@@ -103,3 +163,5 @@ U5 bots ≈ 727k · U4 headless ≈ 421k · U7a ≈ 42k · U16 ≈ 2.0M · U19b 
 - **The proxy is not independent:** the High rating partly comes from DI itself.
 - **UA vs other fields** (UA × JA4, UA × device_params, UA OS vs platform) is left for the combination step; UA OS vs hardware was already covered in `2026-12-30_combo-os-device`.
 - The Chrome build-number check only covers versions where one build holds ≥ 50% of that version's full-version UAs, with ≥ 50 sampled hits (learned from the same sample).
+- **Round 2 (q5/q6):** the V9m and O1 rules have known bugs (see the table); the corrected versions were not run. The O2 split (Windows/Linux vs Mac iPad in-app) and the A2 "starts with the library name" version were reasoned from the q6 examples, not measured. q6 shows only the top 3 UAs per rule (first 110 characters), so smaller clusters were not looked at. The q5 run dropped its example column because the response was too big for the tool.
+- **K6 and V8 each have a 0% High cluster** (iOS 14_4 + `Version/26.6`; `X11; Ubuntu` Chrome 158) that was not traced to an app or key.

@@ -1,0 +1,67 @@
+q6 result, run 30 Dec 2026. Top 3 UA strings per rule (first 110 characters; '|' and '#' stripped), both dates together, 1/32 sample.
+Format: rule  sampled-count  H = % of those sessions rated High  UA
+Note: a UA ending "Safari/537.3" here is usually just the 110-character cut, not the real string.
+
+A2 98 H57% node-fetch/1.0 (+https://github.com/bitinn/node-fetch)
+A2 18 H100% unirest-java/1.3.11
+A2 15 H0% Mozilla/5.0 (Linux; Android 17; SM-S948B Build/CP2A.260605.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Ver
+K2 16 H50% Mozilla/5.0 (X11; FreeBSD; Linux; rv:157.0esr) Gecko/20211610 Firefox/157.0esr
+K2 7 H100% Mozilla/5.0 (Windows NT 6.1; WOW64; rv:6.0a2) Gecko/20110622 Firefox/6.0a2
+K2 7 H100% Mozilla/5.0 (Android 11; Mobile; rv:146.0) Gecko/17974150 Firefox/146.0 [ip:<redacted>]
+K3 17 H100% Mozilla/5.0 (Linux; Android 11; Redmi Note 8 Pro Build/RP1A.200720.011; wv) AppleWebKit/537.36 (KHTML, like Ge
+K3 5 H40% Mozilla/5.0 (Linux; Android 13; SM-G981U Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Ver
+K3 4 H0% Mozilla/5.0 (Linux; Android 12; motorola edge plus Build/S1PB32.41-10-17-3-4; wv) AppleWebKit/537.36 (KHTML, l
+K4 227 H0% Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+K4 201 H0% Mozilla/5.0 (Windows NT 6.3; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+K4 36 H25% Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.1450 YaBrows
+K5 5446 H100% Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.
+K5 5301 H100% Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.
+K5 1380 H100% Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.
+K6 139 H91% Mozilla/5.0 (iPhone; CPU iPhone OS 15_7_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.5
+K6 59 H0% Mozilla/5.0 (iPhone; CPU iPhone OS 14_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 M
+K6 51 H100% Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 M
+O1 81 H4% Mozilla/5.0 (Linux; Android 16; SM-X115 Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) V
+O1 39 H3% Mozilla/5.0 (Linux; Android 16; SM-X110 Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) V
+O1 22 H14% Mozilla/5.0 (Linux; Android 15; SM-X115 Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) V
+O2 89 H100% Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.6834.165 Mobile
+O2 65 H0% Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/1
+O2 36 H0% Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.14 Mobile/
+O4 130 H5% Mozilla/5.0 (iPad; iPad15,7; CPU iPhone OS 27.0.1 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Mobile
+O4 117 H3% Mozilla/5.0 (iPad; iPad15,7; CPU iPhone OS 26.6.2 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Mobile
+O4 91 H7% Mozilla/5.0 (iPad; iPad15,7; CPU iPhone OS 26.6.1 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Mobile
+V1 35 H100% Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; .NET4.0C; .NET4.0E)
+V1 14 H86% Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 10.0; WOW64; Trident/7.0; .NET4.0C; .NET4.0E; .NET CLR 2.0.50727
+V1 14 H100% Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 6.1; WOW64; Trident/7.0; SLCC2; .NET CLR 2.0.50727; .NET CLR 3.5
+V2 37 H0% Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Bravebot/1.0; +https://search.brave.com/help/br
+V2 17 H53% Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36
+V2 14 H64% Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/ 110.0.0.0 Safari/537.
+V3 38 H0% Mozilla/5.0 (Macintosh; Intel Mac OS X 77_7_8) AppleWebKit/777.78 (KHTML, like Gecko) Chrome/777.7.7.8 Safari/
+V3 26 H0% Mozilla/5.0 (Macintosh; Intel Mac OS X 77_7_7) AppleWebKit/777.77 (KHTML, like Gecko) Chrome/777.7.7.7 Safari/
+V3 3 H100% Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.5563.5.1 Safari/537.36
+V4 138 H93% Mozilla/5.0 (Linux; Android 8.0; Pixel 2 Build/OPD3.170816.012) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/
+V4 36 H25% Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.6723.1450 YaBrows
+V4 31 H100% Mozilla/5.0 (Linux; Android 5.0; SM-G900P Build/LRX21T) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.528
+V6 12 H0% Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.3
+V6 9 H100% Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0
+V6 8 H63% Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari
+V7 2684 H2% Mozilla/5.0 (iPhone; CPU iPhone OS 27_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/24B15
+V7 1214 H2% Mozilla/5.0 (iPhone; CPU iPhone OS 26_6_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/23G90
+V7 1106 H1% Mozilla/5.0 (iPhone; CPU iPhone OS 27_0_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/24A44
+V8 6068 H67% Mozilla/5.0 (X11; Linux x86_64; Catchpoint) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.7922.169 Safar
+V8 1477 H100% Mozilla/5.0 (X11; Linux x86_64; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 S
+V8 287 H0% Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+V9m 338 H1% Mozilla/5.0 (Macintosh; Intel Mac OS X 10.13; rv:109.0) Gecko/20100101 Firefox/115.0
+V9m 146 H0% Mozilla/5.0 (Macintosh; Intel Mac OS X 10.12; rv:109.0) Gecko/20100101 Firefox/115.0
+V9m 133 H0% Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:109.0) Gecko/20100101 Firefox/115.0
+W2 32 H16% Mozilla/5.0 (Linux; Android 13; SM-A137F Build/TP1A.220624.014; ) AppleWebKit/537.36 (KHTML, like Gecko) Versi
+W2 29 H17% Mozilla/5.0 (Linux; Android 13; SM-A136U Build/TP1A.220624.014; ) AppleWebKit/537.36 (KHTML, like Gecko) Versi
+W2 27 H15% Mozilla/5.0 (Linux; Android 13; SM-A135M Build/TP1A.220624.014; ) AppleWebKit/537.36 (KHTML, like Gecko) Versi
+W3 17 H100% Mozilla/5.0 (Windows NT 10.0; Win64; x64; Rigor) AppleWebKit/537.36 KHTML, like Gecko Chrome/97.0.4692.99 Safa
+W3 13 H0% Mozilla/5.0 (Linux; Android 15; Z2472 Build/AP3A.240905.015.A2; WV) AppleWebKit/537.36(KHTML,like Gecko)Versio
+W3 10 H30% Mozilla/5.0 (Linux; Android 15; Z2473 Build/AP3A.240905.015.A2; WV) AppleWebKit/537.36(KHTML,like Gecko)Versio
+W4 125 H1% Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ShapBot/0.1.0
+W4 60 H78% Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko)  Morpho/9.5.2.2478 Safari/537.36
+W4 28 H100% Mozilla/5.0 (Windows; U; Windows NT 5.2; en-US) AppleWebKit/537.36 (KHTML, like Gecko)  VivoBrowser/16.8.1.0 C
+W5 17998 H25% Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.3
+W5 541 H15% Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.3
+W5 340 H8% Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.3

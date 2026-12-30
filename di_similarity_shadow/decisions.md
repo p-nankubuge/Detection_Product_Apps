@@ -8,10 +8,17 @@ Choices made while building the shadow evaluator, with the alternatives consider
 
 - **Proposed Bad by logic (proxy agrees):** U4 headless / automation token; U5 declared crawler / bot; U6 Chrome version never shipped (> stable + 3); U7a Chrome build number doesn't match its version (plain Chrome / WebView UA); U9b Windows NT version that doesn't exist (excluding Adobe Creative Cloud); U13 iPhone / iPad UA with Chrome's engine 537.36; U14w Windows UA with Apple's engine 605.
 - **Proposed Strong:** U2b browser UA not starting `Mozilla/5.0 (` (no bot token, not Roblox app).
-- **Proposed Medium:** U16 plain desktop Chrome showing its full version (Strong-leaning: fails only Dec High lift, driven by one key); U17 plain Android Chrome with a real model; U19b desktop Chrome >= 2 years old (Strong if the ceiling fix is adopted); U7b; U15b; U14a; U1 typos.
+- **Proposed Medium:** U16 plain desktop Chrome showing its full version (Strong-leaning: fails only Dec High lift, driven by one key); U17 plain Android Chrome with a real model; U19b desktop Chrome >= 2 years old; U7b; U15b; U14a. (U1 typos moved to Bad, see below.)
 - **Neutral / Good (real apps):** Adobe Creative Cloud `NT 10.0.0` (Good); Android > 17 (UC / Samsung browsers); iOS 19_0; macOS 10_15_8+; broken spacing.
 - **Lesson:** "impossible for a browser" is not always "impossible for a real user": apps write their own UAs. Bad keeps only strings where no real app was found and the proxy agrees. This corrects the spec's N2 example (iOS 19 is seen on real iPhones).
-- **Open question (ceiling fix):** count a key as "up" also when its normal High rate is >= 60% and the rule's sessions there are >= 95% High (1.5x is impossible otherwise). Changes U19b to Strong; device_params rules not re-run.
+- **Ceiling fix (not adopted, user 30 Dec):** count a key as "up" also when its normal High rate is >= 60% and the rule's sessions there are >= 95% High (1.5x is impossible otherwise). Changes U19b to Strong; device_params rules not re-run.
+- **Decided (user, 30 Dec):** a **typo in a word the browser writes itself** (e.g. `Mzoilla`, `Androd`, `Chrom`, `Safri`) is **Bad**, checked against a **maintained word list** (`results/2026-12-30_field-ua/ua_word_list.csv`): correct words, deliberate variants to protect (`Andr0id` Sony TV, `Chr0me` LG TV), typos seen, and look-alikes that are not typos. This replaces U1 typos in the Medium list.
+- **Clarified (user):** "make both Bad" referred to the device_params pair (iPhone > 6 cores, platform `Windows` / `Android`), already recorded in D-25. The strict D-25 cut-offs stay; the ceiling fix is **not** adopted.
+- **Round 2 proposals (user's six check families, q5/q6):**
+  - **Bad by logic (proxy agrees):** typos (T1); HTTP-library UA when the UA starts with the library name (A2); Chrome version not 4 numbers (V2); Chrome minor ≠ 0 (V3); leading zero in a version (V5); desktop Firefox `Gecko/` ≠ 20100101 (V9); Firefox `rv:` ≠ version (K1); Firefox `Gecko/` version ≠ version (K2); Chrome ≥ 120 on Android ≤ 7 (K5); iOS Safari `Version/` ≠ iOS version (K6); Win64 + WOW64 (O3). Automation tools (A1) = U4.
+  - **Strong:** desktop Chrome ≥ 110 with an unfrozen platform text (V8). Not Bad yet because one `X11; Ubuntu` cluster is 0% High.
+  - **Medium:** Mozilla/4.0 compatible (V1), Chrome patch > 400 (V4), Safari token ≠ 537.36 on Chrome (V6), desktop platform + mobile token (O2; the Windows part looks Bad, the Mac part is the iPad in-app browser), Edge ≠ Chrome major (K3), browser too new for Windows 7/8 (K4), platform-bracket glitches (W2), malformed `(KHTML, like Gecko)` (W3).
+  - **Neutral / Good:** other whitespace glitches (W1, W4, W5), iOS frozen-token breaks (V7, Good: in-app browsers), iPad/iPhone wording (O4). V9m and O1 need fixing before they can be graded.
 - **Full table:** `results/2026-12-30_field-ua/summary.md`.
 
 ## 30 Dec 2026: Bad by logic; Suspicious graded on all keys

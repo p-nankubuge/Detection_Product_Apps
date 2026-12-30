@@ -1,0 +1,46 @@
+-- Result of q4_typo_list_discovery.sql (run 30 Dec 2026). word~correct word, n = sampled sessions (12 Nov + 3 Dec, 1/32), k = keys, w = windows seen,
+-- H = High %, x = High lift vs the keys' normal, then the most common UA. All candidates, ordered by n.
+CrOS~CriOS n28273 k136 w2 H8% x0.76 | Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+android~Android n4184 k65 w2 H16% x0.99 | Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36 (Ecosia android@15
+mobile~Mobile n1421 k26 w2 H16% x4.80 | mobile.meerkat.ios/12.44.11012 (release) CFNetwork/1.0 iOS/27.2.1
+build~Build n1086 k18 w2 H20% x1.16 | ChatGPT/1.2026.190 (Windows_NT 10.0.26200; x86_64; build ) Electron/39.2.7 Chrome/142.0.7444.235
+version~Version n749 k23 w2 H9% x1.92 | UA-name:AndroidWebViewModule; client-version:8.106.9
+iPhone9~iPhone n383 k12 w2 H15% x0.38 | Mozilla/5.0 (iPhone; iPhone9,4; CPU iPhone OS 15.8.8 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Mobile/9B176 ROBLOX iOS
+iPhone7~iPhone n133 k2 w2 H11% x1.72 | Mozilla/5.0 (iPhone; CPU iPhone OS 9_3_2 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Mobile/13F69 [FBAN/FBIOS;FBAV/59.
+iPhone8~iPhone n123 k6 w1 H24% x0.60 | Mozilla/5.0 (iPhone; iPhone8,1; CPU iPhone OS 15.8.8 like Mac OS X) AppleWebKit/534.46 (KHTML, like Gecko) Mobile/9B176 ROBLOX iOS
+iphone~iPhone n67 k6 w2 H64% x1.55 | Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Weibo (iPhone16,2__w
+Android12~Android n32 k1 w2 H25% x1.05 | Mozilla/5.0 (Linux; Android 12; SM-E025F Build/SP1A.210812.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/101.
+AndroidTV~Android n30 k3 w2 H70% x1.44 | Mozilla/5.0 (Linux; Android 11.0; Build/RTM8.240401.118) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.0 Safari/537.36 C
+AndroidId~Android n28 k1 w2 H0% x0.00 | Mozilla/5.0 (Linux; Android 8.1.0; TC57 Build/01-30-04.00-OG-U46-C89; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrom
+Vision~Version n26 k9 w2 H0% x0.00 | Mozilla/5.0 (Linux; Android 12; Vision 7 Build/SP1A.210812.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/110.
+Itel~Intel n16 k6 w2 H0% x0.00 | Mozilla/5.0 (Linux; Android 13; itel P661N Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/15
+Android13~Android n16 k1 w2 H25% x1.30 | Mozilla/5.0 (Linux; Android 13; M2101K7BG Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113
+Andr0id~Android n14 k7 w2 H14% x0.83 | Mozilla/5.0 (Linux; Andr0id 14; BRAVIA 4K AE2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.7204.243 Safari/537.36 OMI/4.26
+Verizon~Version n10 k5 w2 H40% x1.37 | Mozilla/5.0 (iPhone; CPU iPhone OS 11_2_1 like Mac OS X) AppleWebKit/604.4.7 (KHTML, like Gecko) Mobile/15C153 [FBAN/FBIOS;FBDV/iP
+linux~Linux n9 k5 w2 H56% x1.36 | iTunes/4.7.1 (Linux; N; Debian; armv7l-linux; EN_GB; utf8) SqueezeCenter, Squeezebox Server, Lyrion Music Server/9.0.2/1741501853
+chromium~Chromium n6 k1 w2 H0% x0.00 | chromium Token/mUKMSADvasdvXp9yVXiaJIp575kLQD9ukiSqKNwqI-m141850925
+AppleWebkit~AppleWebKit n6 k4 w2 H33% x2.37 | Mozilla/5.0 (Linux; U; Android 4.2.3; ko-kr; LG-L160L Build/IML74K) AppleWebkit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safa
+iPhone6~iPhone n4 k2 w2 H75% x1.62 | Mozilla/5.0 (iPhone; CPU iPhone OS 10_2_1 like Mac OS X) AppleWebKit/602.4.6 (KHTML, like Gecko) Mobile/14D27 [FBAN/FBIOS;FBAV/147
+chrome~Chrome n2 k2 w2 H100% x43.44 | mozilla/5.0 (macintosh; intel mac os x 10_15_7) applewebkit/537.36 (khtml, like gecko) chrome/100.0.4896.127 safari/537.36
+Window~Windows n2 k2 w2 H50% x1.72 | Mozilla/5.0 (Linux; Android 11; full Android on Microsoft Window Build/IML74K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/
+Linx~Linux n2 k1 w1 H50% x0.88 | Mozilla/5.0 (Linux; Android 12; Linx A401 3G LT4018PG Build/MRA58K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/
+Andriod~Android n2 k1 w1 H0% x0.00 | Mozilla/5.0 (Linux; Andriod 11.1; SM-T505) ApplewebKit/537.36 (KHTML, LIKE GECKO) CHROME/132.0.6943.100 MOBILE SAFARI/537.3
+iPhone5~iPhone n2 k1 w1 H100% x1.66 | Mozilla/5.0 (iPhone; CPU iPhone OS 10_3_3 like Mac OS X) AppleWebKit/603.3.8 (KHTML, like Gecko) Mobile/14G60 [FBAN/FBIOS;FBAV/156
+windows~Windows n2 k2 w1 H50% x1.28 | Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0@link
+WindowsCE~Windows n2 k1 w1 H100% x9.21 | Mozilla/5.0 (WindowsCE 6.0; rv:2.0.1) Gecko/20100101 Firefox/4.0.1
+ApplewebKit~AppleWebKit n2 k1 w1 H0% x0.00 | Mozilla/5.0 (Linux; Andriod 11.1; SM-T505) ApplewebKit/537.36 (KHTML, LIKE GECKO) CHROME/132.0.6943.100 MOBILE SAFARI/537.3
+iPhone4~iPhone n2 k1 w1 H100% x1.66 | Mozilla/5.0 (iPhone; CPU iPhone OS 9_3_5 like Mac OS X) AppleWebKit/601.1.46 (KHTML, like Gecko) Mobile/13G36 [FBAN/FBIOS;FBAV/177
+gecko~Gecko n1 k1 w1 H100% x56.84 | mozilla/5.0 (macintosh; intel mac os x 10_15_7) applewebkit/537.36 (khtml, like gecko) chrome/100.0.4896.127 safari/537.36
+Built~Build n1 k1 w1 H0% x0.00 | Mozilla/5.0 (PlayStation 4 WebMAF) AppleWebKit/605.1.15 (KHTML, like Gecko) WebMAF/v3.2.6-0-g6002f178 SDK: (0x12508031u), Built: J
+Android4~Android n1 k1 w1 H100% x1.75 | Mozilla/5.0 (Linux; Android 10; S8 Build/Android4.4.4; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/111.0.5563.11
+Chr0me~Chrome n1 k1 w1 H100% x1.66 | Mozilla/5.0 (Web0S; Linux/SmartTV) AppleWebKit/537.36 (KHTML, like Gecko) Chr0me/38.0.2125.122 Safari/537.36 LG Browser/8.00.00(LG
+macintosh~Macintosh n1 k1 w1 H100% x56.84 | (same all-lowercase UA as chrome~Chrome)
+mozilla~Mozilla n1 k1 w1 H100% x56.84 | (same all-lowercase UA)
+IPhone~iPhone n1 k1 w1 H0% x0.00 | Mozilla/5.0 (2927MB; 720x1496; 160x160; 360x748; IPhone U2; 10) AppleWebKit/537.36 (KHTML, like Gecko)  ROBLOX Android App 2.746.1
+firefox~Firefox n1 k1 w1 H0% x0.00 | firefox Token/mUKMSADvasdvXp9yVXiaJIp575kLQD9ukiSqKNwqI-m141850925
+safari~Safari n1 k1 w1 H100% x56.84 | (same all-lowercase UA)
+intel~Intel n1 k1 w1 H100% x56.84 | (same all-lowercase UA)
+Compatible~compatible n1 k1 w1 H100% x1.66 | (same LG Chr0me UA)
+Android16~Android n1 k1 w1 H0% x0.00 | Mozilla/5.0 (Linux; Android 16; SM-A065M Build/BP2A.250605.031.A3; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/1
+-- Reading: most candidates are app names, phone models or ROM build IDs (not browser-written slots). Real typos sit in browser-written
+-- slots: "Andriod 11.1", "ApplewebKit/", "CHROME/", "AppleWebkit/", an all-lowercase UA. Deliberate TV variants: "Andr0id" (Sony BRAVIA), "Chr0me" (LG webOS).

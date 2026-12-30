@@ -1,0 +1,37 @@
+word,slot,status,meaning,source
+Mozilla,product token before /,correct,every browser UA starts Mozilla/5.0,list
+AppleWebKit,product token before /,correct,engine token,list
+Chrome,product token before /,correct,,list
+Chromium,product token before /,correct,,list
+Safari,product token before /,correct,,list
+Firefox,product token before /,correct,,list
+Version,product token before /,correct,Safari / WebView version,list
+Gecko,product token before /,correct,,list
+Mobile,product token before /,correct,,list
+CriOS,product token before /,correct,Chrome on iOS,list
+FxiOS,product token before /,correct,Firefox on iOS,list
+EdgiOS,product token before /,correct,Edge on iOS,list
+SamsungBrowser,product token before /,correct,,list
+HeadlessChrome,product token before /,correct,correct spelling but caught by the automation rule (Bad),list
+Android,OS word before its version number,correct,,list
+Windows,OS word before its version number,correct,,list
+iPhone,OS word before its version number,correct,,list
+Andr0id,OS word,deliberate variant (protect),Sony BRAVIA TV writes it on purpose; 14 sampled hits on 7 keys; High lift 0.83,q4
+Chr0me,product token,deliberate variant (protect),LG webOS TV writes it on purpose,q4
+Andriod,OS word,typo seen (Bad),"Andriod 11.1 with ApplewebKit, CHROME/ and MOBILE SAFARI/537.3 in the same UA",q4
+ApplewebKit,product token,typo seen (Bad),wrong case; same UA as Andriod,q4
+AppleWebkit,product token,typo seen (Bad),wrong case; old LG phone UA (6 hits; High lift 2.37),q4
+CHROME,product token,typo seen (Bad),all caps; same UA as Andriod,q4
+mozilla,product token,typo seen (Bad),whole UA lower-cased (2 hits; 100% High; lift 43),q4
+WindowsCE,OS word,typo seen (Bad),"WindowsCE 6.0 with Firefox 4 (real Windows CE writes ""Windows CE"")",q4
+Mzoilla,product token,example typo (Bad),from the user's list; not seen in the sample,user
+Androd,OS word,example typo (Bad),from the user's list; not seen in the sample,user
+Chrom,product token,example typo (Bad),from the user's list; not seen in the sample,user
+Safri,product token,example typo (Bad),from the user's list; not seen in the sample,user
+CrOS,OS word,look-alike (not a typo),ChromeOS platform token; looks like CriOS,q4
+android@,app token,look-alike (not a typo),Ecosia browser app adds (Ecosia android@...),q4
+mobile.meerkat,app name,look-alike (not a typo),iOS app name,q4
+build,app token,look-alike (not a typo),ChatGPT desktop app writes '; build )',q4
+iPhone9 / iPhone8 / iPhone16 / iphone16,device model,look-alike (not a typo),"model ids such as iPhone9,4 (Roblox app) and iphone16,2 (Weibo app)",q4
+Vision / itel / Linx / Verizon,device or carrier name,look-alike (not a typo),phone model or carrier names near Version / Intel / Linux,q4
+AndroidTV / AndroidId / Android12 / Android13,app or model token,look-alike (not a typo),written by apps and TV builds,q4
