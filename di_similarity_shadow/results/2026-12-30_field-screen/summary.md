@@ -81,3 +81,8 @@ Written by the main session.
 - Most rules have fewer than 30 labels, except iOS + monitor size, 800×600, field missing and no taskbar.
 - The step-1 format and plausibility counts are sampled (1-in-256; iOS sizes 1-in-64).
 - The lists of Apple phone and iPad sizes are from the data plus known Apple sizes. New models will need adding (as with new OS versions).
+
+
+## Update (30 Dec, later): Uber like-for-like
+
+The "2 Uber genuine labels" behind keeping iOS + PC-monitor screen at strong Suspicious do not hold up once Uber is compared like with like (`../2026-12-30_uber-like-for-like/summary.md`). Of the challenged sessions, 57% **solve** the challenge, and 0 of 17,489 December passers are genuine (about 4,600 expected at Uber's mobile rate). It is now a **Bad candidate**; the user decides.

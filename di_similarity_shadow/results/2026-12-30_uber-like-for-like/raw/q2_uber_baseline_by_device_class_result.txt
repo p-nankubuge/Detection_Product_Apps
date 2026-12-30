@@ -1,0 +1,7 @@
+win | cls | sessions | challenged | chal_verified | chal_pass_pct | legit_chal_verified | legit_pct_of_chal_verified
+Nov 11-13 | desktop | 42,715,164 | 30,026,352 | 1,999,333 | 6.66 | 2,410 | 0.12
+Nov 11-13 | mobile | 20,728,890 | 1,719,023 | 340,347 | 19.80 | 2,130 | 0.63
+Nov 11-13 | other | 287,190 | 31,170 | 574 | 1.84 | 3 | 0.52
+Dec 2-4 | desktop | 28,591,056 | 18,288,790 | 1,229,154 | 6.72 | 7,068 | 0.58
+Dec 2-4 | mobile | 37,818,818 | 18,459,916 | 91,380 | 0.50 | 24,076 | 26.35
+Dec 2-4 | other | 902,509 | 363,606 | 5,128 | 1.41 | 109 | 2.13

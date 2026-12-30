@@ -144,6 +144,8 @@ So a 2b session that passes a challenge is about **11× less likely** to be a ge
 | **Neutral** | 5b (dropped from Suspicious), 2a, 2c, 3b, 5a, 6b, 7b, 7c, 8a |
 | **Good / reference** | 2d desktop touch laptops; 3c iPad/iPhone desktop mode (but watch Roblox); 8b |
 
+**Uber like-for-like re-check (`../2026-12-30_uber-like-for-like/summary.md`):** 2b, 1c and screen S6 become **Bad candidates**. Half of the 1c and S6 sessions that Uber challenges solve the challenge, yet almost none are genuine. 6a's December comparison supports Bad (0.19×). 5a, 5b, 7c, 8a and 4b are confirmed **never Bad**: real Uber users who pass the challenge carry them.
+
 None is Bad yet. Every strong check either has a genuine label in one window or, for 9, rests on one key.
 
 ## Not done / caveats
