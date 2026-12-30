@@ -88,7 +88,7 @@ Format: fraud let through (expected at random) → lift. Genuine: actual (expect
 
 | Check | 11–13 Nov | 2–4 Dec | Keys behind the December result | Verdict |
 |---|---|---|---|---|
-| **2b** phone with touch points, touch events off | 1,890 (195) → 9.7; genuine 1 (3) | 574 (78) → 7.4; genuine 6 (5.8) | Blizzard 404 (61), Payoneer 91 (8.6), Badoo Web 52 (4.8), Badoo SMS Web 27 (3.4). Uber genuine 6 (4.7): about random | **Held** |
+| **2b** phone with touch points, touch events off | 1,890 (195) → 9.7; genuine 1 (3) | 574 (78) → 7.4; genuine 6 (5.8) | Blizzard 404 (61), Payoneer 91 (8.6), Badoo Web 52 (4.8), Badoo SMS Web 27 (3.4). Uber genuine 6 (4.7) looks random, but is 11× below normal once only challenged sessions are compared (see `q16`) | **Held, strongest** |
 | **1c** mobile flag, 0 touch points | 371 (86) → 4.3; genuine 0 | 66 (9.4) → 7.0; genuine 6 (32) | Badoo Web 46 (4.6), DigitalOcean 11 (2.4). Uber genuine well *below* random | **Held** |
 | **6a** iPhone cores ≠ 4 | 54 (14) → 3.8; genuine 9 (0.4), all Uber | 35 (4.7) → 7.5; genuine 3 (3.1) | 5 keys: Bumble SMS Mobile 11 (2.8), Badoo SMS Web 9 (0.7), Payoneer 4 (0.4), GitLab 4 (0.3), Badoo Social Mobile 4 (0.1) | **Held**, more keys than in Nov |
 | **3a** Mac + touch points ≠ 5 | 8 (0.5); genuine 2 (0.4) | 29 (4.2) → 6.9; genuine 2 (0.4) | (too few per key) | **Held**; genuine also above random both times |
@@ -129,11 +129,17 @@ Format: fraud let through (expected at random) → lift. Genuine: actual (expect
 - **Only 3,688 of Uber's 2b sessions went through transparently (no challenge)**, and 2,598 of those were verified. These are the ones a 2b penalty would change. 86% of the transparent Android ones (3,145 of 3,677) were rated High, yet they were still let through without a challenge.
 - **Uber's genuine labels only ever land on challenged sessions:** 0 labels on 19.4 million transparent sessions, 24,071 on challenged ones. So Uber's "genuine" means "a person who was challenged and passed", and Uber says nothing about transparent traffic. This also answers the open question of which sessions Uber labels.
 
+**Correction to the 2b reading (user, 30 Dec):** the "Uber genuine about random" figure above (6 vs 4.7) compared 2b against *all* verified Uber sessions, most of which are transparent and can never be labelled. Comparing like with like, **challenged and then verified**:
+- 2b: 257 sessions (227 Android + 30 iOS), 6 genuine labels = **2.3%**.
+- Other Uber mobile: 91,123 sessions, 24,071 genuine labels = **26%**.
+
+So a 2b session that passes a challenge is about **11× less likely** to be a genuine Uber user. Combined with the 0.02% pass rate, **2b is strong on Uber too, not neutral**. It goes to the top of strong Suspicious. It is not Bad, because 6 genuine labels remain (4 Android, 2 iOS). It is the first candidate for Bad if those 6 turn out to be one app or WebView. (Approximation: labels were counted on all sessions in each group, not only verified ones.)
+
 ## Classification (updated after both windows; supersedes the November-only proposal)
 
 | Class | Check |
 |---|---|
-| **Strong Suspicious** | 2b phone OS with touch points but touch events off; 1c mobile flag with 0 touch points (non-standard platform); **6a iPhone cores ≠ 4, non-Brave (user leans Bad; D-23)**; 9 exotic platform (SPARC / BSD / Solaris / GNU / amd64 / ia32) |
+| **Strong Suspicious** | **2b (strongest; first Bad candidate)** phone OS with touch points but touch events off; 1c mobile flag with 0 touch points (non-standard platform); **6a iPhone cores ≠ 4, non-Brave (user leans Bad; D-23)**; 9 exotic platform (SPARC / BSD / Solaris / GNU / amd64 / ia32) |
 | **Suspicious** | 3a Mac + touch points ≠ 5; 6c Mac Safari cores ∉ {4, 8}; 6e cores > 64 (already mostly High); 7a cookies disabled (Roblox only, untested in Dec); **campaign-dependent:** 1a, 1b, 4a, 4b, 6d |
 | **Neutral** | 5b (dropped from Suspicious), 2a, 2c, 3b, 5a, 6b, 7b, 7c, 8a |
 | **Good / reference** | 2d desktop touch laptops; 3c iPad/iPhone desktop mode (but watch Roblox); 8b |
