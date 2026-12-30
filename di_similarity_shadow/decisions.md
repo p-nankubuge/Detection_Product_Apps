@@ -2,7 +2,19 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
-## 30 Dec 2026 (latest): Bad by logic; Suspicious graded on all keys
+## 30 Dec 2026 (latest): UA field
+
+### D-26. UA field: Bad / Strong / Medium (PROPOSED, awaiting user)
+
+- **Proposed Bad by logic (proxy agrees):** U4 headless / automation token; U5 declared crawler / bot; U6 Chrome version never shipped (> stable + 3); U7a Chrome build number doesn't match its version (plain Chrome / WebView UA); U9b Windows NT version that doesn't exist (excluding Adobe Creative Cloud); U13 iPhone / iPad UA with Chrome's engine 537.36; U14w Windows UA with Apple's engine 605.
+- **Proposed Strong:** U2b browser UA not starting `Mozilla/5.0 (` (no bot token, not Roblox app).
+- **Proposed Medium:** U16 plain desktop Chrome showing its full version (Strong-leaning: fails only Dec High lift, driven by one key); U17 plain Android Chrome with a real model; U19b desktop Chrome >= 2 years old (Strong if the ceiling fix is adopted); U7b; U15b; U14a; U1 typos.
+- **Neutral / Good (real apps):** Adobe Creative Cloud `NT 10.0.0` (Good); Android > 17 (UC / Samsung browsers); iOS 19_0; macOS 10_15_8+; broken spacing.
+- **Lesson:** "impossible for a browser" is not always "impossible for a real user": apps write their own UAs. Bad keeps only strings where no real app was found and the proxy agrees. This corrects the spec's N2 example (iOS 19 is seen on real iPhones).
+- **Open question (ceiling fix):** count a key as "up" also when its normal High rate is >= 60% and the rule's sessions there are >= 95% High (1.5x is impossible otherwise). Changes U19b to Strong; device_params rules not re-run.
+- **Full table:** `results/2026-12-30_field-ua/summary.md`.
+
+## 30 Dec 2026: Bad by logic; Suspicious graded on all keys
 
 ### D-25. Bad is decided by logic; Strong / Medium by an all-keys proxy (supersedes the edge-case thresholds in D-24)
 

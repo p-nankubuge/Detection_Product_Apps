@@ -122,6 +122,7 @@ Design agreed 24 Nov. The new DI keeps **three** reference lists, not one:
 | **Suspicious** | Signatures that break a **soft** rule: impossible for a browser but explainable by something legitimate (TLS-inspection proxies, old embedded clients), or rules with a measured false-positive rate (today C2, C3, N9–N11, see run 2) | Weighted penalty (below) |
 | ↳ **Strong Suspicious** (D-25, 30 Dec) | On all keys, rated High ≥ 1.5× the key's normal on both dates, on at least half of the keys it hits (≥ 3 keys); no per-key exceptions | Subtract the culprit field's **full** weight, cap at **Band C** (proposed) |
 | ↳ **Medium Suspicious** (D-25) | Raised on one date only, on fewer than half of its keys, or on 1–2 keys only | Subtract **half** the culprit field's weight (proposed) |
+| ↳ UA field lists (D-26, proposed) | Bad: headless / automation token, declared bot, Chrome version never shipped, Chrome build ≠ version, Windows NT that doesn't exist, iPhone with engine 537.36, Windows with engine 605. Strong: UA not starting `Mozilla/5.0 (`. Medium: unreduced Chrome UAs, old desktop Chrome, OEM engine / build oddities, typos | `results/2026-12-30_field-ua/summary.md` |
 
 Every bad or suspicious entry records its **culprit**: the field-value pair(s) that break the rule, e.g. `os = iOS` + `webgl_renderer ~ SwiftShader`, or `os = Windows` + `ja4 cipher hash = a09f3c656075`. The culprit is usually a **pair**, not a single value: SwiftShader alone is fine on Linux (List A cap only), and a Safari JA4 alone is fine on a Mac.
 
@@ -181,7 +182,7 @@ Each must be measured on clean traffic for false positives before being proposed
 | # | Idea | Example |
 |---|---|---|
 | N1 | UA OS ≠ reported `os` | UA says iPhone, `os` says Windows |
-| N2 | UA OS version ≠ reported OS version, or a version that never shipped | iOS 19.x in UA when no such release exists |
+| N2 | UA OS version ≠ reported OS version, or a version that never shipped | `Windows NT 11.0`; Chrome 777. **Not** iOS 19_0 or macOS 10_15_8: both are seen on real devices on many keys at normal risk (30 Dec, `results/2026-12-30_field-ua`); apps such as Adobe Creative Cloud (`NT 10.0.0`) and UC Browser (`Android 29`) also write non-existent versions |
 | N3 | Browser version impossible for OS version | Safari 26 on iOS 15 |
 | N4 | Screen impossible for OS / device class | Desktop resolution on an "iPhone"; phone resolution on Windows desktop with no touch |
 | N5 | navigator.platform ≠ OS | `Win32` on iOS; `MacIntel` on Android |
