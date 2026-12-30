@@ -1,0 +1,12 @@
+A Dec frozen Win Chrome (Win64; x64): n116127 median major 158.000 | share <=132: 6.1%
+A Nov frozen Win Chrome (Win64; x64): n106888 median major 157.000 | share <=132: 5.7%
+B Dec WOW64 Chrome 132.0.0.0 exact: n702 distinct dp 64 distinct screen 50 distinct dp+screen 139
+B Nov WOW64 Chrome 132.0.0.0 exact: n552 distinct dp 60 distinct screen 49 distinct dp+screen 131
+C Dec WOW64 Chrome major 109: 57
+C Dec WOW64 Chrome major 122: 21
+C Dec WOW64 Chrome major 132: 704
+C Dec WOW64 Chrome major 148: 160
+C Nov WOW64 Chrome major 109: 58
+C Nov WOW64 Chrome major 122: 43
+C Nov WOW64 Chrome major 132: 552
+C Nov WOW64 Chrome major 148: 63

@@ -282,6 +282,37 @@ T1 is now a small rule. It catches only real misspellings of browser words (for 
 
 **Examples (q9):** the same top UAs as round 3 for every key except Payoneer, where only the V8 desktop UAs remain.
 
+## Round 6 (30 Dec): tracing the Payoneer desktop V8 cluster (q13, q14, q15)
+
+**Question:** after round 5, the only UA flag left on Payoneer Login Prod K2 (`EE844FC3`) is **V8 (Strong)** on desktop. V8 means desktop Chrome 110 or newer whose platform text is not one of the frozen values real Chrome writes. On this key almost none of these sessions are rated High. Are they fakes, or is V8 wrong here?
+
+**Background (why V8 exists):** since version 110, Chrome writes a fixed ("frozen") platform text. On Windows it is always `Windows NT 10.0; Win64; x64`, whatever the real Windows version or 32/64-bit, and the version always ends in `.0.0.0`. So a UA with Chrome `132.0.0.0` (new format) next to `Windows NT 10.0; WOW64` (old platform text) can't come from Chrome itself. Something wrote that string.
+
+**What we found (3 Dec, all sessions, unsampled):**
+- **Size:** 1,509 of 191,505 desktop sessions (0.8%). On 12 Nov there were 1,152, so this is steady traffic, not a one-day burst.
+- **How DI and the customer saw them:**
+
+  | | V8 sessions | Other desktop |
+  |---|---|---|
+  | Rated High | 0.1% | 0.2% |
+  | Challenged | **1.9%** | 0.9% |
+  | Verified | 98.3% | 99.3% |
+
+  On this proxy key DI rates almost nothing High, so the High comparison says little. The challenge rate is about **2× normal**.
+- **The strings (q13):** 1,064 (70%) have `WOW64`. The top UA alone, `Windows NT 10.0; WOW64 … Chrome/132.0.0.0`, accounts for 702. 352 claim Windows 7 / 8 with Chrome 110+, which real Chrome stopped supporting after version 109 (these also hit K4). Mac versions that real Chrome no longer writes, such as `10_13_3` and `10_16_0`, make up a small tail. 15 sessions carry a bug-bounty researcher's tag in the platform text, and none of them were verified (the handle is redacted in the result file).
+- **The version is stuck (q15):** normal Payoneer Windows Chrome is at major version 157 (Nov) and 158 (Dec). Only about 6% is at 132 or older. The WOW64 strings say Chrome **132 on both dates** (552 in Nov, 704 in Dec), with 148 as the second most common. Real Chrome updates itself, so a version that doesn't move over three weeks means the string is **hard-coded** by some tool.
+- **Many machines, not one (q15):** the 702 sessions with the top UA come from 139 different device_params + screen combinations, with 4 to 16 CPU cores and about 50 screen sizes. Device_params is coarse, so this is a lower bound. It is not a single bot box. 50% use a 1920×1040 screen, compared with 12% for normal traffic, which is a hint that one common setup is behind many of them.
+- **No help from JA4 or WebGL:** all of them use the customer's proxy JA4, like everyone else on this key. The WebGL part of the signature only holds the shading-language text, which is the same for nearly all traffic.
+- **Other keys (q14):** the same three UA strings appear on 24 other keys, 70 sampled sessions on 3 Dec (about 2,200 a day). 19% of those are High, and Amazon IDS sees them at 88% High. So the string is not Payoneer-only, and elsewhere it leans risky.
+
+**Answer:** this is a **hard-coded UA string used by a tool**: a UA switcher, an anti-detect / multi-account browser, or a desktop app that embeds Chromium and sets its own UA. Many different people use it, most pass Payoneer's checks, and they are challenged about twice as often as normal. We can't tell from this data which tool it is.
+
+**What this means for the grades:**
+- **V8 stays Strong, not Bad.** The string is impossible for real Chrome, but the browser underneath may be a real Chromium fork (for example one that still runs on Windows 7), and the people behind it mostly pass. This is exactly the "Strong needs other weights before Bad" case from D-25.
+- On other keys the same string is 19% High overall. So V8 is worth more when combined with a second signal (for example never-seen device, high velocity, or a datacenter IP). That belongs in the combinations step.
+- The Windows 7/8 part (352 sessions) is already covered by K4 (Medium). V8 takes priority because it is the stronger tier.
+- **Nothing to fix in the rule.** Unlike T1 in round 4, V8 fired correctly: the strings really are not what Chrome writes.
+
 ## What was not done
 
 - **Sampling:** 1/32, one day per date. Rare rules (U6 in Dec, U9b, U13 in Dec, U14) have < 70 sampled hits; they rest on logic.
@@ -294,5 +325,6 @@ T1 is now a small rule. It catches only real misspellings of browser words (for 
 - **Round 2 (q5/q6):** the V9m and O1 rules have known bugs (see the table); the corrected versions were not run. The O2 split (Windows/Linux vs Mac iPad in-app) and the A2 "starts with the library name" version were reasoned from the q6 examples, not measured. q6 shows only the top 3 UAs per rule (first 110 characters), so smaller clusters were not looked at. The q5 run dropped its example column because the response was too big for the tool.
 - **K6 and V8 each have a 0% High cluster** (iOS 14_4 + `Version/26.6`; `X11; Ubuntu` Chrome 158) that was not traced to an app or key.
 - **Round 3 (q7–q9):** the per-key view uses 3 Dec only (q7 uses both dates) and only round-2 rules. Round-1 Bad rules (U4–U14) are not in the tiers, apart from A1 = U4. Mobile / desktop is decided from UA words alone (an iPad in desktop mode counts as desktop). The Payoneer mobile Bad cluster and the DoorDash `X11; Ubuntu` cluster were not traced. No truth-data check.
-- **Round 4 (q10–q12):** the Payoneer trace covers one key and one day, 3 Dec, unsampled. q7–q9 were re-run with both T1 fixes in round 5. Payoneer's V8 desktop hits (`Windows NT 10.0; WOW64`) and the DoorDash `X11; Ubuntu` cluster were not traced.
+- **Round 4 (q10–q12):** the Payoneer trace covers one key and one day, 3 Dec, unsampled. q7–q9 were re-run with both T1 fixes in round 5. The DoorDash `X11; Ubuntu` cluster was not traced (Payoneer V8: see round 6).
 - **Round 5:** T1 now has too few hits to grade with the proxy, so it rests on logic alone. q4–q6 (round 2) and the round-2 grade table were not re-run, so their T1 rows still show the old rule. The lower-case exception covers only `version`, `android` and `mobile`. Other app words that copy a browser word in lower case (for example `chrome/`) would still count, but none showed up. No truth-data check.
+- **Round 6 (q13–q15):** Payoneer V8 traced on one key, using 12 Nov and 3 Dec. We did not identify the tool that writes the string: the data has no GPU renderer, client hints or extension info. The JA4 is the customer's proxy, so it tells us nothing. The device count is a lower bound because device_params is coarse. The other-keys view is 1/32 sampled and covers only the top three strings. No truth-data check.

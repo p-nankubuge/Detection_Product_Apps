@@ -1,0 +1,73 @@
+A desk v8 n1509 H0.1% chal1.9% ver98.3%
+A desk ok n189996 H0.2% chal0.9% ver99.3%
+B pb v8: 948 / Windows NT 10.0; WOW64 / C110-157 H0 ver941
+B pb v8: 234 / Windows NT 6.1; Win64; x64 / C122-152 H0 ver232
+B pb v8: 86 / Windows NT 6.1; WOW64 / C110-148 H1 ver86
+B pb v8: 51 / Windows NT 10.0 / C110-157 H0 ver50
+B pb v8: 19 / X11; Ubuntu; Linux x86_64 / C156-158 H0 ver19
+B pb v8: 15 / Windows NT 10.0; Win64; x64, BugBounty_<handle> / C131-131 H0 ver0
+B pb v8: 15 / Windows NT 11.0; Win64; x64 / C132-135 H0 ver15
+B pb v8: 15 / Windows NT 6.3; Win64; x64 / C111-152 H0 ver15
+B pb v8: 11 / X11; Linux aarch64 / C126-158 H0 ver11
+B pb v8: 11 / Windows NT 7.1; Win64; x64 / C118-133 H0 ver11
+B pb v8: 11 / Windows NT 6.1 / C132-148 H0 ver11
+B pb v8: 10 / Windows NT 11.0; WOW64; x64 / C124-133 H0 ver10
+B pb v8: 9 / Windows NT 6.4; WOW64; x64 / C138-139 H0 ver9
+B pb v8: 9 / Macintosh; Intel Mac OS X 10_13_3 / C148-148 H0 ver9
+B pb v8: 9 / Windows NT 6.4; Win64; x64 / C113-136 H0 ver9
+B pb v8: 7 / Macintosh; Intel Mac OS X 10_14 / C143-146 H0 ver7
+B pb v8: 6 / X11; Linux i686 / C129-153 H0 ver6
+B pb v8: 5 / Windows NT 10.0; WOW64; x64 / C112-113 H0 ver5
+B pb v8: 5 / Macintosh; Intel Mac OS X 10_15_5 / C140-157 H0 ver5
+B pb v8: 4 / Windows NT 6.3; WOW64 / C132-152 H0 ver4
+B pb v8: 3 / Macintosh; Intel Mac OS X 10_14_6 / C138-143 H0 ver3
+B pb v8: 3 / Macintosh; Intel Mac OS X 10_15_3 / C157-157 H0 ver3
+B pb v8: 3 / Macintosh; Intel Mac OS X 10_15_0 / C157-157 H0 ver3
+B pb v8: 3 / Macintosh; Intel Mac OS X 10_16_0 / C148-148 H0 ver3
+B pb v8: 2 / Macintosh; Intel Mac OS X 10_14_1 / C151-151 H0 ver2
+B pb v8: 2 / Windows NT 7.1; WOW64; x64 / C122-133 H0 ver2
+B pb v8: 2 / Macintosh; Intel Mac OS X 10_15 / C145-145 H0 ver2
+B pb v8: 1 / Macintosh; Intel Mac OS X 11_11 / C152-152 H0 ver1
+B pb v8: 1 / Macintosh; Intel Mac OS X 10_15_1 / C138-138 H0 ver1
+B pb v8: 1 / Macintosh; Intel Mac OS X 12_2_1 / C153-153 H0 ver1
+B pb v8: 1 / Macintosh; Intel Mac OS X 11_3_1 / C157-157 H0 ver1
+B pb v8: 1 / Macintosh; Intel Mac OS X 10_13_6 / C143-143 H0 ver1
+B pb v8: 1 / Windows NT 6.3 / C110-110 H0 ver1
+B pb v8: 1 / Macintosh; Intel Mac OS X 10_13_5 / C145-145 H0 ver1
+B pb v8: 1 / Windows NT 6.2; Win64; x64 / C137-137 H0 ver1
+B pb v8: 1 / Macintosh; Intel Mac OS X 10_12_6 / C157-157 H0 ver1
+B pb v8: 1 / Macintosh; Intel Mac OS X 11_2_3 / C156-156 H0 ver1
+B pb v8: 1 / Macintosh; Intel Mac OS X 10_15_4 / C157-157 H0 ver1
+C ua v8: 702 / Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36
+C ua v8: 171 / Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36
+C ua v8: 160 / Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36
+C ua v8: 71 / Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Safari/537.36
+C ua v8: 28 / Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.6261.95 Safari/537.36
+C ua v8: 18 / Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36
+D ja4 ok: 189996 t13d1311h1_a44d0ee8b3cc_485d6013ba69
+D ja4 v8: 1504 t13d1311h1_a44d0ee8b3cc_485d6013ba69
+D ja4 v8: 5 t13d9113h1_0d5420ba6086_d35e051558a7
+E os/br v8: 1037 Windows / Chrome / sigos Windows::10
+E os/br v8: 331 Windows / Chrome / sigos Windows::7
+E os/br v8: 25 Windows / Chrome / sigos Windows::11
+E os/br v8: 20 Windows / Chrome / sigos Windows::8.1
+E os/br v8: 19 Ubuntu / Chrome / sigos Ubuntu::
+E os/br v8: 17 GNU/Linux / Chrome / sigos GNU/Linux::
+F scr/gl v8: 86 1920,1040::1920,1080 / 7300c23f4e6fa34e534fc99c1b628588::WebGL 1.0 (OpenGL ES 2.0 Chromium)::
+F scr/gl v8: 69 1920,1040::1920,1080 / 7300c23f4e6fa34e534fc99c1b628588::WebGL 1.0 (OpenGL ES 2.0 Chromium)::
+F scr/gl v8: 46 1920,1040::1920,1080 / 7300c23f4e6fa34e534fc99c1b628588::WebGL 1.0 (OpenGL ES 2.0 Chromium)::
+F scr/gl v8: 36 1920,1040::1920,1080 / 7300c23f4e6fa34e534fc99c1b628588::WebGL 1.0 (OpenGL ES 2.0 Chromium)::
+F scr/gl v8: 34 1920,1040::1920,1080 / 7300c23f4e6fa34e534fc99c1b628588::WebGL 1.0 (OpenGL ES 2.0 Chromium)::
+F scr/gl v8: 32 1920,1040::1920,1080 / 7300c23f4e6fa34e534fc99c1b628588::WebGL 1.0 (OpenGL ES 2.0 Chromium)::
+F scr/gl v8: 29 1920,1032::1920,1080 / 7300c23f4e6fa34e534fc99c1b628588::WebGL 1.0 (OpenGL ES 2.0 Chromium)::
+F scr/gl v8: 27 1920,1040::1920,1080 / 7300c23f4e6fa34e534fc99c1b628588::WebGL 1.0 (OpenGL ES 2.0 Chromium)::
+G dp v8: 205 Win32::0::1::24::4::1::1::0::1::0::0::0::CA17D
+G dp v8: 202 Win32::0::1::24::12::1::1::0::1::0::0::0::CA17D
+G dp v8: 108 Win32::0::1::24::8::1::1::0::1::0::0::0::CA17D
+G dp v8: 67 Win32::0::1::24::16::1::1::0::1::0::0::0::CA17D
+G dp v8: 67 Win32::0::1::32::12::1::1::0::1::0::0::0::CA17D
+H pb ok: 138718 / Windows NT 10.0; Win64; x64
+H pb ok: 31989 / Macintosh; Intel Mac OS X 10_15_7
+H pb ok: 7664 / Windows NT 10.0; Win64; x64; rv:161.0
+H pb ok: 5483 / X11; Linux x86_64
+H pb ok: 970 / Macintosh; Intel Mac OS X 10.15; rv:161.0

@@ -1,0 +1,28 @@
+A gl ok: 170235 (89.6%) WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)
+A gl ok: 12656 (6.7%) WebGL GLSL ES 1.0
+A gl ok: 6080 (3.2%) WebGL GLSL ES 1.0 (1.0)
+A gl v8: 1481 (98.1%) WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)
+A gl ok: 957 (0.5%) --
+A gl v8: 27 (1.8%) --
+A gl ok: 12 (0.0%) WebGL GLSL ES
+A gl v8: 1 (0.1%) WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)
+B scr ok: 27292 (14.4%) 1920,1032::1920,1080
+B scr ok: 23225 (12.2%) 1920,1040::1920,1080
+B scr ok: 17960 (9.5%) 1536,816::1536,864
+B scr ok: 7991 (4.2%) 1366,728::1366,768
+B scr v8: 760 (50.4%) 1920,1040::1920,1080
+B scr v8: 148 (9.8%) 1920,1032::1920,1080
+B scr v8: 74 (4.9%) 2560,1400::2560,1440
+B scr v8: 31 (2.1%) 1536,824::1536,864
+C payoneer Nov desk v8 n1152 of 172394 | top3 UAs n731 H3 chal3 ver1145
+C payoneer Dec desk v8 n1509 of 191492 | top3 UAs n1033 H1 chal29 ver1484
+D top3 other keys (1/32 Dec): 70 sess, H19% ver69% keys 24
+E top3 by key: B7D8911C n9 H0% ver78%
+E top3 by key: 56938EF5 n8 H88% ver0%
+E top3 by key: FDED3FA5 n7 H0% ver86%
+E top3 by key: 5B6F3411 n6 H0% ver100%
+E top3 by key: AD73B601 n5 H0% ver20%
+E top3 by key: F5675B21 n4 H0% ver100%
+E top3 by key: BBCC314C n3 H100% ver33%
+E top3 by key: 30000F36 n3 H33% ver67%
+F payoneer Dec v8 with Windows 7/8 + Chrome>=110 (K4): 352 of 1509 | WOW64 1064 | BugBounty 15
