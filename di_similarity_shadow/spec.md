@@ -118,10 +118,10 @@ Design agreed 24 Nov. The new DI keeps **three** reference lists, not one:
 | List | What goes in | Effect |
 |---|---|---|
 | **Good** (whitelist) | Signatures that pass every impossible-combination check and meet eligibility | Similarity scores against it (as above) |
-| **Definitely bad** | Signatures that break a **hard** rule: a combination no legitimate setup can produce (List B, C1, an OS version that never shipped) | Hard override (below) |
+| **Definitely bad** | Signatures that break a **hard** rule: a combination no legitimate setup can produce (List B, C1, an OS version that never shipped). Decided by logic, not truth data (D-25). Bad is DI's verdict, not a block; mitigation is decided elsewhere | Hard override (below) |
 | **Suspicious** | Signatures that break a **soft** rule: impossible for a browser but explainable by something legitimate (TLS-inspection proxies, old embedded clients), or rules with a measured false-positive rate (today C2, C3, N9–N11, see run 2) | Weighted penalty (below) |
-| ↳ **Strong Suspicious** (D-24, 30 Dec) | Fraud above random in both windows, edge-case rate < 0.5% (real users among hits that got through), not favoured by real users on any genuine-label key | Subtract the culprit field's **full** weight, cap at **Band C** (proposed) |
-| ↳ **Medium Suspicious** (D-24) | Some fraud signal, but only in one window (campaign), or failing the edge-case or per-key test | Subtract **half** the culprit field's weight (proposed) |
+| ↳ **Strong Suspicious** (D-25, 30 Dec) | On all keys, rated High ≥ 1.5× the key's normal on both dates, on at least half of the keys it hits (≥ 3 keys); no per-key exceptions | Subtract the culprit field's **full** weight, cap at **Band C** (proposed) |
+| ↳ **Medium Suspicious** (D-25) | Raised on one date only, on fewer than half of its keys, or on 1–2 keys only | Subtract **half** the culprit field's weight (proposed) |
 
 Every bad or suspicious entry records its **culprit**: the field-value pair(s) that break the rule, e.g. `os = iOS` + `webgl_renderer ~ SwiftShader`, or `os = Windows` + `ja4 cipher hash = a09f3c656075`. The culprit is usually a **pair**, not a single value: SwiftShader alone is fine on Linux (List A cap only), and a Safari JA4 alone is fine on a Mac.
 

@@ -68,3 +68,10 @@ All keys except the Arkose QA key; sessions created **12 Nov** and **3 Dec** 202
 - High risk is partly set by DI itself (a low dictionary match feeds the risk). So a rule that tracks "low dictionary match" will look raised on this proxy. That is acceptable for "can DI carry this signal", but it is not independent proof.
 - 1/32 sample on one day per date. Rare rules (C9, C1a, C3a, C6c) have few sampled hits.
 - "Keys up" uses a 1.5× High-rate threshold per key with ≥ 30 sampled hits.
+
+## Decisions (user, 30 Dec, final)
+
+- **Bad:** 2b, 1c, S6 iOS + monitor screen, **iPhone > 6 cores (not Brave)**, **platform `Windows` / `Android`**.
+- **Cut-offs accepted** as above.
+- **No per-key exceptions** (Uber included): the "Uber per-key exception" notes in the table no longer apply.
+- **Bad is a verdict, not a block.** Mitigation is decided outside DI.

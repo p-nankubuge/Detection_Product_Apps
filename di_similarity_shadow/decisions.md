@@ -12,6 +12,9 @@ Choices made while building the shadow evaluator, with the alternatives consider
 - **Proposed cut-offs (main session):** Strong = High lift ≥ 1.5× the key's normal on both dates and raised on at least half of its keys (≥ 3 keys); Medium = one date only, fewer than half of its keys, or 1–2 keys; Neutral = lift < 1.2 or below 1.5 on both. Full table: `results/2026-12-30_suspicious-all-keys-proxy/summary.md`.
 - **Proposed Bad by logic (awaiting user):** iPhone reporting > 6 cores; platform `Windows` / `Android`. C1a (iPhone/iPad with 0 touch points) suggested Strong only, because DevTools emulation can produce it.
 - **D-24 edge-case rule:** kept as information, no longer a gate for Bad.
+- **Confirmed (user, 30 Dec):** **iPhone reporting more than 6 CPU cores** (not Brave) and **platform `Windows` / `Android`** are **Bad**. The Strong / Medium cut-offs above are accepted.
+- **Decided (user):** **no per-key exception for Uber** (or any key). A Strong rule stays Strong on every key; other weights decide whether a session ends up Bad overall.
+- **Decided (user):** **Bad is DI's verdict, not an action.** It means "this product says the device is bad". How a customer or the platform mitigates (challenge, block, harder puzzle) is a separate decision outside DI.
 
 ## 30 Dec 2026 (final): Bad promotions, Strong / Medium split, edge-case rule
 
