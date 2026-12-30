@@ -1,0 +1,5 @@
+All keys except synthetics, 13 Nov 2026, 1-in-256 sample. Shape of the screen field (digits collapsed to N).
+N,N::N,N | 281,213 sampled | 283 keys | 9.9% High | e.g. 1180,820::1180,820
+<null> (no fingerprint) | 13,019 | 25 keys | 1.2% High
+"::" (empty) | 1,551 | 33 keys | 84.5% High
+No other shapes: 0 sessions with letters, decimals, minus signs or extra parts.

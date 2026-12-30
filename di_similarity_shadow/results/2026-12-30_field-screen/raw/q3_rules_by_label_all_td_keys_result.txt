@@ -1,0 +1,14 @@
+26 truth-data keys (>= 30 labels), sessions created 11-13 Nov 2026, no sampling. exp = fraud labels expected if the rule hit at random within each key; lift = actual / expected.
+rule | keys | sessions | High% | verified | genuine | fraud | fraud(verified) | expected | lift
+S0 field missing | 26 | 3,270,900 | 1.6 | 3,182,033 | 2 | 930 | 929 | 478.8 | 1.94
+S1 empty "::" | 17 | 23,605,024 | 100.0 | 791 | 0 | 1 | 1 | 0.8 | 1.33
+S2 malformed | 0 sessions
+S3 zero size | 7 | 7,679 | 92.3 | 331 | 8 | 9 | 9 | 1.9 | 4.68
+S4 desktop available > screen | 9 | 3,075 | 14.5 | 1,873 | 0 | 1 | 1 | 0.9 | 1.16
+S5 800x600 | 13 | 130,886 | 74.1 | 28,713 | 0 | 218 | 218 | 100.1 | 2.18
+S6 iOS large screen (all) | 15 | 31,453 | 93.6 | 17,447 | 6 | 251 | 251 | 56.4 | 4.45
+S7 iOS size not on phone list | 10 | 1,030 | 44.9 | 183 | 19 | 1 | 1 | 0.3 | 3.36
+S8 implausible (<240 or >7680) | 12 | 5,356 | 18.4 | 2,529 | 0 | 1 | 1 | 2.9 | 0.34
+S9 desktop no taskbar | 25 | 4,977,442 | 38.7 | 2,277,104 | 450 | 25,642 | 25,620 | 9,803.2 | 2.61
+S10 mobile available sideways | 1 | 78,776 | 0.0 | 76,474 | 0 | 0 | 0 | 0 | -
+no rule | 26 | 51,343,761 | 14.8 | 30,932,192 | 8,611 | 209,572 | 208,397 | 224,982.8 | 0.93

@@ -1,0 +1,5 @@
+iOS sessions with long side > 1000, 26 truth-data keys, 11-13 Nov 2026. exp_* = labels expected if random within each key.
+group | keys | sessions | High% | verified | genuine | fraud(verified) | exp fraud | exp genuine | sizes
+a iPad size | 8 | 1,079 | 7.9 | 779 | 0 | 5 | 38.1 | 0.0 | 1366x1024 1376x1032 1112x834 1133x744 1024x768 1080x810 1180x820 1194x834 1210x834
+b standard PC monitor | 12 | 26,650 | 99.7 | 14,516 | 2 | 222 | 16.6 | 2.9 | 1920x1080 2560x1440 1366x768 1280x720/800/960 1440x900 1600x900 1680x1050 3440x1440 ...
+c other large | 11 | 3,724 | 74.8 | 2,152 | 4 | 24 | 1.7 | 0.4 | 2048x1536 1278x589 1500x1000 1728x1117 2825x1800 ... (looks like iOS apps in Mac windows)

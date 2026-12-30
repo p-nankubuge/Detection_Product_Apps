@@ -93,3 +93,9 @@ The pattern is an Android claim with platform "Linux x86_64", SwiftShader softwa
 - Move this group to **Bad**: an Android claim on an x86 desktop platform with software graphics.
 - Exception: keep the Android Studio emulator Suspicious, not Bad, because it is visible and named in the UA and renderer.
 - Not truth-checked: there are no labels on these keys.
+
+**Update (30 Dec, later): Uber's own labels.**
+- Uber SMS K1 sends truth data, but only genuine labels: 152,447 in November.
+- On 13 Nov, none of the 152,663 emulation-group sessions carry a label (1,804 labels fall on the key's other ~13M sessions).
+- So the labels neither confirm nor rule out that this traffic is automation.
+- Treat the Bad proposal for this group as unconfirmed on Uber until we see how Uber chooses which sessions to label.

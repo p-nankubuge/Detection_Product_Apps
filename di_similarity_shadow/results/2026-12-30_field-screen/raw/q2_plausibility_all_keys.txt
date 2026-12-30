@@ -1,0 +1,18 @@
+All keys except synthetics, 13 Nov 2026, 1-in-256 sample. desktop = Windows/OS X/Linux/Ubuntu/Chrome OS; mobile = iOS/iPadOS/Android.
+class | rule | sampled | keys | High% | verified% | example
+desktop | zero size | 87 | 11 | 49.4 | 41.4 | 0,0::0,0
+desktop | available bigger than screen | 55 | 9 | 50.9 | 38.2 | 1536,912::1228,768
+desktop | tiny (<240) | 38 | 1 | 7.9 | 0.0 | 10,10::10,10
+desktop | huge (>7680) | 8 | 2 | 0.0 | 100 | 6504,3496::13008,7318
+desktop | extreme aspect (>3.5) | 527 | 58 | 5.9 | 47.2 | 4096,921::4096,1152
+desktop | 800x600 | 976 | 39 | 44.7 | 32.7
+desktop | available = screen (no taskbar) | 17,829 | 176 | 25.3 | 62.2
+desktop | ok | 110,407 | 210 | 10.4 | 58.6
+mobile | zero size | 70 | 4 | 97.1 | 1.4
+mobile | available = screen turned sideways | 231 | 3 | 0.9 | 97.0 | 347,888::888,347
+mobile | 800x600 | 72 | 15 | 79.2 | 80.6
+mobile | stored long side first (normal format) | 141,263 | 212 | 4.2 | 75.7 | 844,390::844,390
+other OS | 800x600 | 574 | 37 | 80.1 | 30.0
+other OS | huge (>7680) | 156 | 3 | 100 | 19.9 | 10000,1920::10000,1920
+iOS physical sizes (1-in-64): Apple phone sizes 844x390, 956x440, 874x402, 852x393, 932x430, 896x414, 926x428, 812x375, 693x320, 667x375, 912x420, 736x414, 568x320 at 0.4-9% High;
+in-app / split sizes 678x466, 678x386, 678x457, 678x377, 871x669 at 0% High; PC monitor sizes (1920x1080, 2560x1440, 3440x1440, 3840x2160, 1366x768 ...) at 62-100% High.

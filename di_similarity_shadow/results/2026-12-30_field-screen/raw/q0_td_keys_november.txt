@@ -1,0 +1,28 @@
+Keys with truth-data labels, sessions created 1-30 Nov 2026 (ARK_PROD.STARFLEET.TRUTH_DATA_HISTORY, latest label per session). 40 keys; top 24 named.
+key | name | labels | genuine | fraud
+A2A14B1D | Roblox Signup K2 | 1,370,505 | 11,922 | 1,358,583
+30000F36 | Uber SMS Production K1 | 152,447 | 152,447 | 0   (genuine labels only)
+CC3F2AEA | Bumble SMS Mobile K4 | 118,111 | 0 | 118,111
+85AD0329 | Badoo Social Web K5 | 113,581 | 0 | 113,581
+E8A75615 | Blizzard ROW Registration K2 | 80,442 | 0 | 80,442
+E3EFEFBF | Payoneer CLM Registration K3 (proxy key) | 68,485 | 6,468 | 62,017
+89C573F3 | Badoo Social Mobile K6 | 53,373 | 0 | 53,373
+A207F8A1 | Figma Registration K2 | 45,384 | 28,946 | 16,438
+476068BF | Roblox Login K1 | 37,490 | 74 | 37,416
+C812C939 | Badoo SMS Mobile K8 | 20,991 | 0 | 20,991
+3515A340 | Badoo SMS Web K7 | 20,650 | 0 | 20,650
+06A0678C | DigitalOcean Account Sign-up K2 | 10,506 | 0 | 10,506
+513F48D7 | Airbnb Account Lookup K6 | 6,147 | 0 | 6,147
+44C599E8 | Bumble Social Mobile K2 | 5,669 | 0 | 5,669
+12D76D4C | GitLab Sign Up & IDV K1 | 5,288 | 108 | 5,180
+1835D7BA | FlashGap Social Mobile K11 | 4,421 | 53 | 4,368
+963556DD | Grab Login + Rego K1 | 3,860 | 3,554 | 306
+5B2700A1 | Agoda SMS Production 2 | 3,656 | 0 | 3,656
+F5BFC1A8 | ChatAndDate Social Web K10 | 3,297 | 0 | 3,297
+4FDBF9EF | Hornet Registration SDK Android K2 | 2,073 | 0 | 2,073
+27EE8B77 | ChatAndDate Social Mobile K13 | 1,859 | 0 | 1,859
+B0217B00 | WBD Bolt/Beam Login K8 | 1,780 | 0 | 1,780
+26AA6D55 | Hornet Registration Web K1 | 1,311 | 0 | 1,311
+51975FD6 | Docusign Abuse and Signup K2 | 260 | 33 | 227
+(+16 smaller keys: Bumble Friends K16, Hornet SDK iOS K3, Airbnb Phone OTP K5, and others under 1,000 labels)
+Keys with genuine labels (false-alarm measurable): Roblox Signup K2, Uber SMS K1, Payoneer CLM K3, Figma K2, Grab K1, GitLab K1, Roblox Login K1, FlashGap K11, Docusign K2.
