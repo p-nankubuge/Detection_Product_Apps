@@ -1,0 +1,2 @@
+U2_firefox_ua_chromium_webgl n4386 H4% ch100% ver0% sigs967 ja423 scr4 dp3 ua4 gpu3 hrs12 top:ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Direct3D11 vs_5_0 ps_5_0, D3D11
+U1_android_d3d_nvidia n2781 H0% ch50% ver41% sigs60 ja43 scr3 dp2 ua59 gpu2 hrs23 top:ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5

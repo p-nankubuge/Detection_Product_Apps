@@ -2,7 +2,35 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
-## 30 Dec 2026 (latest): UA field
+## 30 Dec 2026 (latest): WebGL field
+
+### D-27. WebGL field: Bad / Medium (PROPOSED, awaiting user)
+
+- **Proposed Bad (logic):**
+  - WB1: software GPU (SwiftShader / llvmpipe) on iOS / iPadOS / Android / macOS. Already List B.
+  - WB2: Direct3D renderer on a non-Windows OS.
+  - WB3: Apple GPU / Apple M-chip / `ANGLE (Apple,` on Windows / Android / Linux / ChromeOS.
+  - WB4: mobile GPU (Adreno / Mali / PowerVR / Xclipse / Immortalis / Maleoon) on iOS / iPadOS / macOS, or on Windows without ANGLE. Windows-on-ARM through ANGLE stays allowed.
+  - WB5: Chromium-only WebGL version text under a Firefox or Safari UA.
+- **Data check (12 Nov / 3 Dec, 1/32):** most rows are 70–98% already High. The low rows are DI misses:
+  - Uber SMS K1 Firefox-UA cluster: 4% High, 100% challenged, 0% verified.
+  - Uber SMS K1 "Android" + RTX 4060 Ti: 59 UAs on 2 device_params.
+  - DoorDash ATM PoV K4: Linux + Direct3D.
+- **Proposed Medium (proxy, D-25 cut-offs; none reached Strong on both dates):**
+  - software GPU on Windows / Linux (List A);
+  - WebGL missing (desktop, mobile);
+  - partly empty block (desktop);
+  - desktop Chromium without ANGLE;
+  - bits `16,16,1024,16` (mobile, one key, watch).
+- **Dropped:**
+  - vendor-vs-renderer mismatch: Neutral, mostly a parsing artifact;
+  - Chromium UA with non-Chromium WebGL text: mixes legacy Edge;
+  - odd max texture: too small to grade.
+- **Why WebGL missing is not Bad:** WebGL can really be off (driver blocklist, privacy settings, app WebViews).
+- **Results:** `results/2026-12-30_field-webgl/`.
+- **Revisit when:** a Bad check is seen firing on a real-device population, starting with Windows-on-ARM and DevTools mobile emulation by developers.
+
+## 30 Dec 2026: UA field
 
 ### D-26. UA field: Bad / Strong / Medium (PROPOSED, awaiting user)
 

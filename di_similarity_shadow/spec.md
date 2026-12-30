@@ -165,6 +165,16 @@ SwiftShader (incl. `ANGLE (Google, Vulkan … SwiftShader Device (Subzero) …)`
 
 Windows + Microsoft Basic Render Driver is **not** impossible (remote desktop / VDI).
 
+**Proposed additions from the WebGL field check (D-27, awaiting user):**
+
+| OS | Impossible renderer |
+|---|---|
+| Any non-Windows OS | Direct3D renderer (`ANGLE (… Direct3D …)` / `D3D`) |
+| Windows, Android, Linux, ChromeOS | Apple GPU, Apple M-chip, `ANGLE (Apple, …)` |
+| iOS, iPadOS, macOS | Mobile GPU (Adreno, Mali, PowerVR, Xclipse, Immortalis, Maleoon) |
+| Windows | Mobile GPU **without** ANGLE (Windows-on-ARM through ANGLE is real) |
+| Firefox or Safari UA | WebGL version text containing `Chromium` |
+
 ### List C: impossible TLS (JA4) × OS / browser
 Skip on proxy keys and sessions with no JA4.
 
