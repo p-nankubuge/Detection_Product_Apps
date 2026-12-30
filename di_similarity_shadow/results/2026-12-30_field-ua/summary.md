@@ -244,6 +244,44 @@ So about 95% of T1's mobile volume was app-added words. The earlier "lift 7.8" m
 
 **Effect on the per-key view (q8):** the "UA adds most" and "disagreements" lists do not change, because they are driven by K1, K4, K5, A1 and V8, not T1. Payoneer K2 drops out of the T1 Bad list. Its remaining mobile Bad is V2 (11) and K6 (7), out of 337,806 mobile sessions.
 
+## Round 5 (30 Dec): lower-case fix applied, q7–q9 re-run
+
+**What changed in T1 (typo rule):**
+1. Round 4 fix: a word is checked only if it stands on its own (it starts the UA, or comes after a space or `(`) and is followed by `/` and a number.
+2. New fix: a lower-case `version`, `android` or `mobile` counts as a typo only when the whole UA is lower case. Mixed-case errors such as `AppleWebkit` and `Andriod` still count.
+
+Nothing else changed. q7, q8 and q9 were re-run with the new T1. The old results are kept as `raw/q7…q9_*_result_prefix.txt`.
+
+**T1 before and after (q7, both dates, 1/32 sample):**
+
+| T1 | Round 3 (no fix) | Round 4 (fix 1 only, q12) | Round 5 (both fixes) |
+|---|---|---|---|
+| Mobile hits, 12 Nov / 3 Dec | 395 / 376 | 17 / 25 | **5 / 2** |
+| % High, 12 Nov / 3 Dec | 22 / 22 | 12 / 8 | 40 / 50 |
+| Other-platform hits | 4 / 0 | 4 / 0 | 3 / 0 |
+
+T1 is now a small rule. It catches only real misspellings of browser words (for example `AppleWebkit`, `Andriod`, `CHROME`). It is too rare to grade with the proxy, so it stays **Bad by logic**, as decided. The round-2 and round-3 T1 numbers in this file (for example "lift 7.8 / 6.8") are superseded: they were mostly TikTok and other in-app browsers.
+
+**Every other rule gives the same numbers as before.** The q7 rows for all rules except T1 match round 3.
+
+**Per key (q8, 3 Dec, 1/32):**
+
+| | Round 3 | Round 5 |
+|---|---|---|
+| Bad sessions | 21,062 (desktop 11,556, mobile 9,296) | **20,761** (desktop 11,556, mobile 8,995) |
+| Bad that are already High | 95% | **96%** |
+| Bad not High today | 1,054 | **762** |
+| Bad but verified anyway | 7,809 | **7,561** |
+| Strong | 6,657, 66% High | 6,657, 66% High (unchanged) |
+| Medium | 4,101, 38% High | 4,120, 38% High |
+
+- The 301 sessions that left Bad were all on mobile, and nearly all were in-app browsers that DI already rated low. Now 96% of UA-Bad sessions are already High, and only 762 aren't.
+- 19 sessions moved from Bad to Medium. These were sessions that had a Medium rule as well as the old T1 hit.
+- **Payoneer Login K2 has left the top-25 list.** Its 146 sampled Bad sessions (143 on mobile) are gone. What's left on that key is V8 Strong on desktop (`Windows NT 10.0; WOW64`, Chrome 132 / 148, 0% High; q9), which has not been traced.
+- The other keys barely moved: DoorDash ATM PoV 2,933 → 2,923, Uber SMS 3,761 → 3,759, Adobe ARP FF Prod 408 → 402, Adobe Commerce Prod 164 → 156. The findings from round 3 still stand: customer monitors and tests (Catchpoint, Cypress, HeadlessChrome) are the main disagreements, and K5 (Nexus 5X), A1 (HeadlessChrome) and V8 (Storebot, Catchpoint) drive the volume.
+
+**Examples (q9):** the same top UAs as round 3 for every key except Payoneer, where only the V8 desktop UAs remain.
+
 ## What was not done
 
 - **Sampling:** 1/32, one day per date. Rare rules (U6 in Dec, U9b, U13 in Dec, U14) have < 70 sampled hits; they rest on logic.
@@ -256,4 +294,5 @@ So about 95% of T1's mobile volume was app-added words. The earlier "lift 7.8" m
 - **Round 2 (q5/q6):** the V9m and O1 rules have known bugs (see the table); the corrected versions were not run. The O2 split (Windows/Linux vs Mac iPad in-app) and the A2 "starts with the library name" version were reasoned from the q6 examples, not measured. q6 shows only the top 3 UAs per rule (first 110 characters), so smaller clusters were not looked at. The q5 run dropped its example column because the response was too big for the tool.
 - **K6 and V8 each have a 0% High cluster** (iOS 14_4 + `Version/26.6`; `X11; Ubuntu` Chrome 158) that was not traced to an app or key.
 - **Round 3 (q7–q9):** the per-key view uses 3 Dec only (q7 uses both dates) and only round-2 rules. Round-1 Bad rules (U4–U14) are not in the tiers, apart from A1 = U4. Mobile / desktop is decided from UA words alone (an iPad in desktop mode counts as desktop). The Payoneer mobile Bad cluster and the DoorDash `X11; Ubuntu` cluster were not traced. No truth-data check.
-- **Round 4 (q10–q12):** the Payoneer trace covers one key and one day, 3 Dec, unsampled. The T1 fix was re-run only for T1, so q7–q9 were not re-run with it, and their T1 numbers are the old, too-high ones. The "lower case only counts when the whole UA is lower case" fix is proposed but was not run. Payoneer's V8 desktop hits (`Windows NT 10.0; WOW64`) and the DoorDash `X11; Ubuntu` cluster were not traced.
+- **Round 4 (q10–q12):** the Payoneer trace covers one key and one day, 3 Dec, unsampled. q7–q9 were re-run with both T1 fixes in round 5. Payoneer's V8 desktop hits (`Windows NT 10.0; WOW64`) and the DoorDash `X11; Ubuntu` cluster were not traced.
+- **Round 5:** T1 now has too few hits to grade with the proxy, so it rests on logic alone. q4–q6 (round 2) and the round-2 grade table were not re-run, so their T1 rows still show the old rule. The lower-case exception covers only `version`, `android` and `mobile`. Other app words that copy a browser word in lower case (for example `chrome/`) would still count, but none showed up. No truth-data check.

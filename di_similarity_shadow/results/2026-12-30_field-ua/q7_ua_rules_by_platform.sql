@@ -1,3 +1,6 @@
+-- Round 5 (30 Dec): T1 fixed. A word is checked only if it starts the UA or follows a space / '(' (or '; ' for OS words)
+--   and is followed by '/<digit>'; lower-case version / android / mobile count only when the whole UA is lower case.
+--   The pre-fix result is kept as raw/<name>_result_prefix.txt.
 -- q7: the q5 UA rules re-graded separately for mobile and desktop (user, 30 Dec: "take into account mobile and desktop for any quirkiness").
 -- Platform from the UA: mob = Android / iPhone / iPad / iPod / Mobile; desk = Windows NT / Macintosh / X11 / CrOS; oth = neither (scripts, apps).
 -- Baselines are per key AND platform, so a mobile rule is compared with the same key's mobile traffic.
@@ -19,17 +22,17 @@ kb AS (SELECT win, pk, plat, COUNT_IF(high)/COUNT(*) AS hr, COUNT_IF(chal)/COUNT
          COUNT_IF(chal AND ver)/NULLIF(COUNT_IF(chal),0) AS pr FROM s GROUP BY 1,2,3),
 canon_p AS (SELECT column1 AS w FROM VALUES ('Mozilla'),('AppleWebKit'),('Chrome'),('Chromium'),('Safari'),('Firefox'),('Version'),('Gecko'),('Mobile'),('CriOS'),('FxiOS'),('EdgiOS'),('SamsungBrowser'),('HeadlessChrome')),
 canon_o AS (SELECT column1 AS w FROM VALUES ('Android'),('Windows'),('iPhone')),
-tp AS (SELECT s.sid, f.value::STRING AS tok FROM s, LATERAL FLATTEN(input => REGEXP_SUBSTR_ALL(s.ua, '([A-Za-z][A-Za-z0-9]{3,})/', 1, 1, 'e', 1)) f),
-tos AS (SELECT s.sid, f.value::STRING AS tok FROM s, LATERAL FLATTEN(input => REGEXP_SUBSTR_ALL(s.ua, '([A-Za-z][A-Za-z0-9]{3,}) (NT |OS )?[0-9]', 1, 1, 'e', 1)) f),
+tp AS (SELECT s.sid, s.ua, f.value::STRING AS tok FROM s, LATERAL FLATTEN(input => REGEXP_SUBSTR_ALL(s.ua, '(^|[ (])([A-Za-z][A-Za-z0-9]{3,})/[0-9]', 1, 1, 'e', 2)) f),
+tos AS (SELECT s.sid, s.ua, f.value::STRING AS tok FROM s, LATERAL FLATTEN(input => REGEXP_SUBSTR_ALL(s.ua, '(^|[ (]|; )([A-Za-z][A-Za-z0-9]{3,}) (NT |OS )?[0-9]', 1, 1, 'e', 2)) f),
 typo AS (
   SELECT t.sid, MAX(IFF(t.tok IN ('Chr0me','Andr0id'), 'deliberate', 'typo')) AS kind FROM (
     SELECT tp.sid, tp.tok FROM tp JOIN canon_p c ON tp.tok <> c.w AND (LOWER(tp.tok) = LOWER(c.w)
       OR (LOWER(LEFT(tp.tok,1)) = LOWER(LEFT(c.w,1)) AND ABS(LENGTH(tp.tok)-LENGTH(c.w)) <= 2 AND EDITDISTANCE(tp.tok, c.w) BETWEEN 1 AND IFF(LENGTH(c.w) >= 7, 2, 1)))
-      WHERE tp.tok NOT IN (SELECT w FROM canon_p)
+      WHERE tp.tok NOT IN (SELECT w FROM canon_p) AND NOT (tp.tok IN ('version','android','mobile') AND tp.ua <> LOWER(tp.ua))
     UNION ALL
     SELECT tos.sid, tos.tok FROM tos JOIN canon_o c ON tos.tok <> c.w AND (LOWER(tos.tok) = LOWER(c.w)
       OR (LOWER(LEFT(tos.tok,1)) = LOWER(LEFT(c.w,1)) AND ABS(LENGTH(tos.tok)-LENGTH(c.w)) <= 1 AND EDITDISTANCE(tos.tok, c.w) = 1))
-      WHERE tos.tok NOT IN (SELECT w FROM canon_o)) t GROUP BY t.sid),
+      WHERE tos.tok NOT IN (SELECT w FROM canon_o) AND NOT (tos.tok IN ('version','android','mobile') AND tos.ua <> LOWER(tos.ua))) t GROUP BY t.sid),
 e AS (
   SELECT s.*, ty.kind AS typo_kind,
     s.ua ILIKE '%roblox%' OR s.ua LIKE '%CreativeCloud%' AS known_app,

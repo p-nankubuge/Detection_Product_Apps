@@ -1,26 +1,26 @@
-q9 result, run 30 Dec 2026. 3 Dec only, 1/32. Top 3 rule x UA per key (first 95 characters). n = sampled, H = % High, ver = % verified.
+Round 5 re-run (30 Dec 2026), T1 fixed: words checked only when standalone and followed by '/<digit>'; lower-case version/android/mobile only count when the whole UA is lower case. Pre-fix result: *_result_prefix.txt.
+3 Dec only, 1/32. Top 3 rule x UA per key (first 95 characters). n = sampled, H = % High, ver = % verified.
 
-Adobe Sign-in Prod K5   A1  n384 H100% ver99%  ... (X11; Linux x86_64) ... HeadlessChrome/138.0.720
-Adobe Sign-in Prod K5   V8  n224 H100% ver100% ... (X11; Linux x86_64; Catchpoint) ... Chrome/151.0
-Adobe Sign-in Prod K5   A1  n157 H100% ver99%  ... (X11; Linux x86_64) ... HeadlessChrome/100.0.489
-EG Taap LowTraffic K3   V8  n106 H0% ver100%   ... (X11; Linux x86_64; Catchpoint) ... Chrome/151.0
-EG Taap LowTraffic K3   V8  n33  H0% ver100%   ... (X11; Linux x86_64; Catchpoint) ... Chrome/120.0
-EG Taap LowTraffic K3   V2  n3   H0% ver100%   ... (Macintosh; Intel Mac OS X 10_15_7) ... Chrome/1
-DoorDash ATM PoV K4     K5  n2724 H100% ver72% ... (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) ...
-DoorDash ATM PoV K4     V8  n940 H100% ver99%  ... (X11; Linux x86_64; Storebot-Google/1.0) ...
-DoorDash ATM PoV K4     V8  n272 H0% ver88%    ... (X11; Ubuntu; Linux x86_64) ... Chrome/158.0.0.0
-EG EPC UPL K13          V8  n915 H17% ver100%  ... (X11; Linux x86_64; Catchpoint) ... Chrome/151.0
-EG EPC UPL K13          A1  n11  H100% ver27%  ... HeadlessChrome/151.0.792
-EG EPC UPL K13          A1  n7   H100% ver86%  ... HeadlessChrome/158.0.0.0
-DoorDash Website K1     A1  n1911 H100% ver94% ... (X11; Linux x86_64) ... HeadlessChrome/159.0.815
-DoorDash Website K1     K5  n1742 H100% ver0%  ... (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) ...
-DoorDash Website K1     V8  n209 H100% ver0%   ... (X11; Linux x86_64; Storebot-Google/1.0) ...
-Payoneer Login K2       V8  n17  H0% ver100%   ... (Windows NT 10.0; WOW64) ... Chrome/132.0.0.0
-Payoneer Login K2       V8  n5   H0% ver100%   ... (Windows NT 10.0; WOW64) ... Chrome/148.0.0.0
-Payoneer Login K2       V8  n5   H0% ver100%   ... (Windows NT 6.1; Win64; x64) ... Chrome/132.0.0.
-BEXG Login K4           V8  n77  H4% ver100%   ... (X11; Linux x86_64; Catchpoint) ... Chrome/151.0
-BEXG Login K4           A1  n18  H6% ver94%    ... Cypress/15.20.0 Chrome/1
-BEXG Login K4           A1  n4   H0% ver100%   ... Cypress/16.2.0 Chrome/14
-CTMUK Start Quote K1    A1  n98  H0% ver85%    ... (X11; Linux x86_64) ... HeadlessChrome/155.0.0.0
-CTMUK Start Quote K1    A1  n17  H0% ver100%   ... (Windows NT 10.0; Win64; x64) ... HeadlessChrome
-(Payoneer's 143 mobile Bad sessions are spread over many UA strings with < 5 hits each, so none made the top 3.)
+Adobe Sign-in Prod K5 (430FF2C3)              A1 n384 H100% ver99% Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/138.0.720
+Adobe Sign-in Prod K5 (430FF2C3)              V8 n224 H100% ver100% Mozilla/5.0 (X11; Linux x86_64; Catchpoint) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0
+Adobe Sign-in Prod K5 (430FF2C3)              A1 n157 H100% ver99% Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/100.0.489
+EG Prod Taap LowTraffic K3 (447C2794)         V8 n106 H0% ver100% Mozilla/5.0 (X11; Linux x86_64; Catchpoint) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0
+EG Prod Taap LowTraffic K3 (447C2794)         V8 n33 H0% ver100% Mozilla/5.0 (X11; Linux x86_64; Catchpoint) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0
+EG Prod Taap LowTraffic K3 (447C2794)         V2 n3 H0% ver100% Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/1
+DoorDash ATM PoV Prod K4 (9FB8A1A8)           K5 n2724 H100% ver72% Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko
+DoorDash ATM PoV Prod K4 (9FB8A1A8)           V8 n940 H100% ver99% Mozilla/5.0 (X11; Linux x86_64; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chr
+DoorDash ATM PoV Prod K4 (9FB8A1A8)           V8 n272 H0% ver88% Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0
+EG Prod EPC UPL K13 (A3FCC6D6)                V8 n915 H17% ver100% Mozilla/5.0 (X11; Linux x86_64; Catchpoint) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0
+EG Prod EPC UPL K13 (A3FCC6D6)                A1 n11 H100% ver27% Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.792
+EG Prod EPC UPL K13 (A3FCC6D6)                A1 n7 H100% ver86% Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0
+DoorDash Website Prod K1 (DE24F792)           A1 n1911 H100% ver94% Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.815
+DoorDash Website Prod K1 (DE24F792)           K5 n1742 H100% ver0% Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko
+DoorDash Website Prod K1 (DE24F792)           V8 n209 H100% ver0% Mozilla/5.0 (X11; Linux x86_64; Storebot-Google/1.0) AppleWebKit/537.36 (KHTML, like Gecko) Chr
+Payoneer Login Prod K2 (EE844FC3)             V8 n17 H0% ver100% Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.0 Sa
+Payoneer Login Prod K2 (EE844FC3)             V8 n5 H0% ver100% Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Sa
+Payoneer Login Prod K2 (EE844FC3)             V8 n5 H0% ver100% Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/132.0.0.
+BEXG Prod Login K4 (F0C12973)                 V8 n77 H4% ver100% Mozilla/5.0 (X11; Linux x86_64; Catchpoint) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0
+BEXG Prod Login K4 (F0C12973)                 A1 n18 H6% ver94% Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/15.20.0 Chrome/1
+BEXG Prod Login K4 (F0C12973)                 A1 n4 H0% ver100% Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/16.2.0 Chrome/14
+CTMUK Prod Start Quote K1 (F8A9F272)          A1 n98 H0% ver85% Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0
+CTMUK Prod Start Quote K1 (F8A9F272)          A1 n17 H0% ver100% Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome
