@@ -156,3 +156,8 @@ None is Bad yet. Every strong check either has a genuine label in one window or,
 - The `q11.sql` file filters the full q10 rule list by code; the run used the same rules with short labels, so the output is the same.
 - Second window: December labels were still arriving on 30 Dec, and Roblox has none yet. The q13 result file was transcribed from the run output (a few cells were not recorded and are left blank).
 - Brave detection uses `latest_browser_detection_brave`; Brave users it misses would fall into the core-count rules.
+
+
+## Update (30 Dec, final)
+
+User decisions: **2b and 1c are Bad**; Suspicious is split into Strong and Medium; real users under 0.5% of hits that get through allows Bad or Strong (D-24). The current class of every check is in `../2026-12-30_edge-case-rates/summary.md`, which supersedes the classification tables above.

@@ -86,3 +86,5 @@ Written by the main session.
 ## Update (30 Dec, later): Uber like-for-like
 
 The "2 Uber genuine labels" behind keeping iOS + PC-monitor screen at strong Suspicious do not hold up once Uber is compared like with like (`../2026-12-30_uber-like-for-like/summary.md`). Of the challenged sessions, 57% **solve** the challenge, and 0 of 17,489 December passers are genuine (about 4,600 expected at Uber's mobile rate). It is now a **Bad candidate**; the user decides.
+
+**Decided (user, 30 Dec, final):** iOS + PC-monitor screen (S6) is **Bad** (D-24). Edge-case rate 0.02% (6 genuine of 33,490 passers across both windows).

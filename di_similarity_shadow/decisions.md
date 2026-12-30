@@ -2,6 +2,18 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
+## 30 Dec 2026 (final): Bad promotions, Strong / Medium split, edge-case rule
+
+### D-24. Strong and Medium Suspicious; 0.5% edge-case rule
+
+- **Decided (user, 30 Dec):** **2b** (phone with touch points but touch events off), **1c** (mobile flag with 0 touch points) and **S6** (iOS with a PC-monitor screen) are **Bad**.
+- **Decided (user):** Suspicious is split into **Strong** and **Medium**, so mixed signals don't pull down the weight of clear ones when the total is added up. Proposed weights: Strong = subtract the culprit field's full weight and cap at Band C; Medium = subtract half the weight. Spec updated.
+- **Decided (user):** a rule may be Bad or Strong if real users are **< 0.5%** of its hits that got through (edge-case rate), counted on genuine-label keys (Uber: challenged-and-passed only).
+- **Added (main session, to make the 0.5% rule safe):** the rule must also catch fraud above random (both windows for Strong), have ≥ 1,000 passers (or 0 genuine passers if fewer), and not be over-represented among real users on any single genuine-label key. Without these, pure noise like "desktop, available = screen" (0.17%) would qualify, only because Uber labels so few desktop users.
+- **Full table:** `results/2026-12-30_edge-case-rates/summary.md`.
+- **Open:** C6a (iPhone cores ≠ 4) fails the edge-case rule (12 of 129 passers genuine, 9.3%, mostly Uber). It stays Strong until the user confirms or overrides the downgrade to Medium.
+- **Revisit when:** a third window or new genuine-label keys disagree.
+
 ## 30 Dec 2026 (latest): device_params contradiction checks, tested on two windows
 
 ### D-23. device_params internal-contradiction classes

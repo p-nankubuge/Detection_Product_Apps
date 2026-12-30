@@ -106,3 +106,8 @@ These values are normal for some real devices: odd core counts on Intel hybrid C
 - Exotic-platform evidence is mostly from one key (DigitalOcean); check another window before making it a rule.
 - Expected counts assume random selection among verified sessions within each key; they don't adjust for OS or platform mix.
 - Per-key rows with fewer than 5 labels are hidden in `q4`, so the 2 genuine hits for D2a (1 Uber `Android`, 1 Payoneer `Win64`) come from `q5`.
+
+
+## Update (30 Dec, final)
+
+Current classes (Bad / Strong / Medium / Neutral) for every device_params rule are in `../2026-12-30_edge-case-rates/summary.md` (D-24), which supersedes the classification table above.
