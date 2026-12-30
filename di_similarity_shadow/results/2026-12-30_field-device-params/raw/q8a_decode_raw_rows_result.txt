@@ -1,0 +1,76 @@
+DP	SS	LS	IDB	CK	WD	DNT	CPU	FP_TOUCH	NPLUG	CD	HC	PLAT	HG	HS	OS	BROWSER_NAME
+Linux armv81::1::1::24::8::1::1::0::1::5::1::1::786DE	1	1	1	1	0	unknown	unknown	[
+  5,
+  1,
+  1
+]	1	24	8	Linux armv81	4	0	Android	Samsung Browser
+Win32::0::1::24::12::1::1::0::1::0::0::0::CA17D	1	1	1	1	0	unknown	unknown	[
+  0,
+  0,
+  0
+]	5	24	12	Win32	4	0	Windows	Chrome
+iPhone::1::1::24::4::1::1::0::1::5::1::1::5CC1A	1	1	1	1	0	unknown	unknown	[
+  5,
+  1,
+  1
+]	5	24	4	iPhone	4	0	iOS	Mobile Safari
+iPhone::1::1::24::4::1::1::0::1::5::1::1::5CC1A	1	1	1	1	0	unknown	unknown	[
+  5,
+  1,
+  1
+]	5	24	4	iPhone	4	0	iOS	Mobile Safari
+Linux x86_64::0::1::24::2::1::1::0::1::0::0::0::1757D	1	1	1	1	1	unknown	unknown	[
+  0,
+  0,
+  0
+]	5	24	2	Linux x86_64	60	1	GNU/Linux	Chrome
+Linux x86_64::0::1::24::2::1::1::0::1::0::0::0::1757D	1	1	1	1	1	unknown	unknown	[
+  0,
+  0,
+  0
+]	5	24	2	Linux x86_64	60	1	GNU/Linux	Chrome
+Win32::0::1::24::12::1::1::0::1::0::0::0::CA17D	1	1	1	1	0	unknown	unknown	[
+  0,
+  0,
+  0
+]	5	24	12	Win32	4	0	Windows	Microsoft Edge
+Win32::0::1::24::16::1::1::0::1::0::0::0::7EC6D	1	1	1	1	0	unknown	unknown	[
+  0,
+  0,
+  0
+]	5	24	16	Win32	4	0	Windows	Chrome
+Win32::0::1::24::16::1::1::0::1::0::0::0::69398	1	1	1	1	0	unknown	unknown	[
+  0,
+  0,
+  0
+]	5	24	16	Win32	4	0	Windows	Microsoft Edge
+Win32::0::1::30::16::1::1::0::1::0::0::0::7EC6D	1	1	1	1	0	unknown	unknown	[
+  0,
+  0,
+  0
+]	5	30	16	Win32	4	0	Windows	Microsoft Edge
+Win32::0::1::24::12::1::1::0::1::0::0::0::31526	1	1	1	1	0	unknown	unknown	[
+  0,
+  0,
+  0
+]	5	24	12	Win32	4	0	Windows	Chrome
+iPhone::1::1::24::4::1::1::0::1::5::1::1::5CC1A	1	1	1	1	0	unknown	unknown	[
+  5,
+  1,
+  1
+]	5	24	4	iPhone	4	0	iOS	Mobile Safari
+iPhone::1::1::24::4::1::1::0::1::5::1::1::5CC1A	1	1	1	1	0	unknown	unknown	[
+  5,
+  1,
+  1
+]	5	24	4	iPhone	4	0	iOS	Mobile Safari
+Linux aarch64::1::1::24::8::1::1::0::1::5::1::1::786DE	1	1	1	1	0	unknown	unknown	[
+  5,
+  1,
+  1
+]	1	24	8	Linux aarch64	4	0	Android	Chrome Webview
+Win32::0::1::24::36::1::1::0::1::0::0::0::667B7	1	1	1	1	0	unknown	unknown	[
+  0,
+  0,
+  0
+]	5	24	36	Win32	4	0	Windows	Chrome

@@ -1,0 +1,10 @@
+OS	BR	CORES	TP	REND	PHYS	LATEST_RISK_BAND	N
+iOS	Chrome Mobile iOS	20	5	Apple GPU	812,375	Medium	1
+iOS	Chrome Mobile iOS	20	5	Apple GPU	1414,720	Medium	1
+iOS	Chrome Mobile iOS	16	5	Apple GPU	736,414	Medium	1
+iOS	Chrome Mobile iOS	12	5	Apple GPU	736,414	Medium	1
+iOS	Chrome Mobile iOS	32	5	Apple GPU	736,414	Medium	1
+iOS	Chrome Mobile iOS	6	5	Apple GPU	736,414	High	1
+iOS	Chrome Mobile iOS	12	5	Apple GPU	812,375	Medium	1
+iOS	Chrome Mobile iOS	12	5	Apple GPU	896,414	Medium	1
+iOS	Chrome Mobile iOS	20	5	Apple GPU	896,414	Medium	1

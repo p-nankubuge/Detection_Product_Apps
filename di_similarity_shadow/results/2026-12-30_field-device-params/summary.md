@@ -14,7 +14,7 @@ Fourth field in the DI chain (Dict 15 adds it). Checked in isolation first (D-21
 | 10 | max touch points | 0 (desktop), 5 / 10 (phones, tablets, touch laptops) |
 | 11, 12 | touch flags | 1 when there are touch points, 0 when not |
 | 13 | font hash | 5 upper-case hex characters |
-| 2, 3, 6–9 | 0/1 flags | meaning not confirmed |
+| 2, 3, 6–9 | 0/1 flags | **decoded 30 Dec, see `contradictions.md`:** 2 mobile flag, 3 cookies, 6 IndexedDB, 7 localStorage, 8 probably WebSQL, 9 probably sessionStorage |
 
 A missing value appears as `--`.
 
@@ -101,7 +101,7 @@ These values are normal for some real devices: odd core counts on Intel hybrid C
 
 ## Not done / caveats
 
-- Positions 2, 3, 6–9 (0/1 flags) were profiled for shape only; their meaning is not confirmed, so no rules use them.
+- Positions 2, 3, 6–9 were decoded afterwards; internal-contradiction checks using them are in `contradictions.md`.
 - The step-1 profile uses one day (13 Nov) at 1/256 and 1/64 samples. The truth-data rules use 11–13 Nov with no sample.
 - Exotic-platform evidence is mostly from one key (DigitalOcean); check another window before making it a rule.
 - Expected counts assume random selection among verified sessions within each key; they don't adjust for OS or platform mix.

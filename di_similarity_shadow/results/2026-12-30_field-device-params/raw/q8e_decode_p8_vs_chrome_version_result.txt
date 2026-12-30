@@ -1,0 +1,7 @@
+VER	P8	N	BR	EX
+Chrome < 119	--	1	Chrome Webview	Chrome/109
+Chrome < 119	0	4902	Chrome	Chrome/117
+Chrome < 119	1	1028	Chrome	Chrome/117
+Chrome >= 119	--	229	Chrome	Chrome/131
+Chrome >= 119	0	71882	Chrome	Chrome/159
+Chrome >= 119	1	330	Headless Chrome	Chrome/134

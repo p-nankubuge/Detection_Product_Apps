@@ -1,0 +1,19 @@
+P8	BLE	BAT	HDR	N	BR	OS
+--	None	no battery api	None	236	Chrome	GNU/Linux
+0	True	battery api	{"formats":["HDR10","HLG"],"isHDR":false,"supported":true}	28324	Chrome	Windows
+0	True	battery api	{"formats":[],"isHDR":false,"supported":false}	13670	Chrome	Windows
+0	False	battery api	{"formats":[],"isHDR":false,"supported":false}	10819	Chrome	Windows
+0	False	battery api	{"formats":["HDR10","HLG"],"isHDR":false,"supported":true}	6817	Chrome Webview	Android
+0	True	battery api	{"formats":["HDR10","HLG"],"isHDR":true,"supported":true}	4879	Chrome	OS X
+0	False	no battery api	{"formats":[],"isHDR":true,"supported":false}	1273	Chrome Mobile iOS	iOS
+0	False	no battery api	{"formats":[],"isHDR":false,"supported":false}	1153	Chrome	Debian
+0	False	no battery api	{"formats":["HDR10","HLG"],"isHDR":false,"supported":true}	332	Chrome Webview	Android
+0	True	no battery api	{"formats":["HDR10","HLG"],"isHDR":false,"supported":true}	94	Chrome	Windows
+0	None	battery api	None	63	Chrome	OS X
+0	True	battery api	{"formats":[],"isHDR":true,"supported":false}	57	Chrome Mobile	Android
+0	True	no battery api	{"formats":[],"isHDR":false,"supported":false}	30	Chrome	Windows
+0	True	no battery api	{"formats":["HDR10","HLG"],"isHDR":true,"supported":true}	25	Chrome Mobile	Android
+0	None	no battery api	None	22	Chrome	OS X
+1	True	battery api	{"formats":[],"isHDR":false,"supported":false}	473	Chrome Mobile	Android
+1	False	battery api	{"formats":[],"isHDR":false,"supported":false}	210	Chrome	GNU/Linux
+1	True	battery api	{"formats":["HDR10","HLG"],"isHDR":false,"supported":true}	159	Chrome	Windows

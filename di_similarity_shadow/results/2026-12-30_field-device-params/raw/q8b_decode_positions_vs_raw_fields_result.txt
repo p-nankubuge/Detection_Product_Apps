@@ -1,0 +1,27 @@
+P2	P3	P6	P7	P8	P9	SS	LS	IDB	CK	OSGRP	N	BR_EX	OS_EX
+0	1	1	1	0	1	1	1	1	1	desk	58375	Headless Chrome	GNU/Linux
+1	1	1	1	0	1	1	1	1	1	mob	44772	Mobile Safari	iOS
+1	1	1	0	0	1	1	0	1	1	mob	1199	Chrome Webview	Android
+0	1	1	1	1	1	1	1	1	1	desk	1107	Chrome	GNU/Linux
+1	0	1	1	0	1	1	1	1	0	mob	842	Mobile Safari	iOS
+1	1	1	1	1	1	1	1	1	1	mob	280	Chrome Mobile	Android
+0	--	--	--	--	--	None	None	None	None	desk	261	Node Fetch	None
+0	0	1	1	0	1	1	1	1	0	desk	175	Safari	OS X
+1	--	--	--	--	--	None	None	None	None	mob	137	Mobile Safari	iOS
+0	1	0	1	0	1	1	1	0	1	desk	109	Safari	OS X
+--	1	1	1	0	1	1	1	1	1	desk	106	None	None
+1	1	1	1	0	1	1	1	1	1	desk	104	Chrome	Fire OS
+0	0	1	1	1	1	1	1	1	0	desk	20	Chrome	Windows
+1	1	0	1	0	1	1	1	0	1	mob	20	Mobile Safari	iOS
+1	1	1	1	1	1	1	1	1	1	desk	18	Huawei Browser Mobile	HarmonyOS
+0	1	1	1	0	1	1	1	1	1	mob	17	Chrome Webview	Android
+1	0	1	0	0	1	1	0	1	0	mob	17	Facebook Lite	Android
+1	0	1	1	1	1	1	1	1	0	mob	15	Chrome Webview	Android
+1	1	1	0	0	1	1	0	1	1	desk	3	Chrome Webview	Fire OS
+0	0	1	0	0	1	1	0	1	0	desk	2	Facebook	Android TV
+1	0	1	1	0	1	1	1	1	0	desk	2	Mobile Safari	OS X
+--	--	--	--	--	--	None	None	None	None	desk	2	None	None
+1	0	1	0	0	1	1	0	1	0	desk	2	Chrome Webview	Fire OS
+--	1	1	1	1	1	1	1	1	1	desk	1	None	None
+1	0	0	1	0	1	1	1	0	0	mob	1	Facebook	iOS
+1	1	0	1	0	1	1	1	0	1	desk	1	Mobile Safari	OS X

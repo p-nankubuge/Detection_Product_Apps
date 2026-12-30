@@ -1,0 +1,55 @@
+POS	V	CAND1	CAND2	CAND3	CAND4	N	BR_EX	OS_EX
+p2	0	None	None	0	no Mobi	54653	None	None
+p2	1	None	None	5	Mobi	42446	Chrome Mobile	Android
+p2	0	None	None	10	no Mobi	3090	Microsoft Edge	Windows
+p2	1	None	None	10	Mobi	2015	Chrome Webview	Android
+p2	0	None	None	5	no Mobi	1246	Safari	OS X
+p2	1	None	None	2	Mobi	1092	Chrome Mobile	Android
+p2	1	None	None	0	Mobi	820	Mobile Safari	iPadOS
+p2	1	None	None	5	no Mobi	801	Amazon Shopping	Android
+p2	0	None	None	1	Mobi	333	None	None
+p2	0	None	None	--	no Mobi	260	Chrome	Ubuntu
+p2	0	None	None	2	no Mobi	147	Microsoft Edge	Windows
+p2	0	None	None	1	no Mobi	139	Chrome	Windows
+p2	1	None	None	--	Mobi	124	Chrome Mobile iOS	iOS
+p2	0	None	None	256	no Mobi	49	Chrome	Windows
+p2	0	None	None	0	Mobi	42	None	None
+p2	1	None	None	1	Mobi	40	Firefox Mobile	Android
+p2	0	None	None	20	no Mobi	32	Chrome	Windows
+p2	1	None	None	2	no Mobi	24	Chrome Webview	Android
+p2	0	None	None	5	Mobi	23	None	None
+p2	1	None	None	0	no Mobi	22	Chrome Webview	Android
+p2	1	None	None	--	no Mobi	13	Mobile Safari	iOS
+p2	0	None	None	255	no Mobi	11	Microsoft Edge	Windows
+p2	0	None	None	40	no Mobi	10	Chrome	GNU/Linux
+p2	0	None	None	15	no Mobi	9	Chrome	Windows
+p2	0	None	None	3	no Mobi	8	None	None
+p2	1	None	None	3	Mobi	7	WeChat	iOS
+p2	1	None	None	10	no Mobi	5	vivo Browser	Windows
+p2	0	None	None	9	no Mobi	3	Microsoft Edge	Windows
+p2	1	None	None	1	no Mobi	3	Chrome Webview	Android
+p2	0	None	None	7	no Mobi	2	Chrome	Windows
+p2	0	None	None	16	no Mobi	2	Chrome	Chrome OS
+p2	0	None	None	11	no Mobi	2	Microsoft Edge	Windows
+p2	0	None	None	12	no Mobi	2	Chrome	Windows
+p2	0	None	None	254	no Mobi	1	Chrome	Windows
+p2	1	None	None	256	Mobi	1	Mobile Safari	iOS
+p2	0	None	None	--	Mobi	1	None	None
+p2	0	None	None	-999	no Mobi	1	Firefox	Windows
+p8	0	unknown	0	plugins	no Mobi	52418	Chrome	GNU/Linux
+p8	0	unknown	0	plugins	Mobi	45859	Mobile Safari	iOS
+p8	0	1	0	plugins	no Mobi	2526	Chrome	Windows
+p8	0	unknown	1	plugins	no Mobi	2137	Chrome	GNU/Linux
+p8	0	unspecified	0	plugins	no Mobi	1654	Firefox	Windows
+p8	1	unknown	0	plugins	no Mobi	1058	Chrome	Windows
+p8	0	1	0	plugins	Mobi	515	Chrome Mobile	Android
+p8	0	1	1	plugins	no Mobi	404	Firefox	GNU/Linux
+p8	1	unknown	0	plugins	Mobi	251	Chrome Mobile	Android
+p8	0	unspecified	0	plugins	Mobi	119	Firefox Mobile	Android
+p8	1	unknown	1	plugins	no Mobi	75	Chrome	Windows
+p8	0	unspecified	1	plugins	no Mobi	69	Firefox	OS X
+p8	0	unknown	1	plugins	Mobi	45	None	None
+p8	1	1	0	plugins	Mobi	31	Huawei Browser Mobile	Android
+p8	1	1	0	plugins	no Mobi	24	Samsung Browser	Android
+p8	1	1	1	plugins	no Mobi	2	Chrome	GNU/Linux
+p8	0	true	0	plugins	no Mobi	1	Microsoft Edge	Windows
