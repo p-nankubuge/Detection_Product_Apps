@@ -2,6 +2,17 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
+## 30 Dec 2026: three groups per field
+
+### D-21. Good / Suspicious / Bad, field by field; Bad overrides similarity
+
+- **Decided (user, 30 Dec):** every value (and later every combination) is sorted into **Good** (whitelist), **Suspicious** (possible but risky: a weighted penalty, as in spec §2 "Bad and suspicious lists") or **Bad** (impossible). A session with **any Bad value goes to the bad group even if the rest of its fields match a whitelisted device closely**: an impossible value is what a spoofed copy of a real device looks like.
+- **Method:** go field by field, checking each field on its own first (does the value exist, is it well-formed, is it obsolete, is it not released yet, is it missing), then combinations.
+- **Naming:** the middle group is called **Suspicious**, not "High risk", so it isn't confused with Arkose's own High-risk band.
+- **Missing values:** every real session has an OS, so a missing OS is Bad; a missing version is Bad only for OSes whose UA always carries one (Windows, macOS, iOS, Android), and normal for Linux / Ubuntu / HarmonyOS.
+- **First field:** OS + OS version, `results/2026-12-30_field-os/findings.md`.
+- **Revisit when:** a Bad rule turns out to catch genuine users on truth data (move it to Suspicious).
+
 ## 26 Nov 2026 (later): align with the Device Outlier Intelligence design
 
 Context: the runs so far built a **per-account** whitelist (Figma: effectively one key), **binary** pair checks, and **one threshold per dictionary × platform cell**. The design ([Device Outlier Intelligence - Design](https://arkoselabs.atlassian.net/wiki/spaces/FP/pages/895516676)) and the user describe something different. Superseded parts: D-5/D-9 (binary / two-level pairs, as the pair *grading*), D-12 (whitelist scope, now the vertical first), D-13 (per-cell p99 level). Kept: platform groups for seen-before lookups, physical screen size, null fix, per-key thresholds (D-11), Dict 63 exemption removed.

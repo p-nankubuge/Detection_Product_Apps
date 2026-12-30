@@ -45,16 +45,18 @@ Nothing clearly from the future in this sample. iOS 27.3 (144 sampled, 40 keys, 
 | iOS 16.7 | 91 | 5 | 97.8 | real version, concentrated on 5 keys: consistent with one tool reusing a fixed UA |
 | Chrome OS 16733.57.0 | 43 | 1 | 69.8 | every other Chrome OS session reports frozen 14541.0.0 |
 
-## Proposed checks for this field (not yet decided)
+## Proposed checks for this field (updated with the user's corrections, 30 Dec; not yet decided)
 
-| Check | Treatment |
-|---|---|
-| Malformed or never-existed version (Windows 11, Android 6.5, Android "x.0.0" for 9+) | Fail (impossible) |
-| Unknown: not on the release list (built from many keys over several days) | Warning |
-| Obsolete Windows / Android / macOS (cut-off per OS) | Warning |
-| Obsolete iOS / iPadOS | Neutral |
-| Frozen value | Neutral |
-| No OS / no version where one is expected | Warning |
+Every field is sorted into three groups (D-21): **Good** (whitelist), **Suspicious** (possible but risky: a penalty) and **Bad** (impossible: overrides similarity, straight to the bad group even if the other fields match a whitelisted device).
+
+| Bad (impossible) | Suspicious (possible but risky) | Good / neutral |
+|---|---|---|
+| No OS at all (every real session has an OS) | Obsolete Windows (7, 8.1) and Android (9 and older) | Current versions seen on many keys over several days |
+| No version on an OS that always reports one (Windows, macOS, iOS, Android) | Version not on the release list (unknown) | Frozen values (Windows "10", Android "10", macOS "10.15.7") |
+| Windows "11" (browsers can't report it) | Real version concentrated on very few keys (e.g. iOS 16.7, 5 keys, 98% High) | Old iOS / iPadOS (Apple's patched legacy builds) |
+| A version that never existed (e.g. Android 6.5.0) | Android "x.0.0" format for 9+ (until truth data or examples show whether it's impossible) | No version on Linux / Ubuntu / HarmonyOS (their UAs never carry one) |
+
+"Suspicious" is used instead of "High risk" so it isn't confused with Arkose's own High-risk band.
 
 ## Next
 
