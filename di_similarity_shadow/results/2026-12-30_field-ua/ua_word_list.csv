@@ -35,3 +35,6 @@ build,app token,look-alike (not a typo),ChatGPT desktop app writes '; build )',q
 iPhone9 / iPhone8 / iPhone16 / iphone16,device model,look-alike (not a typo),"model ids such as iPhone9,4 (Roblox app) and iphone16,2 (Weibo app)",q4
 Vision / itel / Linx / Verizon,device or carrier name,look-alike (not a typo),phone model or carrier names near Version / Intel / Linux,q4
 AndroidTV / AndroidId / Android12 / Android13,app or model token,look-alike (not a typo),written by apps and TV builds,q4
+version (lower case),app token,look-alike (not a typo),"apps add their own lower-case version/ after the browser part: TikTok app_version/48.0.15, SUGO app version/vc-…, others version/<n>",q10-q12
+android (lower case),app token,look-alike (not a typo),"Soul app writes android/4362(...) after the browser part",q10-q12
+mobile (lower case),app token,look-alike (not a typo),"Salesforce Mobile SDK app writes 'android mobile/17'",q12

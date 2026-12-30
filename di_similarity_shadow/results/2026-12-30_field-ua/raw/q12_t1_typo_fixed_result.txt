@@ -1,0 +1,10 @@
+A grade: Nov oth n4 keys 3 up 0/0 H25% x0.70
+A grade: Nov mob n17 keys 4 up 0/0 H12% x2.87
+A grade: Dec mob n25 keys 5 up 0/0 H8% x0.64
+B word: version n17 H6% keys 1 | Mozilla/5.0 (Linux; Android 12; CPH2161 Build/SP1A.210812.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Ch
+B word: android n15 H0% keys 2 | Mozilla/5.0 (Linux; Android 13; SM-A035F Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 C
+B word: AppleWebkit n6 H33% keys 4 | Mozilla/5.0 (Linux; U; Android 4.2.3; ko-kr; LG-L160L Build/IML74K) AppleWebkit/534.30 (KHTML, like Gecko) Version/4.0 M
+B word: mobile n4 H0% keys 1 | SalesforceMobileSDK/13.2.1 android mobile/17 (SM-S921U) PilotCo/12.1(110800009) Native uid_<redacted> ftr_ Securit
+B word: ApplewebKit,CHROME,SAFARI n2 H0% keys 1 | Mozilla/5.0 (Linux; Andriod 11.1; SM-T505) ApplewebKit/537.36 (KHTML, LIKE GECKO) CHROME/132.0.6943.100 MOBILE SAFARI/53
+B word: mozilla,chrome,applewebkit,safari n1 H100% keys 1 | mozilla/5.0 (macintosh; intel mac os x 10_15_7) applewebkit/537.36 (khtml, like gecko) chrome/100.0.4896.127 safari/537.
+B word: applewebkit n1 H100% keys 1 | Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5x build/mtc19t applewebkit/537.36 (KHTML, like Gecko) Chrome/51.0.2702.81 Mobi

@@ -1,0 +1,25 @@
+A key: all 531179 | mob 337806 | High 461 | chal 3703 | ver 518845 | bad-mob 4309 | bad-mob chal 48 ver 4279
+B rule: T1 4291
+B rule: V2 11
+B rule: K6 7
+C shape: 44 / ua 16 / Mozilla/#.# (Linux; Android #; SM-A#F Build/*; wv) AppleWebKit/#.# (KHTML, like Gecko) Version/#.# Chrome/#.#.#.# Mobile Safari/#.# musical_ly_# JsSdk/#.# NetType/WIFI Ch
+C shape: 44 / ua 10 / Mozilla/#.# (Linux; Android #; Infinix X# Build/*; wv) AppleWebKit/#.# (KHTML, like Gecko) Version/#.# Chrome/#.#.#.# Mobile Safari/#.# musical_ly_# JsSdk/#.# NetType/WIF
+C shape: 43 / ua 10 / Mozilla/#.# (Linux; Android #; Infinix X# Build/*; wv) AppleWebKit/#.# (KHTML, like Gecko) Version/#.# Chrome/#.#.#.# Mobile Safari/#.# musical_ly_# JsSdk/#.# NetType/WIF
+C shape: 34 / ua 11 / Mozilla/#.# (Linux; Android #; SM-A#F Build/*; wv) AppleWebKit/#.# (KHTML, like Gecko) Version/#.# Chrome/#.#.#.# Mobile Safari/#.# musical_ly_# JsSdk/#.# NetType/WIFI Ch
+C shape: 34 / ua 2 / Mozilla/#.# (iPhone; CPU iPhone OS #_# like Mac OS X) AppleWebKit/#.#.# (KHTML, like Gecko) SUGO/# version/vc-#-vn-#.#.# statusHeight/#.# LangCode/zh_TW
+C shape: 32 / ua 7 / Mozilla/#.# (Linux; Android #; V# Build/*; wv) AppleWebKit/#.# (KHTML, like Gecko) Version/#.# Chrome/#.#.#.# Mobile Safari/#.# musical_ly_# JsSdk/#.# NetType/WIFI Channe
+D ua: 30 / Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) SUGO/392540 version/vc-392540-vn-2.54.0 statusHeight/54.0 LangCode/zh_TW
+D ua: 30 / Mozilla/5.0 (Linux; Android 12; A101OP Build/RKQ1.211103.002; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 musical_ly_
+D ua: 20 / Mozilla/5.0 (Linux; Android 16; CPH2735 Build/BP2A.250605.015; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 trill_4800
+D ua: 20 / Mozilla/5.0 (Linux; Android 14; RBN-NX1 Build/HONORRBN-N31; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 musical_ly_20
+D ua: 18 / Mozilla/5.0 (Linux; Android 11; Infinix X6812 Build/RP1A.200720.011; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 musi
+D ua: 17 / Mozilla/5.0 (Linux; Android 12; TECNO BF7 Build/SP1A.210812.016; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36 musical_
+E ja4 bad-mob: 4309 t13d1311h1_a44d0ee8b3cc_485d6013ba69
+F ja4 key-all: 529278 t13d1311h1_a44d0ee8b3cc_485d6013ba69
+F ja4 key-all: 721 q13d0311h3_55b375c5d22e_653d80c3fe9d
+F ja4 key-all: 452 q13d0311h3_55b375c5d22e_f2a83c8e78ae
+F ja4 key-all: 159 q13d0311h3_55b375c5d22e_0e9637bee5d3
+G os/browser bad-mob: 4238 Android / TikTok
+G os/browser bad-mob: 43 iOS / Mobile Safari
+G os/browser bad-mob: 17 Android / MOMO
+G os/browser bad-mob: 11 Android / Chrome Webview

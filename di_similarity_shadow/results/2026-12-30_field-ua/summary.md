@@ -200,9 +200,49 @@ These counts use the round-2 tiers: Bad = T1 T2 A1 A2 V2 V3 V5 V9 V9m K1 K2 K5 K
   - CTMUK Start Quote K1: HeadlessChrome, 0% High, 85% verified.
   
   This is the "Bad doesn't mean block" case: DI should still call these Bad, and the customer decides to let their own monitors through.
-- **Payoneer Login K2** (a known proxy key): 146 Bad sessions on mobile, 2% High, all verified, spread over many different UA strings. Its V8 hits are `Windows NT 10.0; WOW64` with Chrome 132 / 148. **Not explained yet.** On a proxy key the UA may be rewritten by the customer's proxy, so treat this key with care (as JA4 already is).
+- **Payoneer Login K2** (a known proxy key): 146 Bad sessions on mobile, 2% High, all verified, spread over many different UA strings. Its V8 hits are `Windows NT 10.0; WOW64` with Chrome 132 / 148. **Traced in round 4 below: the mobile Bad cluster is a bug in our typo rule (T1), not fakes.**
 - **Uber SMS K1:** 3,761 Bad (almost all mobile), 100% High, only 11 verified. Today's scoring already handles these.
 - **Bank of America Beacon ATM keys:** V8 Strong hits are 99–100% High. Agrees.
+
+## Round 4 (30 Dec): tracing the Payoneer mobile cluster (q10, q11, q12)
+
+**Question:** Payoneer Login Prod K2 (`EE844FC3`) had a cluster of mobile sessions that our UA rules called Bad. Almost none of them were rated High, and nearly all were verified. Is DI missing fakes here, or is our rule wrong?
+
+**What we did:** looked at every session on that key created on 3 Dec (no sampling), 531,179 sessions.
+
+**What we found (q10):**
+- 4,309 mobile sessions were UA-Bad. 48 were challenged and 4,279 were verified.
+- Almost all were flagged by one rule, **T1 (typo)**, with 4,291 hits. The rest were V2 (11) and K6 (7).
+- DI itself names the browser: **TikTok on Android** (4,238), Mobile Safari on iOS (43, really the SUGO app), MOMO (17) and Chrome WebView (11).
+- The UAs are the normal TikTok in-app browser string. It is a real Android WebView UA, followed by TikTok's own words: `musical_ly_… JsSdk/1.0 NetType/WIFI … app_version/48.0.15 ByteLocale/en … Spark/1.7.2`. The phones are ordinary: Infinix, TECNO, Samsung A-series, OPPO, Honor.
+- All 4,309 share one JA4 (`t13d1311h1_a44d0ee8b3cc_485d6013ba69`). That JA4 also covers 529,278 of the key's 531,179 sessions, so it is the customer's proxy and tells us nothing about these sessions.
+
+**Why T1 fired (q11):** T1 compares every `word/` in the UA with the list of correct browser words.
+- TikTok writes `app_version/48.0.15`, and our rule read the `version` part as a lower-case misspelling of `Version`. This explains 4,274 sessions.
+- SUGO writes `version/vc-…`, which hit the same check.
+- The Soul app writes `android/4362(...)`, which the rule read as a misspelt `Android` (17 sessions).
+
+These words are added by the app **after** the browser's own part of the UA. They are not browser typos.
+
+**Answer:** the Payoneer cluster is **real TikTok, SUGO and Soul in-app browsers**. It is not fake devices and not proxy rewriting. DI rating them low was right. Our T1 rule was wrong.
+
+**Fix and re-run (q12, all keys, both dates, 1/32 sample):** a word is now checked only if it starts the UA or follows a space or `(`. That skips `app_version/`. The word must also be followed by `/` and a digit, which skips `version/vc-`.
+
+| | Before fix (q7) | After fix (q12) |
+|---|---|---|
+| T1 mobile hits, 12 Nov / 3 Dec | 395 / 376 | 17 / 25 |
+| High lift vs the key's normal | 7.75 / 6.77 | 2.87 / 0.64 |
+| Payoneer K2 hits | ~135 (sampled) | 0 |
+
+So about 95% of T1's mobile volume was app-added words. The earlier "lift 7.8" mostly came from TikTok traffic on other keys, not from real typos.
+
+**What is left after the fix:**
+- **Real misspellings**, for example `AppleWebkit` (6 hits, 4 keys), `ApplewebKit … CHROME … SAFARI` with `Andriod`, `applewebkit` inside a Nexus 5X string, and a whole UA in lower case (T2, 100% High). These stay **Bad by logic**. There are too few to grade with the proxy (no key reaches 30 hits).
+- **More app words written in lower case:** `version/<n>` (17 hits, 1 key, 6% High), `android/…` (15 hits, 2 keys, 0% High; the Soul app) and `mobile/17` (4 hits; the Salesforce Mobile SDK app). These are look-alikes too.
+
+**Next fix (proposed, not run):** an all-lower-case form of `Version`, `Android` or `Mobile` counts only when the whole UA is lower case, which is T2. Mixed-case errors such as `AppleWebkit` or `Andriod` still count. The three lower-case app words were added to `ua_word_list.csv` as look-alikes.
+
+**Effect on the per-key view (q8):** the "UA adds most" and "disagreements" lists do not change, because they are driven by K1, K4, K5, A1 and V8, not T1. Payoneer K2 drops out of the T1 Bad list. Its remaining mobile Bad is V2 (11) and K6 (7), out of 337,806 mobile sessions.
 
 ## What was not done
 
@@ -216,3 +256,4 @@ These counts use the round-2 tiers: Bad = T1 T2 A1 A2 V2 V3 V5 V9 V9m K1 K2 K5 K
 - **Round 2 (q5/q6):** the V9m and O1 rules have known bugs (see the table); the corrected versions were not run. The O2 split (Windows/Linux vs Mac iPad in-app) and the A2 "starts with the library name" version were reasoned from the q6 examples, not measured. q6 shows only the top 3 UAs per rule (first 110 characters), so smaller clusters were not looked at. The q5 run dropped its example column because the response was too big for the tool.
 - **K6 and V8 each have a 0% High cluster** (iOS 14_4 + `Version/26.6`; `X11; Ubuntu` Chrome 158) that was not traced to an app or key.
 - **Round 3 (q7–q9):** the per-key view uses 3 Dec only (q7 uses both dates) and only round-2 rules. Round-1 Bad rules (U4–U14) are not in the tiers, apart from A1 = U4. Mobile / desktop is decided from UA words alone (an iPad in desktop mode counts as desktop). The Payoneer mobile Bad cluster and the DoorDash `X11; Ubuntu` cluster were not traced. No truth-data check.
+- **Round 4 (q10–q12):** the Payoneer trace covers one key and one day, 3 Dec, unsampled. The T1 fix was re-run only for T1, so q7–q9 were not re-run with it, and their T1 numbers are the old, too-high ones. The "lower case only counts when the whole UA is lower case" fix is proposed but was not run. Payoneer's V8 desktop hits (`Windows NT 10.0; WOW64`) and the DoorDash `X11; Ubuntu` cluster were not traced.
