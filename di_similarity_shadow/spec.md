@@ -198,7 +198,13 @@ Each must be measured on clean traffic for false positives before being proposed
 > **Design alignment, 26 Nov (supersedes the per-cell p99 rule below; `decisions.md` D-19).** Source: Device Outlier Intelligence - Design §3.3.4 and §4.2.
 > - **Count:** sessions with the same **matched signature** (the nearest match) on the key in the **current + previous 20-minute bucket** (rolling 40 min), i.e. DI's own `di_short_term_count`.
 > - **Expected:** that signature's normal **share** of the key's sessions (from the last 7 days) × the key's sessions in the same two buckets.
-> - **Fire when** count > max(floor, expected × multiplier), multiplier by dictionary (ESM-6922 style: lower dictionaries stricter), floor small (e.g. 5). Multiplier and floor are **calibrated** on Figma and Blizzard (G7, G8). Signatures with no history have expected 0, so the floor applies.
+> - **Decided rule (30 Dec, `decisions.md` D-19):**
+>   - **Short-term:** fire if count > max(min(11, key's current short-term threshold), expected × 5 × d), d = 1 (Dict 1, 3), 1.5 (Dict 7), 2 (Dict 15, 31, 63).
+>   - **Long-term:** fire if the current + previous day count > max(min(660, key's current long-term threshold), expected over the two days × 5 × d_LT), d_LT = 1 (Dict 1, 3), 2 (7), 4 (15, 31), 6 (63).
+>   - A session breaches if either fires, as today.
+>   - **Expected** = the signature's share of the key's **non-High-risk** sessions over the 7 days before the day (recomputed daily) × the key's sessions in the previous 20-minute bucket + the current bucket up to the session (long-term: the current + previous day). A signature with no history has expected 0, so the floor decides.
+>   - Evidence: Blizzard ROW Registration K2 9–11 Nov, 198 of 5,718 fraud labels caught vs 5 today, clean-traffic fires 173 vs 974; Figma Registration K2 20 Nov, no group fires more on clean traffic than today; Figma 6 Nov, genuine-user labels fired on 2 of 807 (same as today). Results: `results/2026-11-26_thresholds-per-signature/`, `results/2026-11-26_thresholds-confirm/`.
+>   - Not adopted: floor 8 (more fraud on Blizzard but more genuine users flagged on Figma), per-cell p99 / p99.9 (D-13).
 > - Thresholds stay **per key** (D-11); the Dict 63 exemption stays removed.
 
 

@@ -29,7 +29,7 @@ Context: the runs so far built a **per-account** whitelist (Figma: effectively o
 - **Before deciding:** a second window or day, and truth data (Figma Legit / Nonlegit, or Blizzard Nonlegit) to confirm the extra Band D sessions are bad, not just High risk.
 - **Confirmation (26 Nov, `results/2026-11-26_similarity-confirm/`): not confirmed.** Figma 6 Nov with labels: genuine users in Band D 3.3% → 7.3%, fraud in Band D 7.6% → 12.1%; added sessions 47% Nonlegit vs 43% overall (no enrichment). **Part (a)** is consistent with Chrome 157 release drift (coarse UA = browser + major version, so a new major version is "never seen" with any device_params) and leans Legit: **dropped until the coarse UA key treats a newer browser major as neutral**. **Part (b)** (2+ warnings) has label support on small counts (15 Nonlegit vs 6 Legit); warning signs carry signal (Nonlegit share 38% / 56% / 65% at 0 / 1 / 2 warnings). Next: re-test (b) + (c) and a version-safe (a) on another labelled day.
 
-### D-19. Threshold per matched signature: expected × multiplier
+### D-19. Threshold per matched signature: expected × multiplier (DECIDED 30 Dec: m = 5, floor min(11, key's current threshold), short- and long-term)
 
 - **Decided:** fire when a matched signature's rolling 40-minute count (current + previous 20-minute bucket, DI's own count) > max(floor, expected × multiplier). Expected = the signature's normal share of the key's sessions (7 days) × the key's sessions in the same two buckets. Multiplier by dictionary, small floor; both calibrated on Figma and Blizzard.
 - **Options considered:** one p99 per dictionary × platform cell (D-13 runs); the signature's own p99; the design page's defaults literally (absolute 200 / percent 0.08); **expected × multiplier** (chosen by the user).
@@ -67,7 +67,7 @@ Context: the runs so far built a **per-account** whitelist (Figma: effectively o
 
 ### D-13. How to stop per-key thresholds over-firing on clean traffic (G7)
 
-- **Status:** tested (`results/2026-11-25_thresholds-v3/variants.md`), not decided. Leading option: p99.9 + floor 5.
+- **Status:** superseded by D-19 (per-signature threshold, decided 30 Dec). Kept for the record.
 - **Result (Figma K2, replay 20 Nov):** clean-traffic fires p99 301 → floor 5: 203 → p99.9: 83 (today 84 effective); total fires 698 / 500 / 218; High% of fires 44 / 48 / 47; G7 failing cells 14 / 11 / 4; K3 (Adobe) firing 91% / 91% / 85% (today 77%; p99.9 loses the Dict 63 Desktop part); G8 (Payoneer) fails in every variant (counts 477–746, a similarity problem, not a threshold one). p99.9 and p99.9 + floor 5 gave identical results on Figma; the floor only protects low-volume cells.
 - **Trade-offs of p99.9 + floor 5:** almost no new detection on Figma beyond enforcing Dict 63 (91 fires, 53% High, hidden by today's exemption); loses 40 fires today's flat 11 catches (not profiled); noisier day to day than p99; doesn't remove the Dict 63 Linux fleet group (counts up to 24).
 - **Before deciding:** profile the 40 lost fires; test a fleet / IP-diversity exception; re-check on a second key with truth data and a full (non-sampled) Adobe base.
