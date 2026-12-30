@@ -77,3 +77,8 @@ Edge % pooled = genuine passers ÷ all passers, both windows together (worst sin
 - The pooled rate is dominated by whichever key has the most passers (often Uber or Bumble). Test C exists to catch keys hidden that way.
 - Genuine labels come from 7 keys only. A rule that mostly fires on other keys has few passers to measure.
 - December labels were still arriving on 30 Dec.
+
+
+## Superseded (30 Dec, later)
+
+The user set Bad by logic, not by edge cases, and asked for Strong / Medium to be graded on all keys with an already-challenged / High-risk proxy (D-25). See `../2026-12-30_suspicious-all-keys-proxy/summary.md`. The edge-case rates here remain useful as information.

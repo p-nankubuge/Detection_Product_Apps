@@ -2,6 +2,17 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
+## 30 Dec 2026 (latest): Bad by logic; Suspicious graded on all keys
+
+### D-25. Bad is decided by logic; Strong / Medium by an all-keys proxy (supersedes the edge-case thresholds in D-24)
+
+- **Decided (user, 30 Dec):** **Bad is bad**: impossible on any real device or browser, so it is Bad whatever the edge cases. It is decided by logic, not by truth data. Data only checks that the logic isn't wrong.
+- **Decided (user):** Suspicious is graded **Strong or Medium on all keys by volume**, not only TD keys. The proxy is whether sessions with the trait are already **challenged / rated High** more than their key's normal. The pass rate when challenged is a bonus. TD confirms where it exists, and a key whose real users have the trait gets a softer penalty on that key only.
+- **Why:** DI improvement is not only new uplift; it also means DI carrying signals itself rather than being limited by exact linear matching.
+- **Proposed cut-offs (main session):** Strong = High lift ≥ 1.5× the key's normal on both dates and raised on at least half of its keys (≥ 3 keys); Medium = one date only, fewer than half of its keys, or 1–2 keys; Neutral = lift < 1.2 or below 1.5 on both. Full table: `results/2026-12-30_suspicious-all-keys-proxy/summary.md`.
+- **Proposed Bad by logic (awaiting user):** iPhone reporting > 6 cores; platform `Windows` / `Android`. C1a (iPhone/iPad with 0 touch points) suggested Strong only, because DevTools emulation can produce it.
+- **D-24 edge-case rule:** kept as information, no longer a gate for Bad.
+
 ## 30 Dec 2026 (final): Bad promotions, Strong / Medium split, edge-case rule
 
 ### D-24. Strong and Medium Suspicious; 0.5% edge-case rule
