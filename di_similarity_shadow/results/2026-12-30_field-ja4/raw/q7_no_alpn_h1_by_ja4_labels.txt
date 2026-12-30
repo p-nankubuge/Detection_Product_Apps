@@ -1,0 +1,41 @@
+key|JA4|sessions|High|verified|challenged_not_solved|Legit|Nonlegit|most common browser|most common OS|distinct browsers
+Blizzard|t13d531200_24e352a789a8_b11171733d3d|493|54|462|25|0|0|Chrome|Windows|3
+Blizzard|t13d131000_f57a46bbacb6_e7c285222651|303|106|54|101|0|34|Chrome|Windows|3
+Blizzard|t13d1513h1_8daaf6152771_248eb8cf00c0|113|113|0|50|0|0|Chrome|~|5
+Blizzard|t13d1512h1_8daaf6152771_6c9e902ecd13|63|63|0|7|0|0|Python Requests|~|4
+Blizzard|t13d151400_8daaf6152771_0a20fe35d3a5|40|39|0|39|0|0|Chrome|Windows|1
+Blizzard|t13d301200_1d37bd780c83_7c02c728306a|37|0|36|1|0|2|Microsoft Edge|Windows|3
+Blizzard|t13d151500_8daaf6152771_0d365e64def3|23|22|1|22|0|1|Chrome|Windows|1
+Blizzard|t13d1612h1_1711a4c0508c_24695f2957a7|13|0|13|0|0|0|Yandex Browser|Windows|5
+Blizzard|t13d260900_6d1bcf7a4624_188c7f576dcd|11|3|8|3|0|0|Chrome|Windows|2
+Blizzard|t13d151500_8daaf6152771_1a63afa7c478|10|10|0|10|0|0|Chrome|Windows|1
+Blizzard|t13d301200_1d37bd780c83_ec04b34ec211|8|5|2|6|0|0|Chrome|Windows|2
+Blizzard|t13d1613h1_1711a4c0508c_b11171733d3d|7|0|7|0|0|0|Firefox|Windows|3
+Blizzard|t13d591000_a33745022dd6_1f22a2ca17c4|5|5|0|5|0|0|Microsoft Edge|Windows|1
+Blizzard|t13d6912h1_8b2139ff7677_63b9908f8f0e|4|3|3|1|0|0|Chrome|OS X|1
+Blizzard|t13d181100_e8a523a41297_ef7df7f74e48|3|0|3|0|0|0|Mobile Safari|iOS|2
+Blizzard|t13d171000_5b57614c22b0_5894756fee65|3|0|3|0|0|0|Chrome Mobile|Android|1
+Blizzard|t13d1713h1_ab0a1bf427ad_89ab6efea773|3|3|0|2|0|0|Firefox|Windows|1
+Blizzard|t13d341100_fc55eef82b06_6d9c2a445a6d|3|0|3|0|0|0|Chrome|Windows|2
+Blizzard|t13d170900_5b57614c22b0_95ca0cbbc74b|2|1|2|0|0|0|Chrome Mobile|Android|1
+Blizzard|t12d140700_9531c2ab9839_35ec713b5ac7|2|0|2|0|0|0|Opera Mobile|Android|1
+Figma|t13d260900_6d1bcf7a4624_188c7f576dcd|1398|19|1336|47|131|4|Microsoft Edge|Windows|6
+Figma|t13d6912h1_8b2139ff7677_63b9908f8f0e|473|3|463|9|30|0|Microsoft Edge|Windows|4
+Figma|t13d6913h1_8b2139ff7677_0ceea7c49f79|264|3|260|3|33|0|Microsoft Edge|Windows|4
+Figma|t13d6912h1_8b2139ff7677_4de21b5f1c9e|259|3|253|2|18|0|Chrome|Windows|4
+Figma|t13d140900_f98f5dc5c741_4c1ab0552904|241|4|203|38|16|0|Chrome|Windows|3
+Figma|t13d131000_0968ec391e9e_25d297215460|97|3|94|3|12|0|Microsoft Edge|Windows|3
+Figma|t13d5212h1_b262b3658495_8e6e362c5eac|92|15|0|92|0|0|undici|~|1
+Figma|t13d340900_832bd7ce3ea2_b0d3b4ac2a14|79|0|75|3|2|0|Chrome|Windows|4
+Figma|t13d100900_561a47a994ce_4c1ab0552904|65|7|45|18|6|0|Chrome|Windows|3
+Figma|t13d161100_1711a4c0508c_afa5e15c0627|63|3|62|1|0|1|Chrome|Windows|2
+Figma|t12d110500_8256d93fd366_151c0a07749b|62|1|55|7|3|1|Chrome|Windows|2
+Figma|t13d1411h1_f9b7b214fb39_7379471da272|59|5|56|3|9|0|Microsoft Edge|Windows|2
+Figma|t12d520600_26e41e4f9c7e_8587f467d9ea|55|0|50|4|10|0|Microsoft Edge|Windows|2
+Figma|t13d301200_1d37bd780c83_7c02c728306a|51|10|47|4|0|0|Chrome|Windows|2
+Figma|t12d600600_51f219a9f90c_8587f467d9ea|50|17|29|20|11|0|Chrome|Windows|3
+Figma|t13d401000_bef9bb5c1507_a82ad8aaaa0c|45|2|42|3|1|0|Chrome|Windows|2
+Figma|t13d1612h1_1711a4c0508c_24695f2957a7|45|0|43|2|1|0|Chrome|Windows|3
+Figma|t13d341000_fc55eef82b06_732eec4d3d2d|44|1|39|3|0|0|Chrome|Windows|4
+Figma|t13d350700_98f6b5ae8975_e74d7d97755c|43|8|10|32|0|0|Chrome|Windows|3
+Figma|t13d311200_e8f1e7e78f70_23269edf5b19|42|0|41|0|0|0|Chrome|Windows|3

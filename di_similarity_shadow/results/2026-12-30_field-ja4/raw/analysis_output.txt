@@ -1,0 +1,128 @@
+## Baselines
+
+### All sessions
+Figma 2026-11-06: sessions 91618, High 6.2%, verified 83760, unverified 7858, challenged 26076 (not solved 25.8%) | Legit 1185, Nonlegit 638, unlabelled 89795 | share of all Legit labels hit 100.0% (1185/1185) | Nonlegit share of labelled 35.0%
+Figma 2026-11-13: sessions 91200, High 6.0%, verified 83378, unverified 7822, challenged 24345 (not solved 27.8%) | Legit 918, Nonlegit 667, unlabelled 89615 | share of all Legit labels hit 100.0% (918/918) | Nonlegit share of labelled 42.1%
+Figma pooled: sessions 182818, High 6.1%, verified 167138, unverified 15680, challenged 50421 (not solved 26.8%) | Legit 2103, Nonlegit 1305, unlabelled 179410 | share of all Legit labels hit 100.0% (2103/2103) | Nonlegit share of labelled 38.3%
+Blizzard 2026-11-09: sessions 73508, High 40.3%, verified 45412, unverified 28096, challenged 34170 (not solved 41.7%) | Nonlegit 3716, unlabelled 69792 | label rate 8.2% of verified
+Blizzard 2026-11-10: sessions 72028, High 45.5%, verified 41326, unverified 30702, challenged 39522 (not solved 25.2%) | Nonlegit 1031, unlabelled 70997 | label rate 2.5% of verified
+Blizzard 2026-11-11: sessions 64407, High 34.3%, verified 45250, unverified 19157, challenged 26288 (not solved 49.4%) | Nonlegit 1105, unlabelled 63302 | label rate 2.4% of verified
+Blizzard pooled: sessions 209943, High 40.3%, verified 131988, unverified 77955, challenged 99980 (not solved 37.2%) | Nonlegit 5852, unlabelled 204091 | label rate 4.4% of verified
+
+### J1 malformed
+Figma pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, unlabelled 0 | share of all Legit labels hit 0.0% (0/2103) | Nonlegit share of labelled -% (rough, <30)
+Blizzard pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 0 | label rate -% of verified (rough, <30 verified)
+
+### J2 missing
+Figma pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, unlabelled 0 | share of all Legit labels hit 0.0% (0/2103) | Nonlegit share of labelled -% (rough, <30)
+Blizzard pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 0 | label rate -% of verified (rough, <30 verified)
+
+### J3 TLS<=1.1
+Figma pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, unlabelled 0 | share of all Legit labels hit 0.0% (0/2103) | Nonlegit share of labelled -% (rough, <30)
+Blizzard pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 0 | label rate -% of verified (rough, <30 verified)
+
+### J4 SNI=IP
+Figma pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, unlabelled 0 | share of all Legit labels hit 0.0% (0/2103) | Nonlegit share of labelled -% (rough, <30)
+Blizzard pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 0 | label rate -% of verified (rough, <30 verified)
+
+### J5 no ALPN (00)
+Figma 2026-11-06: sessions 1682, High 4.8%, verified 1506, unverified 176, challenged 361 (not solved 43.5%) | Legit 141, Nonlegit 7, unlabelled 1534 | share of all Legit labels hit 11.9% (141/1185) | Nonlegit share of labelled 4.7%
+Figma 2026-11-13: sessions 1574, High 4.8%, verified 1384, unverified 190, challenged 346 (not solved 49.7%) | Legit 89, Nonlegit 2, unlabelled 1483 | share of all Legit labels hit 9.7% (89/918) | Nonlegit share of labelled 2.2%
+Figma pooled: sessions 3256, High 4.8%, verified 2890, unverified 366, challenged 707 (not solved 46.5%) | Legit 230, Nonlegit 9, unlabelled 3017 | share of all Legit labels hit 10.9% (230/2103) | Nonlegit share of labelled 3.8%
+Blizzard 2026-11-09: sessions 449, High 26.9%, verified 223, unverified 226, challenged 162 (not solved 63.6%) | Nonlegit 34, unlabelled 415 | label rate 15.2% of verified
+Blizzard 2026-11-10: sessions 282, High 28.0%, verified 181, unverified 101, challenged 117 (not solved 58.1%) | Nonlegit 2, unlabelled 280 | label rate 1.1% of verified
+Blizzard 2026-11-11: sessions 229, High 21.8%, verified 186, unverified 43, challenged 69 (not solved 62.3%) | Nonlegit 2, unlabelled 227 | label rate 1.1% of verified
+Blizzard pooled: sessions 960, High 26.0%, verified 590, unverified 370, challenged 348 (not solved 61.5%) | Nonlegit 38, unlabelled 922 | label rate 6.4% of verified
+
+### J6 ALPN h1
+Figma 2026-11-06: sessions 745, High 1.2%, verified 732, unverified 13, challenged 80 (not solved 13.8%) | Legit 60, Nonlegit 3, unlabelled 682 | share of all Legit labels hit 5.1% (60/1185) | Nonlegit share of labelled 4.8%
+Figma 2026-11-13: sessions 786, High 5.1%, verified 662, unverified 124, challenged 193 (not solved 61.7%) | Legit 42, Nonlegit 1, unlabelled 743 | share of all Legit labels hit 4.6% (42/918) | Nonlegit share of labelled 2.3%
+Figma pooled: sessions 1531, High 3.2%, verified 1394, unverified 137, challenged 273 (not solved 47.6%) | Legit 102, Nonlegit 4, unlabelled 1425 | share of all Legit labels hit 4.9% (102/2103) | Nonlegit share of labelled 3.8%
+Blizzard 2026-11-09: sessions 15, High 46.7%, verified 9, unverified 6, challenged 8 (not solved 50.0%) | Nonlegit 0, unlabelled 15 | label rate 0.0% of verified (rough, <30 verified)
+Blizzard 2026-11-10: sessions 8, High 0.0%, verified 8, unverified 0, challenged 1 (not solved 0.0%) | Nonlegit 0, unlabelled 8 | label rate 0.0% of verified (rough, <30 verified)
+Blizzard 2026-11-11: sessions 189, High 93.1%, verified 13, unverified 176, challenged 176 (not solved 32.4%) | Nonlegit 0, unlabelled 189 | label rate 0.0% of verified (rough, <30 verified)
+Blizzard pooled: sessions 212, High 86.3%, verified 30, unverified 182, challenged 185 (not solved 33.0%) | Nonlegit 0, unlabelled 212 | label rate 0.0% of verified
+
+### J7 counts outside range
+Figma 2026-11-06: sessions 144, High 7.6%, verified 128, unverified 16, challenged 51 (not solved 29.4%) | Legit 6, Nonlegit 1, unlabelled 137 | share of all Legit labels hit 0.5% (6/1185) | Nonlegit share of labelled 14.3% (rough, <30)
+Figma 2026-11-13: sessions 140, High 5.0%, verified 115, unverified 25, challenged 63 (not solved 36.5%) | Legit 4, Nonlegit 0, unlabelled 136 | share of all Legit labels hit 0.4% (4/918) | Nonlegit share of labelled 0.0% (rough, <30)
+Figma pooled: sessions 284, High 6.3%, verified 243, unverified 41, challenged 114 (not solved 33.3%) | Legit 10, Nonlegit 1, unlabelled 273 | share of all Legit labels hit 0.5% (10/2103) | Nonlegit share of labelled 9.1% (rough, <30)
+Blizzard 2026-11-09: sessions 5, High 20.0%, verified 4, unverified 1, challenged 1 (not solved 0.0%) | Nonlegit 0, unlabelled 5 | label rate 0.0% of verified (rough, <30 verified)
+Blizzard 2026-11-10: sessions 4, High 0.0%, verified 4, unverified 0, challenged 1 (not solved 0.0%) | Nonlegit 0, unlabelled 4 | label rate 0.0% of verified (rough, <30 verified)
+Blizzard 2026-11-11: sessions 7, High 0.0%, verified 6, unverified 1, challenged 1 (not solved 100.0%) | Nonlegit 0, unlabelled 7 | label rate 0.0% of verified (rough, <30 verified)
+Blizzard pooled: sessions 16, High 6.2%, verified 14, unverified 2, challenged 3 (not solved 33.3%) | Nonlegit 0, unlabelled 16 | label rate 0.0% of verified (rough, <30 verified)
+
+### J8 unknown (<20 keys, prior 7d)
+Figma 2026-11-06: sessions 818, High 6.8%, verified 710, unverified 108, challenged 288 (not solved 34.7%) | Legit 42, Nonlegit 6, unlabelled 770 | share of all Legit labels hit 3.5% (42/1185) | Nonlegit share of labelled 12.5%
+Figma 2026-11-13: sessions 908, High 10.6%, verified 666, unverified 242, challenged 394 (not solved 57.9%) | Legit 31, Nonlegit 4, unlabelled 873 | share of all Legit labels hit 3.4% (31/918) | Nonlegit share of labelled 11.4%
+Figma pooled: sessions 1726, High 8.8%, verified 1376, unverified 350, challenged 682 (not solved 48.1%) | Legit 73, Nonlegit 10, unlabelled 1643 | share of all Legit labels hit 3.5% (73/2103) | Nonlegit share of labelled 12.0%
+Blizzard 2026-11-09: sessions 648, High 10.8%, verified 582, unverified 66, challenged 85 (not solved 65.9%) | Nonlegit 3, unlabelled 645 | label rate 0.5% of verified
+Blizzard 2026-11-10: sessions 632, High 10.6%, verified 573, unverified 59, challenged 101 (not solved 50.5%) | Nonlegit 2, unlabelled 630 | label rate 0.3% of verified
+Blizzard 2026-11-11: sessions 983, High 30.5%, verified 687, unverified 296, challenged 324 (not solved 42.9%) | Nonlegit 3, unlabelled 980 | label rate 0.4% of verified
+Blizzard pooled: sessions 2263, High 19.3%, verified 1842, unverified 421, challenged 510 (not solved 48.2%) | Nonlegit 8, unlabelled 2255 | label rate 0.4% of verified
+
+### J9 concentrated (<=5 keys, >=50 sampled)
+Figma 2026-11-06: sessions 4, High 0.0%, verified 2, unverified 2, challenged 3 (not solved 66.7%) | Legit 0, Nonlegit 0, unlabelled 4 | share of all Legit labels hit 0.0% (0/1185) | Nonlegit share of labelled -% (rough, <30)
+Figma 2026-11-13: sessions 97, High 15.5%, verified 3, unverified 94, challenged 96 (not solved 97.9%) | Legit 0, Nonlegit 0, unlabelled 97 | share of all Legit labels hit 0.0% (0/918) | Nonlegit share of labelled -% (rough, <30)
+Figma pooled: sessions 101, High 14.9%, verified 5, unverified 96, challenged 99 (not solved 97.0%) | Legit 0, Nonlegit 0, unlabelled 101 | share of all Legit labels hit 0.0% (0/2103) | Nonlegit share of labelled -% (rough, <30)
+Blizzard 2026-11-09: sessions 224, High 0.0%, verified 221, unverified 3, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 224 | label rate 0.0% of verified
+Blizzard 2026-11-10: sessions 9, High 0.0%, verified 8, unverified 1, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 9 | label rate 0.0% of verified (rough, <30 verified)
+Blizzard 2026-11-11: sessions 265, High 0.0%, verified 264, unverified 1, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 265 | label rate 0.0% of verified
+Blizzard pooled: sessions 498, High 0.0%, verified 493, unverified 5, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 498 | label rate 0.0% of verified
+
+### Jx ALPN not h1/h2/h3/00
+Figma pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, unlabelled 0 | share of all Legit labels hit 0.0% (0/2103) | Nonlegit share of labelled -% (rough, <30)
+Blizzard pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 0 | label rate -% of verified (rough, <30 verified)
+
+## Final groups (proposal: Bad = J1|J3|J4; Suspicious = J9; everything else Neutral)
+
+### FINAL Bad
+Figma pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, unlabelled 0 | share of all Legit labels hit 0.0% (0/2103) | Nonlegit share of labelled -% (rough, <30)
+Blizzard pooled: sessions 0, High -%, verified 0, unverified 0, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 0 | label rate -% of verified (rough, <30 verified)
+
+### FINAL Suspicious
+Figma 2026-11-06: sessions 4, High 0.0%, verified 2, unverified 2, challenged 3 (not solved 66.7%) | Legit 0, Nonlegit 0, unlabelled 4 | share of all Legit labels hit 0.0% (0/1185) | Nonlegit share of labelled -% (rough, <30)
+Figma 2026-11-13: sessions 97, High 15.5%, verified 3, unverified 94, challenged 96 (not solved 97.9%) | Legit 0, Nonlegit 0, unlabelled 97 | share of all Legit labels hit 0.0% (0/918) | Nonlegit share of labelled -% (rough, <30)
+Figma pooled: sessions 101, High 14.9%, verified 5, unverified 96, challenged 99 (not solved 97.0%) | Legit 0, Nonlegit 0, unlabelled 101 | share of all Legit labels hit 0.0% (0/2103) | Nonlegit share of labelled -% (rough, <30)
+Blizzard 2026-11-09: sessions 224, High 0.0%, verified 221, unverified 3, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 224 | label rate 0.0% of verified
+Blizzard 2026-11-10: sessions 9, High 0.0%, verified 8, unverified 1, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 9 | label rate 0.0% of verified (rough, <30 verified)
+Blizzard 2026-11-11: sessions 265, High 0.0%, verified 264, unverified 1, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 265 | label rate 0.0% of verified
+Blizzard pooled: sessions 498, High 0.0%, verified 493, unverified 5, challenged 0 (not solved -%) | Nonlegit 0, unlabelled 498 | label rate 0.0% of verified
+
+### FINAL Neutral
+Figma 2026-11-06: sessions 91614, High 6.2%, verified 83758, unverified 7856, challenged 26073 (not solved 25.8%) | Legit 1185, Nonlegit 638, unlabelled 89791 | share of all Legit labels hit 100.0% (1185/1185) | Nonlegit share of labelled 35.0%
+Figma 2026-11-13: sessions 91103, High 6.0%, verified 83375, unverified 7728, challenged 24249 (not solved 27.6%) | Legit 918, Nonlegit 667, unlabelled 89518 | share of all Legit labels hit 100.0% (918/918) | Nonlegit share of labelled 42.1%
+Figma pooled: sessions 182717, High 6.1%, verified 167133, unverified 15584, challenged 50322 (not solved 26.7%) | Legit 2103, Nonlegit 1305, unlabelled 179309 | share of all Legit labels hit 100.0% (2103/2103) | Nonlegit share of labelled 38.3%
+Blizzard 2026-11-09: sessions 73284, High 40.5%, verified 45191, unverified 28093, challenged 34170 (not solved 41.7%) | Nonlegit 3716, unlabelled 69568 | label rate 8.2% of verified
+Blizzard 2026-11-10: sessions 72019, High 45.5%, verified 41318, unverified 30701, challenged 39522 (not solved 25.2%) | Nonlegit 1031, unlabelled 70988 | label rate 2.5% of verified
+Blizzard 2026-11-11: sessions 64142, High 34.4%, verified 44986, unverified 19156, challenged 26288 (not solved 49.4%) | Nonlegit 1105, unlabelled 63037 | label rate 2.5% of verified
+Blizzard pooled: sessions 209445, High 40.3%, verified 131495, unverified 77950, challenged 99980 (not solved 37.2%) | Nonlegit 5852, unlabelled 203593 | label rate 4.5% of verified
+
+## Alternative Suspicious sets for comparison
+
+### ALT J5 or J6 (no ALPN or h1)
+Figma 2026-11-06: sessions 2427, High 3.7%, verified 2238, unverified 189, challenged 441 (not solved 38.1%) | Legit 201, Nonlegit 10, unlabelled 2216 | share of all Legit labels hit 17.0% (201/1185) | Nonlegit share of labelled 4.7%
+Figma 2026-11-13: sessions 2360, High 4.9%, verified 2046, unverified 314, challenged 539 (not solved 54.0%) | Legit 131, Nonlegit 3, unlabelled 2226 | share of all Legit labels hit 14.3% (131/918) | Nonlegit share of labelled 2.2%
+Figma pooled: sessions 4787, High 4.3%, verified 4284, unverified 503, challenged 980 (not solved 46.8%) | Legit 332, Nonlegit 13, unlabelled 4442 | share of all Legit labels hit 15.8% (332/2103) | Nonlegit share of labelled 3.8%
+Blizzard 2026-11-09: sessions 464, High 27.6%, verified 232, unverified 232, challenged 170 (not solved 62.9%) | Nonlegit 34, unlabelled 430 | label rate 14.7% of verified
+Blizzard 2026-11-10: sessions 290, High 27.2%, verified 189, unverified 101, challenged 118 (not solved 57.6%) | Nonlegit 2, unlabelled 288 | label rate 1.1% of verified
+Blizzard 2026-11-11: sessions 418, High 54.1%, verified 199, unverified 219, challenged 245 (not solved 40.8%) | Nonlegit 2, unlabelled 416 | label rate 1.0% of verified
+Blizzard pooled: sessions 1172, High 36.9%, verified 620, unverified 552, challenged 533 (not solved 51.6%) | Nonlegit 38, unlabelled 1134 | label rate 6.1% of verified
+
+### ALT J8 and not J5/J6
+Figma 2026-11-06: sessions 351, High 3.7%, verified 319, unverified 32, challenged 134 (not solved 23.9%) | Legit 15, Nonlegit 2, unlabelled 334 | share of all Legit labels hit 1.3% (15/1185) | Nonlegit share of labelled 11.8% (rough, <30)
+Figma 2026-11-13: sessions 359, High 7.2%, verified 293, unverified 66, challenged 149 (not solved 39.6%) | Legit 10, Nonlegit 4, unlabelled 345 | share of all Legit labels hit 1.1% (10/918) | Nonlegit share of labelled 28.6% (rough, <30)
+Figma pooled: sessions 710, High 5.5%, verified 612, unverified 98, challenged 283 (not solved 32.2%) | Legit 25, Nonlegit 6, unlabelled 679 | share of all Legit labels hit 1.2% (25/2103) | Nonlegit share of labelled 19.4%
+Blizzard 2026-11-09: sessions 470, High 7.4%, verified 430, unverified 40, challenged 37 (not solved 91.9%) | Nonlegit 3, unlabelled 467 | label rate 0.7% of verified
+Blizzard 2026-11-10: sessions 432, High 3.5%, verified 417, unverified 15, challenged 24 (not solved 45.8%) | Nonlegit 2, unlabelled 430 | label rate 0.5% of verified
+Blizzard 2026-11-11: sessions 595, High 12.8%, verified 517, unverified 78, challenged 82 (not solved 48.8%) | Nonlegit 1, unlabelled 594 | label rate 0.2% of verified
+Blizzard pooled: sessions 1497, High 8.4%, verified 1364, unverified 133, challenged 143 (not solved 59.4%) | Nonlegit 6, unlabelled 1491 | label rate 0.4% of verified
+
+### ALT any rule
+Figma 2026-11-06: sessions 2792, High 3.7%, verified 2568, unverified 224, challenged 580 (not solved 35.0%) | Legit 217, Nonlegit 12, unlabelled 2563 | share of all Legit labels hit 18.3% (217/1185) | Nonlegit share of labelled 5.2%
+Figma 2026-11-13: sessions 2728, High 5.2%, verified 2347, unverified 381, challenged 689 (not solved 50.9%) | Legit 141, Nonlegit 7, unlabelled 2580 | share of all Legit labels hit 15.4% (141/918) | Nonlegit share of labelled 4.7%
+Figma pooled: sessions 5520, High 4.4%, verified 4915, unverified 605, challenged 1269 (not solved 43.7%) | Legit 358, Nonlegit 19, unlabelled 5143 | share of all Legit labels hit 17.0% (358/2103) | Nonlegit share of labelled 5.0%
+Blizzard 2026-11-09: sessions 936, High 17.4%, verified 664, unverified 272, challenged 207 (not solved 68.1%) | Nonlegit 37, unlabelled 899 | label rate 5.6% of verified
+Blizzard 2026-11-10: sessions 725, High 13.0%, verified 609, unverified 116, challenged 142 (not solved 55.6%) | Nonlegit 4, unlabelled 721 | label rate 0.7% of verified
+Blizzard 2026-11-11: sessions 1017, High 29.7%, verified 720, unverified 297, challenged 327 (not solved 42.8%) | Nonlegit 3, unlabelled 1014 | label rate 0.4% of verified
+Blizzard pooled: sessions 2678, High 20.9%, verified 1993, unverified 685, challenged 676 (not solved 53.3%) | Nonlegit 44, unlabelled 2634 | label rate 2.2% of verified
