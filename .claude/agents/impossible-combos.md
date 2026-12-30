@@ -60,6 +60,8 @@ N10 compares each session with what real browsers of the **same family** looked 
 ## Truth-data scoring
 Only for keys with TD (see `known_cases.md`; today Figma Registration K2 and Blizzard ROW Registration K2). Most keys have none: TD is optional, and every rule must be judged without it as well.
 
+**Preferred (30 Dec):** labels are in Snowflake as `ARK_PROD.STARFLEET.TRUTH_DATA_HISTORY`; join to `PROD_INT_SESSION_SUMMARY` inside Snowflake, no export needed. Keep per-session label lists out of the results folder. The Athena route below is the fallback.
+
 **Where:** labels are in Athena, Superset `database_id: 2`, table `starfleet_production.truth_data_history` (filter on its `year` / `month` / `day` partitions). Athena uses Presto/Trino SQL (`date_add`, `regexp_like`, `split_part`, `substr`), not Snowflake SQL.
 
 **Working route (Athena join times out):** Athena `prod_session_summary` has no year/month/day partitions, so joining labels to it over more than about an hour times out. Instead:

@@ -1,0 +1,10 @@
+-- Timing diagnostics (30 Dec 2026). The full-day query timed out with the v4 pair join and with 12-hour and 6-hour windows of the first
+-- v5 draft. Two diagnostics on Figma 6 Nov 00:00-06:00 showed the scoring itself is fast (10 s up to the closest-device search: 78,100
+-- whitelist signatures, 19,693 sessions, 14,389 distinct session signatures, 1,006,235 whitelist lookup keys; 13 s up to the trigger CTE t:
+-- 14,389 signatures, 730 T0 trigger-D, 1,241 T2 trigger-D, 50 with the fix applying). The timeouts came from the output step (eight UNION
+-- sections each re-reading the pipeline); the final queries emit all sections from one pass (CTEs e / a), and a full day runs in 22-26 s.
+-- Diagnostic 1 = q1_main_figma-1106 (00:00-06:00 window) up to CTE best, then:
+--   SELECT (SELECT COUNT(*) FROM wl_raw)||'|'||(SELECT COUNT(*) FROM sess_raw)||'|'||(SELECT COUNT(*) FROM st)||'|'||(SELECT COUNT(*) FROM wk)||'|'||(SELECT COUNT(*) FROM best)
+--   -> 78100|19693|14389|1006235|14388 (10 s)
+-- Diagnostic 2 = same window up to CTE t, then:
+--   SELECT COUNT(*)||'|'||COUNT_IF(t4v)||'|'||COUNT_IF(t2x)||'|'||COUNT_IF(vfix) FROM t   -> 14389|730|1241|50 (13 s; counts are per distinct signature)

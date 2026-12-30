@@ -19,7 +19,7 @@ These customers send truth data (TD): their own labels for sessions. TD lets us 
 - August is the most complete month.
 - Dimitri also has a **label store** with a `p_bad` for every session on this key (1 Aug → 16 Nov, ~8M sessions), built from 48 approved rules. It is local for now (ask Dimitri for a copy; a Snowflake table is planned). It can score any new detector session by session.
 
-**Where TD lives:** **Athena** (Superset `database_id: 2`), table **`starfleet_production.truth_data_history`**. It is not in Snowflake.
+**Where TD lives:** **Athena** (Superset `database_id: 2`), table **`starfleet_production.truth_data_history`**. **Update 30 Dec 2026:** the labels are also in **Snowflake** as `ARK_PROD.STARFLEET.TRUTH_DATA_HISTORY` (Superset `database_id: 14`); join it to `PROD_INT_SESSION_SUMMARY` inside Snowflake (the similarity re-test matched every label). **Use Snowflake first.** The Athena view `truth_data_history` failed on 30 Dec (missing underlying table).
 
 | Column | Meaning |
 |---|---|
