@@ -72,16 +72,56 @@ Method: on `vw_events` (29 Dec 08:00–11:00 UTC, 1/64 sample, QA key excluded),
 - **Check 4 (colour depth):** no evidence. Unusual depths hit genuine users more than expected.
 - **Check 7:** automation flags are not in device_params; cookies disabled (7a) has a small Roblox-only signal.
 
-## Proposed classification (adds to `summary.md`)
+## Second window: 2–4 Dec 2026 (`q13`, per key `q14`, labels per key `q15`)
+
+Same checks, plus **C9 exotic platform** (SPARC, BSD, Solaris, "GNU", "Linux amd64", "Linux ia32"; it came from the DigitalOcean finding in `summary.md`). Sessions created 2–4 Dec, all keys with ≥ 30 labels (34 keys), no sample.
+
+**The label mix is different, and that matters more than the date** (`q15`):
+- **Roblox (Signup K2 and Login K1) has no December labels yet.** In November Roblox was 160,000 of ~246,000 labels and drove several results.
+- **Uber sends 7× more genuine labels** (31,256 vs 4,546), so most "genuine" counts in December are Uber.
+- The Bumble group, Badoo, Blizzard, Payoneer, Figma and DigitalOcean send roughly the same volume in both windows.
+- Labels were still arriving on 30 Dec, so December is not complete.
+
+### What held, what flipped
+
+Format: fraud let through (expected at random) → lift. Genuine: actual (expected).
+
+| Check | 11–13 Nov | 2–4 Dec | Keys behind the December result | Verdict |
+|---|---|---|---|---|
+| **2b** phone with touch points, touch events off | 1,890 (195) → 9.7; genuine 1 (3) | 574 (78) → 7.4; genuine 6 (5.8) | Blizzard 404 (61), Payoneer 91 (8.6), Badoo Web 52 (4.8), Badoo SMS Web 27 (3.4). Uber genuine 6 (4.7): about random | **Held** |
+| **1c** mobile flag, 0 touch points | 371 (86) → 4.3; genuine 0 | 66 (9.4) → 7.0; genuine 6 (32) | Badoo Web 46 (4.6), DigitalOcean 11 (2.4). Uber genuine well *below* random | **Held** |
+| **6a** iPhone cores ≠ 4 | 54 (14) → 3.8; genuine 9 (0.4), all Uber | 35 (4.7) → 7.5; genuine 3 (3.1) | 5 keys: Bumble SMS Mobile 11 (2.8), Badoo SMS Web 9 (0.7), Payoneer 4 (0.4), GitLab 4 (0.3), Badoo Social Mobile 4 (0.1) | **Held**, more keys than in Nov |
+| **3a** Mac + touch points ≠ 5 | 8 (0.5); genuine 2 (0.4) | 29 (4.2) → 6.9; genuine 2 (0.4) | (too few per key) | **Held**; genuine also above random both times |
+| **6c** Mac Safari cores ∉ {4, 8} | small | 4 (0.5) | (too few per key) | Held, but small |
+| **9** exotic platform | DigitalOcean 70 (11.9) in `summary.md` | 34 (5.0) → 6.8; 0 genuine | DigitalOcean only, both windows | **Held**, one key |
+| **1a** iPhone/iPad, 0 touch points | lift 0.4 | 79 (7.9) → 10; 0 genuine | Blizzard 64 (6.5), Badoo Web 13 (1.1) | **Flipped up**: a December campaign |
+| **1b** Android, 0 touch points | lift 0.1 | 158 (17.5) → 9.0; genuine 3 (1.2) | DigitalOcean 79 (8.8), Badoo SMS Web 73 (5.8); 3 Uber genuine | **Flipped up** |
+| **4a** colour depth ∉ {24, 30, 32} | weak | 199 (25) → 7.8; genuine 1 (17.7) | Badoo SMS Web 192 (17.8), already 100% High | **Flipped up**, but today's scoring already rates it High |
+| **4b** iPhone/iPad colour depth ≠ 24 | neutral | 5,292 (797) → 6.6; genuine 101 (130) | **Bumble SMS Mobile 4,447 (406) at only 15.5% High**; Badoo Social Mobile 328 (94); FlashGap 128 (5.8). Below random on Payoneer and Badoo SMS Web | **Flipped up**: biggest new catch, one campaign |
+| **6d** Android cores > 12 or ≤ 2 | lift 0.3 | 707 (104) → 6.8; genuine 7 (180) | Blizzard 333 (69), Badoo Web 146 (15), Badoo Social Mobile 110 (4), Payoneer, DigitalOcean, Airbnb. Uber genuine far *below* random | **Flipped up** |
+| **5b** Linux desktop, no panel, hardware GPU | lift 3.5 (Roblox 3,344 of it) | 153 (217) → 0.7; **genuine 145 (50)** | Uber genuine 133 (13.7); Figma, GitLab, DigitalOcean below random | **Flipped down**: the November signal was Roblox |
+| **6e** cores > 64 | lift 2.8 | 0 (0.9); 108,124 sessions, 99.9% High | Almost never verified | Today's scoring already catches it |
+| **7a** cookies disabled | Roblox only | no Roblox labels | n/a | Untested in December |
+| **5a** Linux + software GPU | genuine 176 (49), Uber | genuine 179 (54), Uber | Uber | Still more genuine than expected |
+
+### Reading
+
+- **Six checks held up in both windows: 2b, 1c, 6a, 3a, 6c and 9.** Each beat random on both dates, and 2b, 1c and 6a did so on several different keys. These are the ones to trust.
+- **Five checks flipped from "no signal" to "strong": 1a, 1b, 4a, 4b, 6d.** In each case the December fraud sits on a few keys (Blizzard, Badoo, Bumble SMS Mobile, DigitalOcean) and genuine users are at or below random. Read this as **campaigns**: an attacker's tool got one of these values wrong in December and not in November. They are worth a penalty, not a strong one: they will help when an attacker makes that mistake, and they cost little because genuine users rarely trip them.
+- **5b (server-shaped Linux) fell apart.** Its November strength was almost all Roblox, which has no December labels, and in December it hits 133 Uber genuine users, ten times more than random. It is dropped to Neutral.
+- **6a, the iPhone-cores check**, held on five keys in December, and Uber's genuine hits went from 9 to 3 (about what random would give). This supports the user's view that Uber is the outlier. It stays strong Suspicious under D-23.
+- **Watch the volume on Uber.** 2b fires on 1.3 million Uber sessions in 3 days (21% High). Uber's genuine labels hit it at about the random rate, so as a penalty it is fine, but it must not become Bad.
+
+## Classification (updated after both windows; supersedes the November-only proposal)
 
 | Class | Check |
 |---|---|
-| **Strong Suspicious** | 2b mobile OS with touch points but touch events off; 1c mobile flag with 0 touch points (non-standard platform); 6a iPhone cores ≠ 4 (non-Brave); 6e cores > 64 |
-| **Suspicious** | 5b Linux x86_64, no panel, hardware GPU (medium); 3a Mac + touch points ≠ 5; 6c Mac Safari cores ∉ {4, 8}; 7a cookies disabled |
-| **Neutral** | 1a, 1b, 2a, 2c, 3b, 4a, 4b, 5a, 6b, 6d, 7b, 7c, 8a |
+| **Strong Suspicious** | 2b phone OS with touch points but touch events off; 1c mobile flag with 0 touch points (non-standard platform); **6a iPhone cores ≠ 4, non-Brave (user leans Bad; D-23)**; 9 exotic platform (SPARC / BSD / Solaris / GNU / amd64 / ia32) |
+| **Suspicious** | 3a Mac + touch points ≠ 5; 6c Mac Safari cores ∉ {4, 8}; 6e cores > 64 (already mostly High); 7a cookies disabled (Roblox only, untested in Dec); **campaign-dependent:** 1a, 1b, 4a, 4b, 6d |
+| **Neutral** | 5b (dropped from Suspicious), 2a, 2c, 3b, 5a, 6b, 7b, 7c, 8a |
 | **Good / reference** | 2d desktop touch laptops; 3c iPad/iPhone desktop mode (but watch Roblox); 8b |
 
-None is Bad: every strong check either has a genuine label or too few labels to rule one out.
+None is Bad yet. Every strong check either has a genuine label in one window or, for 9, rests on one key.
 
 ## Not done / caveats
 
@@ -89,4 +129,5 @@ None is Bad: every strong check either has a genuine label or too few labels to 
 - Position 2 follows the UA's mobile reading but not perfectly; the exact rule is unknown.
 - Per-key rows need ≥ 3 labels (`q11`), so small keys are hidden there.
 - The `q11.sql` file filters the full q10 rule list by code; the run used the same rules with short labels, so the output is the same.
+- Second window: December labels were still arriving on 30 Dec, and Roblox has none yet. The q13 result file was transcribed from the run output (a few cells were not recorded and are left blank).
 - Brave detection uses `latest_browser_detection_brave`; Brave users it misses would fall into the core-count rules.

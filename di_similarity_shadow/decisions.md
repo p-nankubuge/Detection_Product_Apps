@@ -2,6 +2,15 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
+## 30 Dec 2026 (latest): device_params contradiction checks, tested on two windows
+
+### D-23. device_params internal-contradiction classes
+
+- **Decided (user, 30 Dec):** C6a "iPhone reports cores other than 4 (not Brave)" = **strong Suspicious**. The user leans towards Bad and thinks Uber SMS K1 is an anomaly, since Uber is the only key that keeps going against the norm (9 genuine labels in Nov, all Chrome on iOS with an Apple GPU and 12–32 cores; 3 genuine vs 3.1 expected in Dec). Kept at strong Suspicious, not Bad, because of those labels (D-21). Becomes Bad if the Uber sessions turn out to be a tool or wrapper, or if Uber is excluded from the genuine-label test.
+- **Tested on two windows** (sessions created 11–13 Nov and 2–4 Dec 2026; `results/2026-12-30_field-device-params/contradictions.md`, "Second window"). A check is kept as strong only if it beats random on **both** windows and on more than one key. Checks that were strong in only one window are Suspicious ("campaign-dependent").
+- **Options considered:** classify from the Nov window alone (the first proposal). Not taken: Roblox, the largest Nov key, has no Dec labels yet, and three Nov results turned out to depend on Roblox alone.
+- **Revisit when:** Roblox labels for Dec arrive (labels still landing on 30 Dec), or a third window disagrees.
+
 ## 30 Dec 2026 (later): format / typo checks, all truth-data keys
 
 ### D-22. Every field check includes format and typo checks; truth data uses all labelled keys
@@ -9,7 +18,7 @@ Choices made while building the shadow evaluator, with the alternatives consider
 - **Decided (user, 30 Dec):** each field check starts with the **expected format** (shape, allowed characters, known vocabulary) and **typos** that real software never produces, e.g. "Bulid/" for "Build/" in a UA. A typo in a value a browser or OS writes itself is Bad on logic: real software doesn't misspell its own strings. Spoofing tools that hand-type them do.
 - **Decided (user, 30 Dec):** truth data covers **40 keys** in November 2026 (Roblox, the Bumble group incl. Badoo / ChatAndDate / Friends, Uber SMS K1, Payoneer CLM K3, Figma, Blizzard, DigitalOcean, Airbnb, GitLab, Grab, Hornet, Agoda, Docusign, FlashGap, WBD Bolt and others), all in `ARK_PROD.STARFLEET.TRUTH_DATA_HISTORY`. Use **all labelled keys**, not just Figma and Blizzard.
 - **How to compare across keys:** report each rule's fraud labels against the number **expected if it hit at random within each key** (sum of the key's fraud-label rate among verified sessions), and the same for genuine labels. Only 9 keys send genuine labels (Roblox Signup K2, Uber SMS K1, Payoneer CLM K3, Figma K2, Grab K1, GitLab K1, Roblox Login K1, FlashGap K11, Docusign K2); Uber sends genuine labels only.
-- **Applied so far:** screen (`results/2026-12-30_field-screen`). iOS + standard PC monitor size = **strong Suspicious**, not Bad (user, 30 Dec): 13× the fraud expected, but it hits 2 Uber genuine labels. device_params (`results/2026-12-30_field-device-params`, proposed, not yet decided): only malformed values are Bad; random-string platforms stay Suspicious because 24 Uber genuine users send them (privacy tools); colour depth 32, odd cores and 1 touch point are key-specific (Roblox / Bumble / Badoo fraud, but Figma genuine users over-represented), so they are Neutral as field rules. OS and JA4 were checked on Figma + Blizzard only; re-run them on all keys before deciding.
+- **Applied so far:** screen (`results/2026-12-30_field-screen`). iOS + standard PC monitor size = **strong Suspicious**, not Bad (user, 30 Dec): 13× the fraud expected, but it hits 2 Uber genuine labels. device_params (`results/2026-12-30_field-device-params`; contradiction checks in D-23): only malformed values are Bad; random-string platforms stay Suspicious because 24 Uber genuine users send them (privacy tools); colour depth 32, odd cores and 1 touch point are key-specific (Roblox / Bumble / Badoo fraud, but Figma genuine users over-represented), so they are Neutral as field rules. OS and JA4 were checked on Figma + Blizzard only; re-run them on all keys before deciding.
 - **Revisit when:** a key's labels turn out to be a different kind of label (e.g. "completed an SMS" rather than "genuine person"); then report that key separately.
 
 ## 30 Dec 2026: three groups per field

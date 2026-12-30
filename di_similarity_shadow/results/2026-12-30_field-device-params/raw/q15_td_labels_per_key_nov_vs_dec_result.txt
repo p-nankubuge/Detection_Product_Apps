@@ -1,0 +1,34 @@
+q15 result (30 Dec). key8 | nov_labels | nov_legit | dec_labels | dec_legit
+A2A14B1D Roblox Signup K2 | 155115 | 0 | 0 | 0
+CC3F2AEA Bumble SMS Mobile K4 | 19222 | 0 | 21623 | 0
+30000F36 Uber SMS K1 | 4546 | 4546 | 31256 | 31256
+85AD0329 Badoo Social Web K5 | 17023 | 0 | 16973 | 0
+89C573F3 Badoo Social Mobile K6 | 9259 | 0 | 9326 | 0
+E8A75615 Blizzard | 9242 | 0 | 8555 | 0
+E3EFEFBF Payoneer CLM K3 | 6588 | 665 | 8320 | 958
+A207F8A1 Figma | 5570 | 3527 | 4013 | 2568
+3515A340 Badoo SMS Web K7 | 4479 | 0 | 3547 | 0
+C812C939 Badoo SMS Mobile K8 | 3386 | 0 | 3755 | 0
+476068BF Roblox Login K1 | 5275 | 8 | 0 | 0
+06A0678C DigitalOcean | 1241 | 0 | 974 | 0
+44C599E8 Bumble Social Mobile K2 | 965 | 0 | 984 | 0
+5B2700A1 | 0 | 0 | 1642 | 0
+12D76D4C GitLab | 208 | 3 | 1208 | 4
+F5BFC1A8 ChatAndDate | 1038 | 0 | 53 | 0
+513F48D7 Airbnb Account Lookup K6 | 419 | 0 | 633 | 0
+963556DD | 373 | 345 | 401 | 383
+27EE8B77 | 483 | 0 | 74 | 0
+4FDBF9EF | 253 | 0 | 256 | 0
+B0217B00 | 338 | 0 | 52 | 0
+1835D7BA FlashGap | 143 | 2 | 195 | 3
+0ACEB66C | 158 | 0 | 156 | 0
+26AA6D55 | 111 | 0 | 83 | 0
+2F0D6CB5 Airbnb OTP | 64 | 0 | 103 | 0
+825DD2FA Hornet | 80 | 0 | 46 | 0
+36D668DB (Bumble group) | 112 | 0 | 5 | 0
+852AF3F3 | 21 | 0 | 32 | 0
+046650CC | 31 | 0 | 19 | 0
+51975FD6 | 23 | 3 | 23 | 2
+6AD1BCD9 | 26 | 0 | 8 | 0
+717C7D7F | 13 | 0 | 18 | 0
+(Only keys with >= 30 labels across both windows shown.)

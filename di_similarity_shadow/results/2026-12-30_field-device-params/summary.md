@@ -101,7 +101,7 @@ These values are normal for some real devices: odd core counts on Intel hybrid C
 
 ## Not done / caveats
 
-- Positions 2, 3, 6–9 were decoded afterwards; internal-contradiction checks using them are in `contradictions.md`.
+- Positions 2, 3, 6–9 were decoded afterwards; internal-contradiction checks using them are in `contradictions.md`, tested on two windows (11–13 Nov and 2–4 Dec).
 - The step-1 profile uses one day (13 Nov) at 1/256 and 1/64 samples. The truth-data rules use 11–13 Nov with no sample.
 - Exotic-platform evidence is mostly from one key (DigitalOcean); check another window before making it a rule.
 - Expected counts assume random selection among verified sessions within each key; they don't adjust for OS or platform mix.
