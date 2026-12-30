@@ -43,3 +43,53 @@
 - **Neutral (protected):** Mac with touch (iPad), Windows with Adreno / Mali (Windows on ARM), small screens.
 - **Check first:** Android on x86 platform with software GPU and phone screen.
 - **Next:** check against truth data (labels are in Snowflake: `ARK_PROD.STARFLEET.TRUTH_DATA_HISTORY`), pull examples for the unclear group.
+
+## Truth-data check (30 Dec, `q2_os_vs_device_truth.sql`, no sampling)
+
+- Figma Registration K2, 6 and 13 Nov: 182,818 sessions, 2,103 Legit and 1,305 Nonlegit labels.
+- Blizzard ROW Registration K2, 9–11 Nov: 209,943 sessions, 5,852 Nonlegit labels; pooled label rate 4.4% of verified.
+- Labels were joined inside Snowflake (`ARK_PROD.STARFLEET.TRUTH_DATA_HISTORY`).
+- Figma's Nonlegit-label rate among verified sessions is 0.77%. Blizzard's is 4.4%.
+
+| Group | Figma: sessions / High / verified / Legit / Nonlegit | Blizzard: sessions / High / verified / Nonlegit |
+|---|---|---|
+| Bad candidates together (iOS or Android on desktop hardware, desktop OS on phone platform, Windows + Apple GPU, iOS + software GPU) | 56 / 50 / 21 / **0** / 1 | 806 / 801 (99.4%) / 11 / **9 of 11 verified (82%)** |
+| iPadOS, desktop, no touch | 6 / 0 / 6 / 0 / 0 | 0 |
+| Mac with touch (iPad) | 1,399 / 73 / 1,294 / 4 / 2 (0.15% of verified) | 245 / 32 / 227 / 4 (1.8%) |
+| Windows with Adreno / Mali (Windows on ARM) | 422 / 22 / 395 / 5 / 2 (0.5%) | 96 / 6 / 90 / 0 |
+| **Desktop OS with a phone-sized screen** | 370 / 56 / 299 / **15 / 32 (10.7% of verified, ~14× baseline)** | 813 / 67 / 747 / 2 (0.27%) |
+
+- The groups Android with Apple GPU and the unclear Android software-GPU group had 0 sessions on these two keys.
+
+**Reading:**
+- **Bad is confirmed as safe:** 0 genuine users hit on Figma. Where Blizzard fraud got through, 9 of 11 such sessions were labelled fraud.
+- **Bad catches little on top of today:** Arkose already rates 99% of these sessions High, so very few get through. It is a safety net, not a big new catch (9 of 5,852 Blizzard fraud labels).
+- **The protected groups look genuine.** Their fraud rates are at or below baseline on both keys.
+- **New Suspicious candidate: desktop OS with a phone-sized screen on Figma.**
+  - 32 fraud vs 15 genuine labels, about 14× Figma's normal fraud rate.
+  - On Blizzard it is below baseline.
+  - So this is a penalty (Suspicious), not Bad: 15 genuine users would be hit.
+- **iPadOS desktop with no touch:** 6 sessions on Figma, all verified, 0% High. That conflicts with the 82% High on one key across all keys, so it moves to Suspicious.
+
+## Examples of the unclear group (`q3_unclear_android_examples.sql`, all keys, 13 Nov, 1-in-16)
+
+The pattern is an Android claim with platform "Linux x86_64", SwiftShader software graphics, touch and a phone-sized screen. It is **not genuine phones or Chromebooks**. Four kinds:
+
+1. **Uber SMS Production K1: ~152k sessions a day.**
+   - Pixel 7 / Pixel 8 Pro / Galaxy S24 / moto g(100) / OnePlus UAs.
+   - Exactly 1 touch point and screens of 892×412 or 915×412.
+   - This is consistent with headless Chrome on a Linux server using Chrome's built-in phone emulation.
+   - Arkose rates it **0% High**. 20% are challenged and **none verify**.
+   - This is the same key as the JA4 part-c variant oddity.
+   - Most likely automation that today's scoring does not see. That is not proven: it could be Uber's own monitoring. Worth raising with the Uber account owner.
+2. **The same emulation pattern on 5 keys** (Pixel 7, Android 14): 96% High.
+3. **Spoofed phone profiles with 3 touch points:**
+   - Many phone models, UAs with a stray "; )" and the misspelling "Bulid/".
+   - On DoorDash, Adobe ARP K8 and Uber Account Management K2, 50–100% High.
+   - Consistent with an anti-detect / fingerprint-spoofing tool.
+4. **The Android Studio emulator** ("sdk_gphone64_x86_64", 5 touch points): a handful on DoorDash, 100% verified. Developers testing apps.
+
+**Proposal:**
+- Move this group to **Bad**: an Android claim on an x86 desktop platform with software graphics.
+- Exception: keep the Android Studio emulator Suspicious, not Bad, because it is visible and named in the UA and renderer.
+- Not truth-checked: there are no labels on these keys.

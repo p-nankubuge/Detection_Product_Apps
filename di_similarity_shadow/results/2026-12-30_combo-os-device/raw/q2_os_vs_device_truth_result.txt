@@ -1,0 +1,20 @@
+key|group|sessions|high|verified|legit|nonlegit|nonlegit_verified
+Blizzard|B1 iOS on desktop hardware|254|254|3|0|3|3
+Blizzard|B2 Android on desktop hardware|115|111|4|0|4|4
+Blizzard|B4 desktop OS on phone platform|376|376|3|0|2|2
+Blizzard|B5 Windows with Apple GPU|23|22|1|0|0|0
+Blizzard|B7 iOS desktop + software GPU|38|38|0|0|0|0
+Blizzard|P1 Mac with touch (iPad)|245|32|227|0|4|4
+Blizzard|P2 Windows with Adreno/Mali (Win on ARM)|96|6|90|0|0|0
+Blizzard|P3 desktop OS small screen|813|67|747|0|2|2
+Blizzard|Z normal / other|207983|83599|130913|0|5837|5837
+Figma|B1 iOS on desktop hardware|2|2|0|0|0|0
+Figma|B2 Android on desktop hardware|11|10|7|0|1|1
+Figma|B4 desktop OS on phone platform|37|35|10|0|0|0
+Figma|B5 Windows with Apple GPU|6|3|4|0|0|0
+Figma|B6 iPadOS desktop no touch|6|0|6|0|0|0
+Figma|P1 Mac with touch (iPad)|1399|73|1294|4|2|2
+Figma|P2 Windows with Adreno/Mali (Win on ARM)|422|22|395|5|2|2
+Figma|P3 desktop OS small screen|370|56|299|15|32|32
+Figma|Z normal / other|180565|10959|165123|2079|1268|1267
+(groups B3, B6 on Blizzard, B8 and U1 had 0 sessions on these keys)

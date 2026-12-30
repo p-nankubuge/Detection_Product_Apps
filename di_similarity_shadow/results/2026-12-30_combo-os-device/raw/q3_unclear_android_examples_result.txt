@@ -1,0 +1,16 @@
+Top rows (1-in-16 sample, n16 = sampled sessions). platform | touch pts | physical screen | renderer | UA start | n16 | keys | High% | verified%
+Linux x86_64 | 1 | 915,412 | SwiftShader (ANGLE Vulkan) | Android 10; GM1911 ... wv | 2010 | 1 | 0.0 | 0.0
+Linux x86_64 | 1 | 892,412 | SwiftShader | Android 14; SM-S921B | 1530 | 1 | 0.0 | 0.0
+Linux x86_64 | 1 | 892,412 | SwiftShader | Android 13; Pixel 7 | 1525 | 1 | 0.0 | 0.0
+Linux x86_64 | 1 | 892,412 | SwiftShader | Android 14; Pixel 8 Pro | 1508 | 1 | 0.0 | 0.0
+Linux x86_64 | 1 | 892,412 | SwiftShader | Android 12; moto g(100) | 1489 | 1 | 0.1 | 0.0
+Linux x86_64 | 1 | 892,412 | SwiftShader | Android 10; GM1911 ... wv | 1446 | 1 | 0.1 | 0.0
+Linux x86_64 | 1 | 839,412 | SwiftShader | Android 14; Pixel 7 | 187 | 5 | 95.7 | 35.8
+Linux x86_64 | 3 | various | SwiftShader | many models, UAs with "; )" and the misspelling "Bulid/" | 5-13 each | 1-4 | 50-100 | 0-36
+Linux x86_64 | 5 | 924,412 / 732,412 | Android Emulator OpenGL ES Translator (SwiftShader) | Android 15/16; sdk_gphone64_x86_64 | 14 + 3 | 1 | 0.0 | 100
+By key (all SwiftShader Android on desktop platform, any screen):
+Uber - SMS - Production - Key 1 (30000F36-...) touch 1: 9,509 sampled (~152k/day), 0% High, 19.8% challenged, 0% verified
+Uber - Account Management - Production - Key 2 (1BE2475D-...): 644, 100% High, 98% challenged, 1.6% verified
+Adobe ARP FF Dev K8 / Prod K8, Adobe Sign-in Dev K5: 60-117 each, 100% High
+DoorDash Website K1: 174 (touch 3), 67% High; 14 (touch 5, Android Studio emulator), 0% High, 100% verified
+Pinterest proxy keys F5675B21 / F7C0768A: 214 / 207 / 127, mixed (proxy keys: fingerprint is not the user's)
