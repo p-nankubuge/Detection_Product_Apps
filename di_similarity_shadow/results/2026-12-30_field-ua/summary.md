@@ -390,10 +390,12 @@ T1 is now a small rule. It catches only real misspellings of browser words (for 
 
    Where DI disagrees, it is the same three groups as before: **customer monitors** (Catchpoint on EG), and the **DoorDash Ubuntu fleet**. Payoneer is not in the list.
 
-**Proposed grade (for the user to decide):**
-- **V8 + FS → Strong**, the top Strong. It is the best-separating UA signal so far, but it doesn't meet the Bad rule from D-25. D-25 says Bad = impossible by logic. A Chromium kiosk or monitor with its own UA and a full-screen window is unusual but possible: Catchpoint monitors are exactly that.
-- **V8 + FS + LOWVAR:** the data supports it as well as anything we've called Bad (lift 4.9–7.1, raised on most keys on both dates). But it is a **weight-of-evidence** combination, not a logical impossibility. Making it Bad would mean adding a second route to Bad ("enough Strong signals together"), which D-25 doesn't have yet. **This is a framework decision for the user.**
-- **FS alone → Medium.** This is a new screen-field signal. It should not be used on mobile, where a full-size screen is normal.
+**Grades (user clarified):** combining signals into Bad is the job of the final combining step, once all the agents' outputs are brought together. There, enough Strong (or even Medium) signals together turn into Bad. This phase only grades each check on its own:
+- **V8 → Strong** (UA field). It is unchanged.
+- **FS → Medium** (screen field, desktop only; on mobile a full-size screen is normal).
+- **LOWVAR** is a variety signal (many sessions, few fingerprints). It belongs with the velocity / variety checks, not the UA field.
+
+The joint numbers above are evidence that these three together separate well (lift 4.6–7.1). They are handed to the final combining step as an input to test, not a grade set here.
 
 ## What was not done
 
@@ -411,4 +413,4 @@ T1 is now a small rule. It catches only real misspellings of browser words (for 
 - **Round 5:** T1 now has too few hits to grade with the proxy, so it rests on logic alone. q4–q6 (round 2) and the round-2 grade table were not re-run, so their T1 rows still show the old rule. The lower-case exception covers only `version`, `android` and `mobile`. Other app words that copy a browser word in lower case (for example `chrome/`) would still count, but none showed up. No truth-data check.
 - **Round 6 (q13–q15):** Payoneer V8 traced on one key, using 12 Nov and 3 Dec. We did not identify the tool that writes the string: the data has no GPU renderer, client hints or extension info. The JA4 is the customer's proxy, so it tells us nothing. The device count is a lower bound because device_params is coarse. The other-keys view is 1/32 sampled and covers only the top three strings. No truth-data check.
 - **Round 7 (q16–q17):** the DoorDash fleet was traced on one key and one day. 12 Nov has no comparison because the key had little traffic then. We did not look at IPs, ASNs or velocity, which would help say who runs it. We did not ask whether it is DoorDash's own testing. The proposed combination (V8 + full-size available screen + few fingerprints for the volume) was not measured on all keys, and the false-positive rate of "available = full screen" on real desktops is unknown. No truth-data check.
-- **Round 8 (q18):** 1/32 sample, desktop only. LOWVAR is measured inside the sample, so its value depends on sampling, and its thresholds (≥ 30 sessions, ≤ 0.25) were not tuned. FS is taken from the signature's screen value only and was not checked against browser type: Firefox privacy mode and macOS full-screen were not separated out. Customer monitors (Catchpoint) were not removed. V8 + FS + LOWVAR was not graded Bad, because that needs a user decision on the framework. No truth-data check.
+- **Round 8 (q18):** 1/32 sample, desktop only. LOWVAR is measured inside the sample, so its value depends on sampling, and its thresholds (≥ 30 sessions, ≤ 0.25) were not tuned. FS is taken from the signature's screen value only and was not checked against browser type: Firefox privacy mode and macOS full-screen were not separated out. Customer monitors (Catchpoint) were not removed. Combinations are left to the final combining step, by design. No truth-data check.

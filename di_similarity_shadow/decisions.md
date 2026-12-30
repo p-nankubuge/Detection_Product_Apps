@@ -29,7 +29,7 @@ Choices made while building the shadow evaluator, with the alternatives consider
   - **90% of V8 is also FS.**
   - **V8 + FS is the strongest Strong measured so far:** lift 4.57 / 4.65 and keys up 11/16 and 13/17.
   - **V8 + FS + LOWVAR:** lift 7.10 / 4.89, keys up 9/12 and 11/14.
-  - **Open for the user:** D-25 only allows Bad by logic. Should a combination of Strong signals with this much evidence be allowed to reach Bad? Until then, V8 + FS stays Strong.
+  - **User clarified (settled):** combining signals into Bad is the job of the final combining step, which brings all the agents' outputs together. There, enough Strong (or even Medium) signals together result in Bad. This field phase only grades each check on its own. So **V8 stays Strong**, **FS (desktop) is Medium**, and LOWVAR is a variety signal. Their joint lift in q18 is evidence for the final combining step, not a grade set here. Bad in this phase stays logic-only (D-25).
 - **Full table:** `results/2026-12-30_field-ua/summary.md`.
 
 ## 30 Dec 2026: Bad by logic; Suspicious graded on all keys
