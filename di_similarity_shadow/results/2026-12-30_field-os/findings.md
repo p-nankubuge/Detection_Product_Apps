@@ -58,8 +58,20 @@ Every field is sorted into three groups (D-21): **Good** (whitelist), **Suspicio
 
 "Suspicious" is used instead of "High risk" so it isn't confused with Arkose's own High-risk band.
 
-## Next
+## Checked against truth data (30 Dec): working classification
 
-1. Measure each rule on truth data (Figma Legit / Nonlegit, Blizzard Nonlegit).
-2. Write down the release list and the obsolete cut-offs per OS.
-3. Then the next field (JA4).
+See `../2026-12-30_field-os-truth/summary.md`. Android "12.0.0" is a real version (AOSP / developer format, Android 12 = 12.0.0; user note), and the "x.0.0" format turned out to be neutral (consistent with Chrome Client Hints); the risk was in generated UAs on one key.
+
+| Bad (impossible, overrides similarity) | Suspicious (penalty) | Neutral |
+|---|---|---|
+| Windows "11" (Blizzard: 25 of 25 verified labelled fraud) | Obsolete Windows (below 10, incl. Server 2003) | Android "10" (frozen), Windows "10", OS X "10.15.7" |
+| No OS at all | Android ≤ 9 (weak signal) | Android "x.0.0" format |
+| Android version that never existed (e.g. 6.5.0; on logic) | No version where the OS always reports one (moved from Bad: no evidence it's impossible) | Unknown version (re-test excluding console / TV OSes) |
+| | | Concentrated on few keys (no evidence yet) |
+| | | Old iOS / iPadOS; no version on Linux / Ubuntu / HarmonyOS |
+
+**Open:** Android 12 on Blizzard (17% fraud rate vs 4.4%, swinging by day) looks like a campaign signature; check its UA strings rather than flagging all Android 12.
+
+## Next field
+
+JA4 (then screen, device_params, UA, WebGL), each first on its own, then in combinations.

@@ -1,0 +1,5 @@
+-- Snowflake. Reverse-route export for Figma K2 sessions created 2026-11-06, used to place the 406 labels that arrived in December
+-- (not in the q1 run). Same rules as q1/q2; exports 6-hex MD5 prefixes of sessions in every code except 00000000|x and 00000000|10.
+-- Body identical to q2_blizzard_export_reverse.sql with: key A207F8A1-ED09-4325-ACE6-C8E26A458FBA, ref window 2026-10-30 .. 2026-11-07,
+-- k7 = d < '2026-11-06', kd = d = '2026-11-06', sessions 2026-11-06 00:00 .. 2026-11-07 00:00, output X rows only.
+-- Result: 0 of the 406 December labels matched a non-neutral session (raw/q3_figma_2026-11-06_december_labels.txt).

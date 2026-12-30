@@ -1,0 +1,23 @@
+# 13 Nov 2026, all keys, 1-in-64 sample: 2,091 sampled x.0.0 sessions (~134k real) on 4 keys.
+# (b) per key: key | name | Android sampled | x.0.0 sampled | x.0.0 % of key's Android | High % x.0.0 | High % other Android | x.0.0 verify attempted | verified | browsers
+56938EF5 | Amazon - IDS - Production - Key 2 | 4906 | 1721 | 35.1 | 69.6 | 15.5 | 114 | 114 | Chrome Webview, Chrome Mobile
+2BF0FE95 | Meta - Login - Production - Key 2 | 10184 | 355 | 3.5 | 0.6 | 1.2 | 0 | 0 | Chrome Mobile
+FDED3FA5 | gtop100.com - Production | 16460 | 8 | 0.0 | 0.0 | 0.4 | 0 | 0 | Chrome Mobile
+F5675B21 | Pinterest - Login - Production - Key 1 | 2667 | 7 | 0.3 | 0.0 | 1.5 | 7 | 7 | Chrome
+# (a) 15 examples (key | os version | browser | sampled sessions | High | verified | UA)
+2BF0FE95 | 13.0.0 | Chrome Mobile 149 | 38 | 0 | 0 | Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Mobile Safari/537.36
+2BF0FE95 | 14.0.0 | Chrome Mobile 149 | 35 | 0 | 0 | (same UA, Chrome/149)
+2BF0FE95 | 12.0.0 | Chrome Mobile 149 | 31 | 0 | 0 | (same UA, Chrome/149)
+2BF0FE95 | 15.0.0 | Chrome Mobile 149 | 29 | 0 | 0 | (same UA, Chrome/149)
+2BF0FE95 | 13.0.0 | Chrome Mobile 151 | 25 | 0 | 0 | Mozilla/5.0 (Linux; Android 10; K) ... Chrome/151.0.0.0 Mobile Safari/537.36
+2BF0FE95 | 14.0.0 | Chrome Mobile 154 | 18 | 0 | 0 | ... Android 10; K ... Chrome/154.0.0.0
+2BF0FE95 | 15.0.0 | Chrome Mobile 151 | 12 | 1 | 0 | ... Android 10; K ... Chrome/151.0.0.0
+2BF0FE95 | 16.0.0 | Chrome Mobile 149 | 10 | 0 | 0 | ... Android 10; K ... Chrome/149.0.0.0
+2BF0FE95 | 15.0.0 | Chrome Mobile 155 | 10 | 0 | 0 | ... Android 10; K ... Chrome/155.0.0.0
+2BF0FE95 | 12.0.0 | Chrome Mobile 150 | 7 | 0 | 0 | ... Android 10; K ... Chrome/150.0.0.0
+56938EF5 | 11.0.0 | Chrome Mobile 110 | 3 | 3 | 0 | Mozilla/5.0 (Linux; Android 11; SM-G610M Build/MMB29K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.5481.65 Mobile Safari/537.36
+56938EF5 | 9.0.0 | Chrome Mobile 109 | 3 | 2 | 0 | Mozilla/5.0 (Linux; Android 9; Moto G (4) Build/NPJS25.93-14-8.1-9) AppleWebKit/535.19 (KHTML, like Gecko) Chrome/109.0.5414.118 Mobile Safari/535.19
+56938EF5 | 13.0.0 | Chrome Mobile 114 | 2 | 0 | 0 | Mozilla/5.0 (Linux; Android 13; CPH2159) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.5735.196 Mobile Safari/537.36
+56938EF5 | 11.0.0 | Chrome Mobile 113 | 2 | 2 | 0 | Mozilla/5.0 (Linux; Android 11; SAMSUNG SM-G930F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/113.0.5672.62 Mobile Safari/537.36
+56938EF5 | 13.0.0 | Chrome Mobile 97 | 2 | 1 | 0 | Mozilla/5.0 (Linux; Android 13; Moto G (4) Build/NPJS25.93-14-15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/97.0.4664.70 Mobile Safari/537.36
+# No truth-data labels: the format is absent on Figma K2 and has 1 session on Blizzard K2 in the windows tested.

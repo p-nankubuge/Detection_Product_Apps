@@ -1,0 +1,260 @@
+
+### Key baselines
+Figma 2026-11-06: sessions 91620, High 6.2%, verified 83762 (91.4%), challenged-not-solved 25.8% | Legit 1178, Nonlegit 633, Nonlegit share 35.0%
+Figma 2026-11-13: sessions 91200, High 6.0%, verified 83378 (91.4%), challenged-not-solved 27.8% | Legit 911, Nonlegit 659, Nonlegit share 42.0%
+Figma pooled: sessions 182820, High 6.1%, verified 167140 (91.4%), challenged-not-solved 26.8% | Legit 2089, Nonlegit 1292, Nonlegit share 38.2%
+Blizzard 2026-11-09a: sessions 28193, High 34.7%, verified 18922 (67.1%), challenged-not-solved 51.6% | Nonlegit 1702, label rate 9.0% of verified
+Blizzard 2026-11-09b: sessions 45315, High 43.9%, verified 26490 (58.5%), challenged-not-solved 36.4% | Nonlegit 2010, label rate 7.6% of verified
+Blizzard 2026-11-10: sessions 72028, High 45.5%, verified 41326 (57.4%), challenged-not-solved 25.2% | Nonlegit 1031, label rate 2.5% of verified
+Blizzard 2026-11-11: sessions 64407, High 34.3%, verified 45250 (70.3%), challenged-not-solved 49.4% | Nonlegit 1105, label rate 2.4% of verified
+Blizzard pooled: sessions 209943, High 40.3%, verified 131988 (62.9%), challenged-not-solved 37.2% | Nonlegit 5848, label rate 4.4% of verified
+
+### B1 no OS
+Figma 2026-11-06: sessions 3, High 0.0%, verified 3, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 102, High 15.7%, verified 8, challenged 96 (not solved 97.9%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 105, High 15.2%, verified 11, challenged 96 (not solved 97.9%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 2, High 100.0%, verified 2, challenged 2 (not solved 0.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 2, High 0.0%, verified 2, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 4, High 0.0%, verified 4, challenged 1 (not solved 0.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 171, High 97.1%, verified 6, challenged 166 (not solved 19.3%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard pooled: sessions 179, High 93.9%, verified 14, challenged 169 (not solved 18.9%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+
+### B2 no version (Win/macOS/iOS/iPadOS/Android)
+Figma 2026-11-06: sessions 14, High 0.0%, verified 14, challenged 1 (not solved 0.0%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 17, High 0.0%, verified 15, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 31, High 0.0%, verified 29, challenged 1 (not solved 0.0%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: 0 sessions
+Blizzard 2026-11-09b: sessions 4, High 25.0%, verified 4, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 1, High 100.0%, verified 1, challenged 0 (not solved -%) | Nonlegit 1, label rate 100.0% of verified (rough, <30)
+Blizzard 2026-11-11: 0 sessions
+Blizzard pooled: sessions 5, High 40.0%, verified 5, challenged 0 (not solved -%) | Nonlegit 1, label rate 20.0% of verified (rough, <30)
+
+### B3 Windows "11"
+Figma 2026-11-06: sessions 3, High 100.0%, verified 1, challenged 3 (not solved 66.7%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: 0 sessions
+Figma pooled: sessions 3, High 100.0%, verified 1, challenged 3 (not solved 66.7%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: 0 sessions
+Blizzard 2026-11-09b: 0 sessions
+Blizzard 2026-11-10: 0 sessions
+Blizzard 2026-11-11: sessions 27, High 14.8%, verified 25, challenged 4 (not solved 50.0%) | Nonlegit 25, label rate 100.0% of verified (rough, <30)
+Blizzard pooled: sessions 27, High 14.8%, verified 25, challenged 4 (not solved 50.0%) | Nonlegit 25, label rate 100.0% of verified (rough, <30)
+
+### B4 Android version never released
+Figma 2026-11-06: 0 sessions
+Figma 2026-11-13: 0 sessions
+Figma pooled: 0 sessions
+Blizzard 2026-11-09a: 0 sessions
+Blizzard 2026-11-09b: 0 sessions
+Blizzard 2026-11-10: 0 sessions
+Blizzard 2026-11-11: 0 sessions
+Blizzard pooled: 0 sessions
+
+### S1 obsolete Windows (XP/Vista/7/8/8.1/Server 2003)
+Figma 2026-11-06: sessions 12, High 66.7%, verified 7, challenged 8 (not solved 62.5%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 21, High 90.5%, verified 12, challenged 19 (not solved 36.8%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 33, High 81.8%, verified 19, challenged 27 (not solved 44.4%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 35, High 8.6%, verified 33, challenged 3 (not solved 66.7%) | Nonlegit 4, label rate 12.1% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 34, High 35.3%, verified 21, challenged 14 (not solved 85.7%) | Nonlegit 1, label rate 4.8% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 42, High 26.2%, verified 26, challenged 20 (not solved 80.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 48, High 16.7%, verified 39, challenged 11 (not solved 45.5%) | Nonlegit 3, label rate 7.7% of verified (rough, <30)
+Blizzard pooled: sessions 159, High 21.4%, verified 119, challenged 48 (not solved 72.9%) | Nonlegit 8, label rate 6.7% of verified (rough, <30)
+
+### S2 Android x.0.0 (major>=9)
+Figma 2026-11-06: 0 sessions
+Figma 2026-11-13: 0 sessions
+Figma pooled: 0 sessions
+Blizzard 2026-11-09a: 0 sessions
+Blizzard 2026-11-09b: 0 sessions
+Blizzard 2026-11-10: sessions 1, High 0.0%, verified 1, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-11: 0 sessions
+Blizzard pooled: sessions 1, High 0.0%, verified 1, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+
+### S3 unknown version (<20 keys in prior 7d)
+Figma 2026-11-06: sessions 24, High 25.0%, verified 20, challenged 8 (not solved 50.0%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 36, High 5.6%, verified 34, challenged 13 (not solved 15.4%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 60, High 13.3%, verified 54, challenged 21 (not solved 28.6%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 161, High 0.6%, verified 161, challenged 1 (not solved 0.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 219, High 0.5%, verified 218, challenged 2 (not solved 0.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 383, High 1.0%, verified 378, challenged 5 (not solved 80.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 402, High 0.2%, verified 400, challenged 4 (not solved 25.0%) | Nonlegit 1, label rate 0.2% of verified (rough, <30)
+Blizzard pooled: sessions 1165, High 0.6%, verified 1157, challenged 12 (not solved 41.7%) | Nonlegit 1, label rate 0.1% of verified (rough, <30)
+
+### S4 concentrated (<=5 keys that day, >=50 sampled)
+Figma 2026-11-06: sessions 1, High 0.0%, verified 1, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 7, High 0.0%, verified 6, challenged 2 (not solved 50.0%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 8, High 0.0%, verified 7, challenged 2 (not solved 50.0%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: 0 sessions
+Blizzard 2026-11-09b: sessions 1, High 0.0%, verified 1, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 1, High 0.0%, verified 1, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 37, High 0.0%, verified 37, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard pooled: sessions 39, High 0.0%, verified 39, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+
+### Android bin <=8 (no other flag considered)
+Figma 2026-11-06: sessions 6, High 0.0%, verified 4, challenged 2 (not solved 100.0%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 2, High 0.0%, verified 2, challenged 1 (not solved 0.0%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 8, High 0.0%, verified 6, challenged 3 (not solved 66.7%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 3, High 0.0%, verified 3, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-09b: 0 sessions
+Blizzard 2026-11-10: sessions 8, High 0.0%, verified 8, challenged 1 (not solved 0.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 2, High 0.0%, verified 2, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard pooled: sessions 13, High 0.0%, verified 13, challenged 1 (not solved 0.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+
+### Android bin 9 (no other flag considered)
+Figma 2026-11-06: sessions 4, High 0.0%, verified 4, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 1, High 0.0%, verified 1, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 5, High 0.0%, verified 5, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 6, High 50.0%, verified 3, challenged 3 (not solved 33.3%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 2, High 0.0%, verified 2, challenged 0 (not solved -%) | Nonlegit 1, label rate 50.0% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 25, High 12.0%, verified 22, challenged 3 (not solved 100.0%) | Nonlegit 2, label rate 9.1% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 5, High 60.0%, verified 3, challenged 3 (not solved 66.7%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard pooled: sessions 38, High 23.7%, verified 30, challenged 9 (not solved 66.7%) | Nonlegit 3, label rate 10.0% of verified (rough, <30)
+
+### Android bin 10 (no other flag considered)
+Figma 2026-11-06: sessions 7674, High 4.7%, verified 6916, challenged 2012 (not solved 34.4%) | Legit 4, Nonlegit 14, Nonlegit share of labelled 77.8% (rough, <30) | FP cost: 0.2% of all Legit labels (4/2089)
+Figma 2026-11-13: sessions 8079, High 3.5%, verified 7316, challenged 1844 (not solved 36.8%) | Legit 4, Nonlegit 11, Nonlegit share of labelled 73.3% (rough, <30) | FP cost: 0.2% of all Legit labels (4/2089)
+Figma pooled: sessions 15753, High 4.1%, verified 14232, challenged 3856 (not solved 35.6%) | Legit 8, Nonlegit 25, Nonlegit share of labelled 75.8% | FP cost: 0.4% of all Legit labels (8/2089)
+Blizzard 2026-11-09a: sessions 5075, High 34.2%, verified 3467, challenged 1938 (not solved 34.5%) | Nonlegit 89, label rate 2.6% of verified
+Blizzard 2026-11-09b: sessions 6706, High 29.0%, verified 5029, challenged 2296 (not solved 29.3%) | Nonlegit 0 (+unknown share of neutral labels), label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 12046, High 37.0%, verified 8449, challenged 5594 (not solved 28.0%) | Nonlegit 0 (+unknown share of neutral labels), label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 13437, High 36.2%, verified 9768, challenged 5589 (not solved 31.4%) | Nonlegit 0 (+unknown share of neutral labels), label rate 0.0% of verified (rough, <30)
+Blizzard pooled: sessions 37264, High 34.9%, verified 26713, challenged 15417 (not solved 30.3%) | Nonlegit 89 (+unknown share of neutral labels), label rate 0.3% of verified
+
+### Android bin 11 (no other flag considered)
+Figma 2026-11-06: sessions 16, High 6.2%, verified 13, challenged 8 (not solved 37.5%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 22, High 22.7%, verified 15, challenged 9 (not solved 55.6%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 38, High 15.8%, verified 28, challenged 17 (not solved 47.1%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 7, High 0.0%, verified 7, challenged 1 (not solved 0.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 25, High 16.0%, verified 23, challenged 5 (not solved 40.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 17, High 17.6%, verified 17, challenged 5 (not solved 0.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 16, High 25.0%, verified 12, challenged 5 (not solved 80.0%) | Nonlegit 1, label rate 8.3% of verified (rough, <30)
+Blizzard pooled: sessions 65, High 16.9%, verified 59, challenged 16 (not solved 37.5%) | Nonlegit 1, label rate 1.7% of verified (rough, <30)
+
+### Android bin 12 (no other flag considered)
+Figma 2026-11-06: sessions 59, High 5.1%, verified 46, challenged 28 (not solved 39.3%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 49, High 2.0%, verified 40, challenged 20 (not solved 45.0%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 108, High 3.7%, verified 86, challenged 48 (not solved 41.7%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 167, High 61.7%, verified 64, challenged 117 (not solved 83.8%) | Nonlegit 15, label rate 23.4% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 38, High 36.8%, verified 24, challenged 19 (not solved 52.6%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 183, High 42.1%, verified 106, challenged 100 (not solved 35.0%) | Nonlegit 29, label rate 27.4% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 149, High 45.6%, verified 88, challenged 80 (not solved 41.2%) | Nonlegit 4, label rate 4.5% of verified (rough, <30)
+Blizzard pooled: sessions 537, High 48.8%, verified 282, challenged 316 (not solved 55.7%) | Nonlegit 48, label rate 17.0% of verified
+
+### Android bin 13 (no other flag considered)
+Figma 2026-11-06: sessions 42, High 7.1%, verified 37, challenged 13 (not solved 38.5%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 56, High 12.5%, verified 44, challenged 24 (not solved 25.0%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 98, High 10.2%, verified 81, challenged 37 (not solved 29.7%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 39, High 17.9%, verified 34, challenged 9 (not solved 55.6%) | Nonlegit 1, label rate 2.9% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 24, High 37.5%, verified 23, challenged 9 (not solved 11.1%) | Nonlegit 2, label rate 8.7% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 73, High 26.0%, verified 65, challenged 23 (not solved 30.4%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 71, High 18.3%, verified 64, challenged 20 (not solved 30.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard pooled: sessions 207, High 23.2%, verified 186, challenged 61 (not solved 31.1%) | Nonlegit 3, label rate 1.6% of verified (rough, <30)
+
+### Android bin 14+ (no other flag considered)
+Figma 2026-11-06: sessions 496, High 9.1%, verified 413, challenged 195 (not solved 36.9%) | Legit 0, Nonlegit 1, Nonlegit share of labelled 100.0% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 519, High 8.5%, verified 424, challenged 199 (not solved 41.7%) | Legit 1, Nonlegit 3, Nonlegit share of labelled 75.0% (rough, <30) | FP cost: 0.0% of all Legit labels (1/2089)
+Figma pooled: sessions 1015, High 8.8%, verified 837, challenged 394 (not solved 39.3%) | Legit 1, Nonlegit 4, Nonlegit share of labelled 80.0% (rough, <30) | FP cost: 0.0% of all Legit labels (1/2089)
+Blizzard 2026-11-09a: sessions 421, High 28.0%, verified 343, challenged 131 (not solved 51.1%) | Nonlegit 10, label rate 2.9% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 481, High 17.5%, verified 436, challenged 120 (not solved 29.2%) | Nonlegit 5, label rate 1.1% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 995, High 30.5%, verified 837, challenged 405 (not solved 34.6%) | Nonlegit 2, label rate 0.2% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 996, High 29.0%, verified 826, challenged 374 (not solved 40.1%) | Nonlegit 3, label rate 0.4% of verified (rough, <30)
+Blizzard pooled: sessions 2893, High 27.4%, verified 2442, challenged 1030 (not solved 38.1%) | Nonlegit 20, label rate 0.8% of verified (rough, <30)
+
+### Android bin na (no other flag considered)
+Figma 2026-11-06: sessions 1, High 0.0%, verified 1, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 2, High 0.0%, verified 2, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 3, High 0.0%, verified 3, challenged 0 (not solved -%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: 0 sessions
+Blizzard 2026-11-09b: sessions 3, High 0.0%, verified 3, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-10: 0 sessions
+Blizzard 2026-11-11: 0 sessions
+Blizzard pooled: sessions 3, High 0.0%, verified 3, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+
+### FINAL Bad (B1-B4)
+Figma 2026-11-06: sessions 20, High 15.0%, verified 18, challenged 4 (not solved 50.0%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 119, High 13.4%, verified 23, challenged 96 (not solved 97.9%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 139, High 13.7%, verified 41, challenged 100 (not solved 96.0%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 2, High 100.0%, verified 2, challenged 2 (not solved 0.0%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 6, High 16.7%, verified 6, challenged 0 (not solved -%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 5, High 20.0%, verified 5, challenged 1 (not solved 0.0%) | Nonlegit 1, label rate 20.0% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 198, High 85.9%, verified 31, challenged 170 (not solved 20.0%) | Nonlegit 25, label rate 80.6% of verified (rough, <30)
+Blizzard pooled: sessions 211, High 82.5%, verified 44, challenged 173 (not solved 19.7%) | Nonlegit 26, label rate 59.1% of verified (rough, <30)
+
+### FINAL Suspicious, Android obsolete cut-off <= 8
+Figma 2026-11-06: sessions 42, High 33.3%, verified 31, challenged 18 (not solved 61.1%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 59, High 35.6%, verified 48, challenged 33 (not solved 27.3%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 101, High 34.7%, verified 79, challenged 51 (not solved 39.2%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 199, High 2.0%, verified 197, challenged 4 (not solved 50.0%) | Nonlegit 4, label rate 2.0% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 252, High 4.8%, verified 239, challenged 15 (not solved 80.0%) | Nonlegit 1, label rate 0.4% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 433, High 3.5%, verified 412, challenged 26 (not solved 76.9%) | Nonlegit 0, label rate 0.0% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 452, High 2.0%, verified 441, challenged 15 (not solved 40.0%) | Nonlegit 4, label rate 0.9% of verified (rough, <30)
+Blizzard pooled: sessions 1336, High 3.0%, verified 1289, challenged 60 (not solved 66.7%) | Nonlegit 9, label rate 0.7% of verified (rough, <30)
+
+### FINAL Good/neutral, Android cut-off <= 8
+Figma 2026-11-06: sessions 91558, High 6.2%, verified 83713, challenged 26056 (not solved 25.8%) | Legit 1178, Nonlegit 633, Nonlegit share of labelled 35.0% | FP cost: 56.4% of all Legit labels (1178/2089)
+Figma 2026-11-13: sessions 91022, High 5.9%, verified 83307, challenged 24216 (not solved 27.6%) | Legit 911, Nonlegit 659, Nonlegit share of labelled 42.0% | FP cost: 43.6% of all Legit labels (911/2089)
+Figma pooled: sessions 182580, High 6.1%, verified 167020, challenged 50272 (not solved 26.6%) | Legit 2089, Nonlegit 1292, Nonlegit share of labelled 38.2% | FP cost: 100.0% of all Legit labels (2089/2089)
+Blizzard 2026-11-09a: sessions 27992, High 34.9%, verified 18723, challenged 12003 (not solved 51.6%) | Nonlegit 1698, label rate 9.1% of verified
+Blizzard 2026-11-09b: sessions 45057, High 44.1%, verified 26245, challenged 22146 (not solved 36.4%) | Nonlegit 2009, label rate 7.7% of verified
+Blizzard 2026-11-10: sessions 71590, High 45.8%, verified 40909, challenged 39495 (not solved 25.2%) | Nonlegit 1030, label rate 2.5% of verified
+Blizzard 2026-11-11: sessions 63757, High 34.3%, verified 44778, challenged 26103 (not solved 49.6%) | Nonlegit 1076, label rate 2.4% of verified
+Blizzard pooled: sessions 208396, High 40.4%, verified 130655, challenged 99747 (not solved 37.2%) | Nonlegit 5813, label rate 4.4% of verified
+
+### FINAL Suspicious, Android obsolete cut-off <= 9
+Figma 2026-11-06: sessions 46, High 30.4%, verified 35, challenged 18 (not solved 61.1%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 60, High 35.0%, verified 49, challenged 33 (not solved 27.3%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 106, High 33.0%, verified 84, challenged 51 (not solved 39.2%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 205, High 3.4%, verified 200, challenged 7 (not solved 42.9%) | Nonlegit 4, label rate 2.0% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 254, High 4.7%, verified 241, challenged 15 (not solved 80.0%) | Nonlegit 2, label rate 0.8% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 458, High 3.9%, verified 434, challenged 29 (not solved 79.3%) | Nonlegit 2, label rate 0.5% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 457, High 2.6%, verified 444, challenged 18 (not solved 44.4%) | Nonlegit 4, label rate 0.9% of verified (rough, <30)
+Blizzard pooled: sessions 1374, High 3.6%, verified 1319, challenged 69 (not solved 66.7%) | Nonlegit 12, label rate 0.9% of verified (rough, <30)
+
+### FINAL Good/neutral, Android cut-off <= 9
+Figma 2026-11-06: sessions 91554, High 6.2%, verified 83709, challenged 26056 (not solved 25.8%) | Legit 1178, Nonlegit 633, Nonlegit share of labelled 35.0% | FP cost: 56.4% of all Legit labels (1178/2089)
+Figma 2026-11-13: sessions 91021, High 5.9%, verified 83306, challenged 24216 (not solved 27.6%) | Legit 911, Nonlegit 659, Nonlegit share of labelled 42.0% | FP cost: 43.6% of all Legit labels (911/2089)
+Figma pooled: sessions 182575, High 6.1%, verified 167015, challenged 50272 (not solved 26.6%) | Legit 2089, Nonlegit 1292, Nonlegit share of labelled 38.2% | FP cost: 100.0% of all Legit labels (2089/2089)
+Blizzard 2026-11-09a: sessions 27986, High 34.9%, verified 18720, challenged 12000 (not solved 51.6%) | Nonlegit 1698, label rate 9.1% of verified
+Blizzard 2026-11-09b: sessions 45055, High 44.1%, verified 26243, challenged 22146 (not solved 36.4%) | Nonlegit 2008, label rate 7.7% of verified
+Blizzard 2026-11-10: sessions 71565, High 45.8%, verified 40887, challenged 39492 (not solved 25.1%) | Nonlegit 1028, label rate 2.5% of verified
+Blizzard 2026-11-11: sessions 63752, High 34.3%, verified 44775, challenged 26100 (not solved 49.6%) | Nonlegit 1076, label rate 2.4% of verified
+Blizzard pooled: sessions 208358, High 40.5%, verified 130625, challenged 99738 (not solved 37.2%) | Nonlegit 5810, label rate 4.4% of verified
+
+### FINAL Suspicious, Android obsolete cut-off <= 11
+Figma 2026-11-06: sessions 62, High 24.2%, verified 48, challenged 26 (not solved 53.8%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 82, High 31.7%, verified 64, challenged 42 (not solved 33.3%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 144, High 28.5%, verified 112, challenged 68 (not solved 41.2%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 212, High 3.3%, verified 207, challenged 8 (not solved 37.5%) | Nonlegit 4, label rate 1.9% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 279, High 5.7%, verified 264, challenged 20 (not solved 70.0%) | Nonlegit 2, label rate 0.8% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 475, High 4.4%, verified 451, challenged 34 (not solved 67.6%) | Nonlegit 2, label rate 0.4% of verified (rough, <30)
+Blizzard 2026-11-11: sessions 473, High 3.4%, verified 456, challenged 23 (not solved 52.2%) | Nonlegit 5, label rate 1.1% of verified (rough, <30)
+Blizzard pooled: sessions 1439, High 4.2%, verified 1378, challenged 85 (not solved 61.2%) | Nonlegit 13, label rate 0.9% of verified (rough, <30)
+
+### FINAL Good/neutral, Android cut-off <= 11
+Figma 2026-11-06: sessions 91538, High 6.2%, verified 83696, challenged 26048 (not solved 25.8%) | Legit 1178, Nonlegit 633, Nonlegit share of labelled 35.0% | FP cost: 56.4% of all Legit labels (1178/2089)
+Figma 2026-11-13: sessions 90999, High 5.9%, verified 83291, challenged 24207 (not solved 27.5%) | Legit 911, Nonlegit 659, Nonlegit share of labelled 42.0% | FP cost: 43.6% of all Legit labels (911/2089)
+Figma pooled: sessions 182537, High 6.1%, verified 166987, challenged 50255 (not solved 26.6%) | Legit 2089, Nonlegit 1292, Nonlegit share of labelled 38.2% | FP cost: 100.0% of all Legit labels (2089/2089)
+Blizzard 2026-11-09a: sessions 27979, High 34.9%, verified 18713, challenged 11999 (not solved 51.6%) | Nonlegit 1698, label rate 9.1% of verified
+Blizzard 2026-11-09b: sessions 45030, High 44.1%, verified 26220, challenged 22141 (not solved 36.4%) | Nonlegit 2008, label rate 7.7% of verified
+Blizzard 2026-11-10: sessions 71548, High 45.8%, verified 40870, challenged 39487 (not solved 25.2%) | Nonlegit 1028, label rate 2.5% of verified
+Blizzard 2026-11-11: sessions 63736, High 34.3%, verified 44763, challenged 26095 (not solved 49.6%) | Nonlegit 1075, label rate 2.4% of verified
+Blizzard pooled: sessions 208293, High 40.5%, verified 130566, challenged 99722 (not solved 37.2%) | Nonlegit 5809, label rate 4.4% of verified
+
+### FINAL Suspicious, Android obsolete cut-off <= 12
+Figma 2026-11-06: sessions 121, High 14.9%, verified 94, challenged 54 (not solved 46.3%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma 2026-11-13: sessions 131, High 20.6%, verified 104, challenged 62 (not solved 37.1%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Figma pooled: sessions 252, High 17.9%, verified 198, challenged 116 (not solved 41.4%) | Legit 0, Nonlegit 0, Nonlegit share of labelled -% (rough, <30) | FP cost: 0.0% of all Legit labels (0/2089)
+Blizzard 2026-11-09a: sessions 379, High 29.0%, verified 271, challenged 125 (not solved 80.8%) | Nonlegit 19, label rate 7.0% of verified (rough, <30)
+Blizzard 2026-11-09b: sessions 317, High 9.5%, verified 288, challenged 39 (not solved 61.5%) | Nonlegit 2, label rate 0.7% of verified (rough, <30)
+Blizzard 2026-11-10: sessions 658, High 14.9%, verified 557, challenged 134 (not solved 43.3%) | Nonlegit 31, label rate 5.6% of verified
+Blizzard 2026-11-11: sessions 622, High 13.5%, verified 544, challenged 103 (not solved 43.7%) | Nonlegit 9, label rate 1.7% of verified (rough, <30)
+Blizzard pooled: sessions 1976, High 16.3%, verified 1660, challenged 401 (not solved 56.9%) | Nonlegit 61, label rate 3.7% of verified
+
+### FINAL Good/neutral, Android cut-off <= 12
+Figma 2026-11-06: sessions 91479, High 6.2%, verified 83650, challenged 26020 (not solved 25.8%) | Legit 1178, Nonlegit 633, Nonlegit share of labelled 35.0% | FP cost: 56.4% of all Legit labels (1178/2089)
+Figma 2026-11-13: sessions 90950, High 5.9%, verified 83251, challenged 24187 (not solved 27.5%) | Legit 911, Nonlegit 659, Nonlegit share of labelled 42.0% | FP cost: 43.6% of all Legit labels (911/2089)
+Figma pooled: sessions 182429, High 6.1%, verified 166901, challenged 50207 (not solved 26.6%) | Legit 2089, Nonlegit 1292, Nonlegit share of labelled 38.2% | FP cost: 100.0% of all Legit labels (2089/2089)
+Blizzard 2026-11-09a: sessions 27812, High 34.8%, verified 18649, challenged 11882 (not solved 51.3%) | Nonlegit 1683, label rate 9.0% of verified
+Blizzard 2026-11-09b: sessions 44992, High 44.1%, verified 26196, challenged 22122 (not solved 36.3%) | Nonlegit 2008, label rate 7.7% of verified
+Blizzard 2026-11-10: sessions 71365, High 45.8%, verified 40764, challenged 39387 (not solved 25.1%) | Nonlegit 999, label rate 2.5% of verified
+Blizzard 2026-11-11: sessions 63587, High 34.3%, verified 44675, challenged 26015 (not solved 49.6%) | Nonlegit 1071, label rate 2.4% of verified
+Blizzard pooled: sessions 207756, High 40.4%, verified 130284, challenged 99406 (not solved 37.2%) | Nonlegit 5761, label rate 4.4% of verified

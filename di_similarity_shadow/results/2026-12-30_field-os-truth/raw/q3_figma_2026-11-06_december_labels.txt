@@ -1,0 +1,2 @@
+# Figma 6 Nov labels ingested in December (22 Nonlegit, 384 Legit), matched to non-neutral sessions (all codes except 00000000|x and 00000000|10)
+labels=406|matched_to_nonneutral=0
