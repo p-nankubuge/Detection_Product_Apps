@@ -1,0 +1,75 @@
+WHAT	VAL	N	KEYS	HI
+fonthash shape	5 upper hex	1132092	322	10.4
+parts	13	1132092	322	10.4
+platform	[Win32]	404862	225	14.9
+platform	[iPhone]	289808	223	2.4
+platform	[Linux aarch64]	151008	172	4.1
+platform	[MacIntel]	108093	224	5.4
+platform	[Linux armv81]	99497	180	4.8
+platform	[Linux x86_64]	44338	194	47.5
+platform	[Linux armv8l]	17891	116	28.0
+platform	[--]	6336	47	86.0
+platform	[iPad]	5981	120	3.8
+platform	[Linux armv7l]	2301	79	5.8
+platform	[Windows]	845	5	100.0
+platform	[Linux i686]	535	24	63.0
+platform	[unknown]	178	7	50.6
+platform	[GNU/Linux i686]	148	1	46.6
+platform	[Win64]	88	8	71.6
+platform	[PlayStation 5]	69	11	0.0
+platform	[PlayStation 4]	65	7	7.7
+platform	[Android]	11	5	100.0
+platform	[Linux localhost 4.14.141+ #1 SMP PREEMPT Sun Apr 25 17:41:46 CST aarch64]	3	2	0.0
+platform	[iPod touch]	3	3	0.0
+platform	[Linux localhost 4.19.81-perf+ #1 SMP PREEMPT Sat Jan 23 00:59:51 aarch64]	3	1	0.0
+platform	[Linux localhost 4.14.117-perf-g50f8803 #1 SMP PREEMPT Sat Oct 17 aarch64]	2	2	0.0
+platform	[Linux localhost 4.14.117-perf+ #1 SMP PREEMPT Mon Nov 9 19:20:38 aarch64]	1	1	0.0
+platform	[Linux 2019]	1	1	0.0
+platform	[Linux 2020]	1	1	0.0
+platform	[Linux 2024]	1	1	0.0
+platform	[Linux localhost 4.14.116 #1 SMP PREEMPT Sat Jul 24 10:13:53 CST  aarch64]	1	1	0.0
+platform	[Linux localhost 4.4.205-perf+ #1 SMP PREEMPT Mon Feb 27 23:43:32 aarch64]	1	1	0.0
+platform	[Linux localhost 4.9.186-perf-gd3d6708 #1 SMP PREEMPT Wed Nov 4 0 aarch64]	1	1	0.0
+platform	[Linux localhost 4.14.141+ #1 SMP PREEMPT Sat Apr 3 18:07:10 CST  aarch64]	1	1	0.0
+platform	[Linux]	1	1	0.0
+platform	[Linux localhost 4.9.186-perf+ #1 SMP PREEMPT Sun Apr 27 19:12:02 aarch64]	1	1	100.0
+platform	[0l2e2h7cgq8d]	1	1	100.0
+platform	[hasqx2abuao]	1	1	100.0
+platform	[9g0686gkrji]	1	1	100.0
+platform	[kkms5jabpgr]	1	1	100.0
+platform	[Linux amd64]	1	1	0.0
+platform	[Linux 2023]	1	1	0.0
+platform	[Linux localhost 4.14.117-perf+ #1 SMP PREEMPT Sat Nov 30 01:22:3 aarch64]	1	1	0.0
+platform	[Linux localhost 4.14.141+ #1 SMP PREEMPT Mon Jun 9 17:20:13 CST  aarch64]	1	1	0.0
+platform	[xpah1znonp]	1	1	100.0
+platform	[Linux armv8l4]	1	1	0.0
+platform	[Linux localhost 4.19.95-perf+ #1 SMP PREEMPT Fri Jul 19 10:35:10 aarch64]	1	1	0.0
+platform	[Linux localhost 4.14.117-perf-g4732215 #1 SMP PREEMPT Sun Nov 21 aarch64]	1	1	0.0
+platform	[GNU]	1	1	100.0
+platform	[tnr29dqs4m9]	1	1	100.0
+platform	[fsw47dmfd1]	1	1	100.0
+platform	[Linux localhost 4.9.163-perf+ #2 SMP PREEMPT Fri Aug 9 20:00:12  aarch64]	1	1	0.0
+platform	[63zjfevfnp]	1	1	100.0
+touch pts|flag11|flag12	5|1|1	561033	241	3.5
+touch pts|flag11|flag12	0|0|0	474470	268	16.6
+touch pts|flag11|flag12	10|0|0	55874	176	6.8
+touch pts|flag11|flag12	2|1|1	13292	113	7.1
+touch pts|flag11|flag12	1|1|1	7255	49	58.8
+touch pts|flag11|flag12	--|--|--	6336	47	86.0
+touch pts|flag11|flag12	2|0|0	3987	75	46.8
+touch pts|flag11|flag12	5|0|0	3265	102	13.2
+touch pts|flag11|flag12	1|0|0	1863	84	22.2
+touch pts|flag11|flag12	0|1|0	932	15	94.5
+touch pts|flag11|flag12	0|1|1	911	39	26.8
+touch pts|flag11|flag12	256|0|0	694	57	9.7
+touch pts|flag11|flag12	10|1|1	436	23	3.9
+touch pts|flag11|flag12	20|0|0	436	54	20.4
+touch pts|flag11|flag12	--|0|0	362	1	100.0
+touch pts|flag11|flag12	40|0|0	216	40	2.8
+touch pts|flag11|flag12	255|0|0	191	36	3.7
+touch pts|flag11|flag12	3|1|1	172	6	89.0
+touch pts|flag11|flag12	11|0|0	77	18	11.7
+touch pts|flag11|flag12	15|0|0	62	24	8.1
+touch pts|flag11|flag12	9|0|0	36	8	58.3
+touch pts|flag11|flag12	80|0|0	33	14	0.0
+touch pts|flag11|flag12	6|0|0	22	12	18.2

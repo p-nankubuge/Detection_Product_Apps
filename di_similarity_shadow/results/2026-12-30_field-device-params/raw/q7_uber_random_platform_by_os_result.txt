@@ -1,0 +1,10 @@
+OS	LAB	PLAT_EXAMPLE	UA_EXAMPLE	SCREEN_EXAMPLE	N	HIGH	VER
+Windows	other	62yi01ncc62	wxleql5hhg	2560,1392::2560,1440	35	35	9
+Windows	legit	3l8rskzawml	kn2th056mmb	1920,1032::1920,1080	15	15	15
+Android	other	ddixax9bac	lgpzz55mz3	0,0::0,975	9	3	4
+GNU/Linux	other	i4x0ol9wsf	3ojb4oyw8un	1920,1080::1920,1080	7	1	2
+OS X	other	h6v9ikmoe4d	h1jf5ubq5jh	1512,982::1512,982	7	7	2
+OS X	legit	z6gd4oki2h	9ryryp1xn4j	2560,1364::2560,1440	5	5	5
+GNU/Linux	legit	3xm0msnnpd1	mik8pepb5p	1679,1009::1679,1009	3	0	3
+Ubuntu	other	c8cw4r4ntsu	9uhtycbilgu	0,0::0,1080	2	1	1
+Android	legit	yhs3iykgpys	ks7do643g1r	785,372::785,372	1	0	1

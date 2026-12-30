@@ -40,7 +40,7 @@ Written by the main session.
 | Rule | Sessions | High % | Genuine labels | Fraud labels (expected) | Lift | Proposed |
 |---|---:|---:|---:|---:|---:|---|
 | Malformed value (format / typo) | 0 | – | – | – | – | **Bad** on logic (never seen) |
-| **iOS + standard PC monitor size** | 26,650 | 99.7 | 2 (2.9 expected) | **222 (16.6)** | **13.4** | **Bad**, or strong Suspicious (see "Your call") |
+| **iOS + standard PC monitor size** | 26,650 | 99.7 | 2 (2.9 expected) | **222 (16.6)** | **13.4** | **Strong Suspicious** (user, 30 Dec) |
 | iOS + other large size | 3,724 | 74.8 | 4 (0.4 expected) | 24 (1.7) | 14 | Suspicious (both fraud and genuine are above chance) |
 | iOS + iPad size | 1,079 | 7.9 | 0 | 5 (38.1) | 0.13 | **Good** (iPads and iOS apps on Macs) |
 | iOS phone size not on Apple's list | 1,030 | 44.9 | 19 | 1 (0.3) | – | Neutral (mostly genuine on Uber) |
@@ -55,7 +55,11 @@ Written by the main session.
 
 - Mobile screens are stored long side first, so "landscape phone" is just the format, not a signal. That rule was dropped.
 
-## Your call
+## Decided (user, 30 Dec)
+
+- **iOS + PC monitor size is a strong Suspicious penalty, not Bad,** because it hits 2 Uber genuine labels (D-21 rule).
+
+## Background to that decision
 
 - **iOS + PC monitor size** is 13× fraud.
 - But it hits 2 Uber genuine labels, which is no fewer than chance would give.

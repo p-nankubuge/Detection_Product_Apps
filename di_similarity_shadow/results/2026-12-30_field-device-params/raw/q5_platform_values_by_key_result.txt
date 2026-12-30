@@ -1,0 +1,41 @@
+KEY8	PLAT	OS	N	HIGH_PCT	V	LEGIT	NLV
+30000F36	<random string>	OS X	84	79.8	42	24	0
+30000F36	Linux localhost ...	Android	2885	0.0	2174	1	0
+30000F36	Android	Android	320	99.1	1	1	0
+E3EFEFBF	Win64	Windows	4	50.0	4	1	0
+30000F36	Linux	Android	3	100.0	1	1	0
+A2A14B1D	unknown	Nintendo	1020	62.0	226	0	4
+30000F36	Windows	Windows	879	100.0	1	0	0
+E8A75615	unknown	Nintendo	644	0.0	642	0	0
+A2A14B1D	Win64	Windows	355	96.9	192	0	1
+30000F36	Linux 2020	Android	337	0.0	260	0	0
+30000F36	Win64	Windows	162	0.0	149	0	0
+A2A14B1D	Android	Android	149	99.3	7	0	5
+30000F36	Linux 2022	Android	133	0.0	94	0	0
+30000F36	Linux 2021	Android	128	0.0	102	0	0
+476068BF	unknown	None	118	1.7	113	0	0
+476068BF	Linux armv8l4	Android	111	0.0	111	0	0
+06A0678C	Linux sparc64	NetBSD	99	16.2	85	0	54
+476068BF	Windows	Windows	97	100.0	0	0	0
+06A0678C	Linux amd64	Debian	87	66.7	27	0	1
+30000F36	Linux 2024	Android	78	0.0	50	0	0
+A2A14B1D	Linux amd64	GNU/Linux	67	88.1	6	0	4
+30000F36	Linux 2023	Android	64	0.0	55	0	0
+476068BF	Linux localhost ...	Android	54	0.0	54	0	0
+06A0678C	GNU	None	46	21.7	40	0	14
+E8A75615	Windows	Windows	42	100.0	0	0	0
+06A0678C	Linux ia32	GNU/Linux	40	85.0	9	0	0
+A2A14B1D	<random string>	Windows	37	94.6	2	0	2
+30000F36	unknown	KaiOS	35	0.0	27	0	0
+A2A14B1D	Linux armv8l4	Android	33	0.0	32	0	0
+06A0678C	Linux sparc	Solaris	25	48.0	11	0	1
+E8A75615	Win64	Windows	25	100.0	19	0	8
+A2A14B1D	Windows	Windows	23	100.0	0	0	0
+513F48D7	general Mobile Device	iOS	21	71.4	21	0	0
+3515A340	unknown	KaiOS	6	0.0	6	0	2
+CC3F2AEA	Linux localhost ...	Android	3	0.0	3	0	3
+36D668DB	unknown	KaiOS	3	0.0	3	0	1
+06A0678C	Win64	Windows	2	50.0	2	0	2
+F5BFC1A8	unknown	KaiOS	1	0.0	1	0	1
+85AD0329	Linux amd64	Firefox OS	1	0.0	1	0	1
+85AD0329	Android	Android	1	100.0	1	0	1
