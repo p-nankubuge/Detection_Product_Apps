@@ -1,0 +1,36 @@
+Format: combo window n sampled, keys, x lift, up keys-up/keys>=30, H % High, ver % verified. K = top keys for V8+FS (3 Dec), L = top keys for FS without V8 (3 Dec).
+
+ALLDESK 1Nov n1155053 keys310 x1.00 up0/184 H17% ver57%
+ALLDESK 2Dec n1308266 keys319 x1.00 up0/187 H15% ver62%
+FS 1Nov n218148 keys262 x1.91 up72/141 H46% ver50%
+FS 2Dec n269544 keys279 x1.70 up65/139 H43% ver56%
+FS_notV8 1Nov n214395 keys261 x1.88 up70/140 H45% ver50%
+FS_notV8 2Dec n263530 keys279 x1.66 up63/139 H42% ver55%
+V8+FS+LOWVAR 1Nov n2971 keys13 x7.10 up9/12 H66% ver47%
+V8+FS+LOWVAR 2Dec n5460 keys14 x4.89 up11/14 H68% ver84%
+V8+FS 1Nov n3753 keys42 x4.57 up11/16 H67% ver46%
+V8+FS 2Dec n6014 keys44 x4.65 up13/17 H68% ver81%
+V8+FS_notLOWVAR 1Nov n782 keys36 x2.08 up4/6 H74% ver39%
+V8+FS_notLOWVAR 2Dec n554 keys37 x3.13 up3/4 H69% ver49%
+V8+LOWVAR_notFS 1Nov n53 keys2 x0.00 up0/1 H0% ver0%
+V8+LOWVAR_notFS 2Dec n34 keys1 x0.05 up0/1 H3% ver0%
+V8_notFS 1Nov n843 keys37 x1.77 up4/5 H36% ver49%
+V8_notFS 2Dec n633 keys43 x1.62 up3/5 H46% ver40%
+K V8+FS Dec key Adobe Sign-in Dev K5 (FEC00DE9) n88 H100% keyH97% ver98%
+K V8+FS Dec key Amazon IDS Prod K2 (56938EF5) n96 H89% keyH55% ver13%
+K V8+FS Dec key EG Prod Taap LowTraffic K3 (447C2794) n139 H0% keyH4% ver100%
+K V8+FS Dec key Adobe Sign-in Prod K5 (430FF2C3) n225 H100% keyH48% ver100%
+K V8+FS Dec key DoorDash Website Prod K1 (DE24F792) n234 H97% keyH11% ver2%
+K V8+FS Dec key BofA Beacon Workforce ATM K4 (E8A64FAC) n362 H100% keyH45% ver0%
+K V8+FS Dec key BofA Beacon CashPro ATM K5 (B993C75A) n404 H100% keyH5% ver86%
+K V8+FS Dec key EG Prod EPC UPL K13 (A3FCC6D6) n915 H17% keyH2% ver100%
+K V8+FS Dec key BofA Beacon AuthHub ATM K3 (519C70B3) n1230 H99% keyH2% ver94%
+K V8+FS Dec key DoorDash ATM PoV Prod K4 (9FB8A1A8) n1804 H61% keyH19% ver91%
+L FS_notV8 Dec key BofA Beacon AuthHub ATM K3 (519C70B3) n8351 H0% keyH2% ver72%
+L FS_notV8 Dec key Amazon IDS Prod K2 (56938EF5) n8465 H77% keyH55% ver21%
+L FS_notV8 Dec key Wells Fargo Login Web K1 (9B8ED233) n11809 H16% keyH4% ver68%
+L FS_notV8 Dec key Adobe ARP FF Prod K8 (BBCC314C) n13409 H19% keyH12% ver12%
+L FS_notV8 Dec key DoorDash Website Prod K1 (DE24F792) n15029 H43% keyH11% ver70%
+L FS_notV8 Dec key DoorDash ATM PoV Prod K4 (9FB8A1A8) n23416 H55% keyH19% ver90%
+L FS_notV8 Dec key Adobe Sign-in Prod K5 (430FF2C3) n38592 H94% keyH48% ver91%
+L FS_notV8 Dec key Uber SMS Prod K1 (30000F36) n62212 H19% keyH19% ver22%
