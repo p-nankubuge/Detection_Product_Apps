@@ -1,0 +1,30 @@
+q8 result, run 30 Dec 2026. 3 Dec 2026 only, 1/32 sample, sessions with a DI signature, QA key excluded. Key names from Dataswan lookup_key_names (read-only).
+Format: key | n sampled sessions | mob % mobile | H key's % High | BAD hits (d desktop, m mobile) H % of them High, notH = not High today, ver = verified anyway
+| STR (V8, not already Bad) hits and % High | MED (not already Bad / Strong) hits and % High. Top 25 keys by Bad + Strong hits.
+
+ALL                                              | n 2751947 | mob 52% | H 17% | BAD 21062 (d11556 m9296) H95% notH 1054 ver 7809 | STR 6657 H66% | MED 4101 H38%
+DoorDash ATM PoV Prod K4 (9FB8A1A8)              | n 135122  | mob 41% | H 16% | BAD 2933 (d101 m2798) H98% notH 61 ver 2136 | STR 1806 H61% | MED 60 H55%
+Adobe ARP FF Dev K8 (56EBEF67)                   | n 6265    | mob 2%  | H 95% | BAD 4560 (d4556 m4) H100% notH 0 ver 0 | STR 0 | MED 0
+DoorDash Website Prod K1 (DE24F792)              | n 163897  | mob 59% | H 7%  | BAD 3825 (d1995 m1828) H99% notH 24 ver 1930 | STR 237 H96% | MED 100 H46%
+Uber SMS Prod K1 (30000F36)                      | n 703585  | mob 60% | H 37% | BAD 3761 (d30 m3728) H100% notH 17 ver 11 | STR 105 H71% | MED 117 H30%
+BofA Beacon AuthHub ATM K3 (519C70B3)            | n 87879   | mob 7%  | H 2%  | BAD 2 (d2 m0) H0% notH 2 ver 2 | STR 1238 H99% | MED 1 H0%
+Adobe Sign-in Dev K5 (FEC00DE9)                  | n 3559    | mob 3%  | H 95% | BAD 1095 (d1095 m0) H100% notH 0 ver 1072 | STR 88 H100% | MED 0
+Adobe Sign-in Prod K5 (430FF2C3)                 | n 83871   | mob 8%  | H 44% | BAD 845 (d845 m0) H100% notH 1 ver 840 | STR 230 H98% | MED 6 H33%
+EG Prod EPC UPL K13 (A3FCC6D6)                   | n 13775   | mob 8%  | H 2%  | BAD 23 (d23 m0) H96% notH 1 ver 12 | STR 918 H16% | MED 2 H50%
+Amazon IDS Prod K2 (56938EF5)                    | n 47347   | mob 66% | H 57% | BAD 105 (d67 m38) H90% notH 10 ver 15 | STR 351 H71% | MED 36 H86%
+Adobe ARP FF Prod K8 (BBCC314C)                  | n 162320  | mob 8%  | H 11% | BAD 408 (d368 m40) H99% notH 6 ver 49 | STR 40 H33% | MED 41 H88%
+BofA Beacon CashPro ATM K5 (B993C75A)            | n 9178    | mob 0%  | H 5%  | BAD 0 | STR 404 H100% | MED 0
+BofA Beacon Workforce ATM K4 (E8A64FAC)          | n 16556   | mob 6%  | H 43% | BAD 26 (d0 m26) H100% notH 0 ver 0 | STR 362 H100% | MED 0
+Meta Login Prod K2 (2BF0FE95)                    | n 98589   | mob 40% | H 4%  | BAD 225 (d192 m33) H90% notH 23 ver 24 | STR 141 H62% | MED 62 H34%
+Wells Fargo Login Web K1 (9B8ED233)              | n 144085  | mob 28% | H 3%  | BAD 290 (d43 m247) H98% notH 6 ver 9 | STR 24 H42% | MED 13 H46%
+Pinterest Registration Prod K2 (F7C0768A)        | n 3827    | mob 29% | H 15% | BAD 248 (d246 m0) H92% notH 20 ver 247 | STR 16 H0% | MED 14 H14%
+HPID Dev K1 (1AB5BA5D)                           | n 1104    | mob 1%  | H 62% | BAD 261 (d258 m0) H99% notH 2 ver 260 | STR 0 | MED 0
+Payoneer Login Prod K2 (EE844FC3, proxy key)     | n 16419   | mob 64% | H 0%  | BAD 146 (d3 m143) H2% notH 143 ver 143 | STR 43 H0% | MED 11 H0%
+Adobe Commerce Dev K3 (ED248013)                 | n 914     | mob 0%  | H 100%| BAD 187 (d187 m0) H100% notH 0 ver 45 | STR 0 | MED 0
+Adobe Commerce Prod K3 (AD73B601)                | n 26469   | mob 9%  | H 9%  | BAD 164 (d150 m14) H95% notH 9 ver 1 | STR 20 H60% | MED 2 H100%
+WCA Dev Vantage Login K10 (6B5C1BA5)             | n 4400    | mob 0%  | H 97% | BAD 161 (d161 m0) H100% notH 0 ver 0 | STR 3 H100% | MED 0
+Pinterest Login Prod K1 (F5675B21)               | n 38361   | mob 28% | H 2%  | BAD 137 (d133 m4) H93% notH 9 ver 125 | STR 14 H7% | MED 21 H10%
+EG Prod Taap LowTraffic K3 (447C2794)            | n 3196    | mob 10% | H 4%  | BAD 4 (d4 m0) H0% notH 4 ver 4 | STR 139 H0% | MED 1 H0%
+CTMUK Prod Start Quote K1 (F8A9F272)             | n 4436    | mob 62% | H 1%  | BAD 115 (d115 m0) H0% notH 115 ver 100 | STR 0 | MED 0
+BEXG Prod Login K4 (F0C12973)                    | n 388     | mob 26% | H 1%  | BAD 22 (d22 m0) H5% notH 21 ver 21 | STR 77 H4% | MED 0
+WCA Prod Vantage Login K10 (B81C9A69)            | n 22986   | mob 0%  | H 4%  | BAD 1 (d1 m0) H100% notH 0 ver 0 | STR 83 H100% | MED 0

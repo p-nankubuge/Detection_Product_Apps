@@ -19,6 +19,7 @@ Choices made while building the shadow evaluator, with the alternatives consider
   - **Strong:** desktop Chrome ≥ 110 with an unfrozen platform text (V8). Not Bad yet because one `X11; Ubuntu` cluster is 0% High.
   - **Medium:** Mozilla/4.0 compatible (V1), Chrome patch > 400 (V4), Safari token ≠ 537.36 on Chrome (V6), desktop platform + mobile token (O2; the Windows part looks Bad, the Mac part is the iPad in-app browser), Edge ≠ Chrome major (K3), browser too new for Windows 7/8 (K4), platform-bracket glitches (W2), malformed `(KHTML, like Gecko)` (W3).
   - **Neutral / Good:** other whitespace glitches (W1, W4, W5), iOS frozen-token breaks (V7, Good: in-app browsers), iPad/iPhone wording (O4). V9m and O1 need fixing before they can be graded.
+- **Round 3 (user: grade mobile and desktop separately; run on keys):** UA quirk rules are graded per platform, never pooled. Fixes: V9m = Firefox claiming macOS 11+ (now **Bad**, 97% / 79% High); O2 split: Windows/Linux + mobile word **Bad**, Mac + mobile word **Good** (iPad in-app browser); A2 anchored to the start of the UA; O1 matches the `X11;` word. Per key: 0.8% of sampled sessions are UA-Bad, 95% already High but 37% verified anyway. Main disagreements are customers' own monitors and tests (Catchpoint, Cypress, HeadlessChrome on EG, BEXG, CTMUK); Payoneer K2 (proxy key) is open.
 - **Full table:** `results/2026-12-30_field-ua/summary.md`.
 
 ## 30 Dec 2026: Bad by logic; Suspicious graded on all keys

@@ -154,6 +154,56 @@ Anything new that the check flags and is not on the list gets reviewed once and 
 - **Neutral / Good:** W1, W4, W5, V7 (Good), V9m and O1 (rules need fixing), O4, T0 (Good, protected).
 - **Same lesson as round 1:** whitespace glitches and "frozen token" breaks are mostly real in-app browsers, not fakes. Version skew inside one UA (the K rules) is where the clear Bad signals are.
 
+## Round 3 (30 Dec): mobile vs desktop, and where each key stands (q7, q8, q9)
+
+User: "take into account mobile and desktop for any quirkiness; run some of this on keys to see where we stand."
+
+### Mobile vs desktop (q7)
+
+Each rule was re-graded separately on mobile and desktop UAs, comparing each key's mobile sessions with that key's normal mobile traffic (and the same for desktop). Four rule fixes were applied first:
+- V9m now flags Firefox claiming macOS 11 or later.
+- O1 matches the `X11;` word, not "X11" inside a model name.
+- O2 is split into O2w (Windows/Linux + mobile word) and O2m (Mac + mobile word).
+- A2 only flags a UA that *starts* with a library name.
+
+| Rule | Desktop: lift Nov / Dec | Mobile: lift Nov / Dec | What it means |
+|---|---|---|---|
+| W2 bracket glitches | 2.00 / 1.96 (46 hits, 90% / 29% High) | 3.07 / 1.14 (5,863 hits, 8% / 40% High) | Rare on desktop and raised both days; common on mobile and mostly in-app browsers. Both stay Medium |
+| W3 broken `(KHTML, like Gecko)` | 2.16 / 4.98 (59 hits) | 1.66 / 0.89 | Desktop: Medium, close to Strong (too few keys). Mobile: one date only |
+| W4 missing / double spaces | 4.31 / 1.01 | 1.30 / 0.31 | Desktop: Medium. Mobile: Neutral |
+| V4 Chrome patch > 400 | 1.20 / 5.36 | 1.80 / 2.73 | Mobile raised on both dates, but only 1–2 keys, so Medium |
+| K3 Edge ≠ Chrome major | 1.26 / 0.68 | 2.10 / 1.06 | Mobile in-app browsers; Medium |
+| V9m (fixed) Firefox claiming macOS 11+ | 1.98 / 4.79, 97% / 79% High | — | The logic holds once fixed: **Bad** |
+| O2w Windows / Linux + mobile word | — | 40 / 59, 100% / 98% High | **Bad** |
+| O2m Mac + mobile word | — | 0.88 / 0.14, 4% / 1% High | **Good** (iPad in-app browser) |
+| O1 (fixed) two OS families | 4 hits | 46 hits, 0.96 on Dec | Too rare after the fix to grade |
+| V8 unfrozen Chrome platform | 3.91 / 4.14, keys up 13/19 both days | — | Desktop only; **Strong** |
+| K5, K6, T1 | — | 22 / 6.0, 8.3 / 14.6, 7.8 / 6.8 | Mobile only; Bad |
+
+**What the split shows:** the same glitch means different things on each platform. On **mobile**, spacing and bracket oddities are mostly real in-app browsers. On **desktop** the same oddities are rare and more often fakes. So the glitch rules should be graded separately per platform, never pooled. None reaches Strong yet on either platform, because too few keys have 30 or more hits.
+
+### Where each key stands (q8, 3 Dec)
+
+These counts use the round-2 tiers: Bad = T1 T2 A1 A2 V2 V3 V5 V9 V9m K1 K2 K5 K6 O2w O3; Strong = V8; Medium = V1 V4 V6 K3 K4 W2 W3. All numbers are sampled (×32 for the real daily count). The full per-key table is in `raw/q8_ua_tiers_by_key_result.txt`.
+
+- **Across all keys:** 21,062 of 2,751,947 sampled sessions (0.8%) are UA-Bad, split 11,556 desktop and 9,296 mobile. **95% of them are already rated High**, so today's scoring mostly agrees. But **7,809 (37%) were verified anyway**, so the risk rating alone didn't stop them. Strong (V8): 6,657, 66% High. Medium: 4,101, 38% High.
+- **Where the UA verdict adds most** (Bad, rated High, but still verified):
+  - DoorDash ATM PoV K4: 2,136 verified, mostly the `Nexus 5X / Android 6` + new Chrome string (K5) and Storebot-Google.
+  - DoorDash Website K1: 1,930, mostly HeadlessChrome; Googlebot is a known real crawler here.
+  - Adobe Sign-in Dev K5 (1,072) and Prod K5 (840): HeadlessChrome and Catchpoint.
+  - HPID Dev (260).
+  - Pinterest Registration K2 (247) and Login K1 (125).
+- **Where the UA verdict and today's risk rating disagree** (Bad or Strong, but rarely High). Nearly all of it is **the customer's own monitoring or test traffic**:
+  - EG Taap K3: Catchpoint, 0% High.
+  - EG EPC UPL K13: Catchpoint, 17% High.
+  - BEXG Login K4: Catchpoint and Cypress, a test framework.
+  - CTMUK Start Quote K1: HeadlessChrome, 0% High, 85% verified.
+  
+  This is the "Bad doesn't mean block" case: DI should still call these Bad, and the customer decides to let their own monitors through.
+- **Payoneer Login K2** (a known proxy key): 146 Bad sessions on mobile, 2% High, all verified, spread over many different UA strings. Its V8 hits are `Windows NT 10.0; WOW64` with Chrome 132 / 148. **Not explained yet.** On a proxy key the UA may be rewritten by the customer's proxy, so treat this key with care (as JA4 already is).
+- **Uber SMS K1:** 3,761 Bad (almost all mobile), 100% High, only 11 verified. Today's scoring already handles these.
+- **Bank of America Beacon ATM keys:** V8 Strong hits are 99–100% High. Agrees.
+
 ## What was not done
 
 - **Sampling:** 1/32, one day per date. Rare rules (U6 in Dec, U9b, U13 in Dec, U14) have < 70 sampled hits; they rest on logic.
@@ -165,3 +215,4 @@ Anything new that the check flags and is not on the list gets reviewed once and 
 - The Chrome build-number check only covers versions where one build holds ≥ 50% of that version's full-version UAs, with ≥ 50 sampled hits (learned from the same sample).
 - **Round 2 (q5/q6):** the V9m and O1 rules have known bugs (see the table); the corrected versions were not run. The O2 split (Windows/Linux vs Mac iPad in-app) and the A2 "starts with the library name" version were reasoned from the q6 examples, not measured. q6 shows only the top 3 UAs per rule (first 110 characters), so smaller clusters were not looked at. The q5 run dropped its example column because the response was too big for the tool.
 - **K6 and V8 each have a 0% High cluster** (iOS 14_4 + `Version/26.6`; `X11; Ubuntu` Chrome 158) that was not traced to an app or key.
+- **Round 3 (q7–q9):** the per-key view uses 3 Dec only (q7 uses both dates) and only round-2 rules. Round-1 Bad rules (U4–U14) are not in the tiers, apart from A1 = U4. Mobile / desktop is decided from UA words alone (an iPad in desktop mode counts as desktop). The Payoneer mobile Bad cluster and the DoorDash `X11; Ubuntu` cluster were not traced. No truth-data check.
