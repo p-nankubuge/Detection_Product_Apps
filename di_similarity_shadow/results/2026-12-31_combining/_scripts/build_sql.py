@@ -125,9 +125,10 @@ def win(d):
     n = (datetime.date(int(y),int(m),int(dd))+datetime.timedelta(days=1)).isoformat()
     return f"p.session_last_timestamp >= '{d}' AND p.session_last_timestamp < '{n} 06:00:00' AND p.session_ts >= '{d}' AND p.session_ts < '{n}'"
 
-def build(test, ref, mode='cells'):
+def build(test, ref, mode='cells', key=None):
     cols = ",\n".join(f"  IFF({c},'{g}|{grp}|{short(i)}',NULL) r{k}" for k,(i,g,grp,c) in enumerate(RULES))
     rlist = ",".join(f"r{k}" for k in range(len(RULES)))
+    SFILT = f"p.public_key = '{key}'" if key else "MOD(ABS(HASH(p.session)),32) = 0 AND p.public_key <> '2EAD3543-36DC-4A77-90E1-F3AE6B16CF16'"
     head = f"""WITH ref0 AS (
   SELECT SPLIT_PART(p.di_highest_signature_at_session_created,'||',2) AS ja4, p.public_key AS pk, p.ua_at_session_created AS ua
   FROM ARK_PROD.STARFLEET.PROD_INT_SESSION_SUMMARY p
@@ -138,7 +139,7 @@ s AS (
     p.os_at_session_created AS os, p.browser_name_at_session_created AS br, COALESCE(p.latest_browser_detection_brave, FALSE) AS brave,
     p.ua_at_session_created AS ua, p.di_highest_signature_at_session_created AS sig
   FROM ARK_PROD.STARFLEET.PROD_INT_SESSION_SUMMARY p
-  WHERE MOD(ABS(HASH(p.session)),32) = 0 AND p.public_key <> '2EAD3543-36DC-4A77-90E1-F3AE6B16CF16'
+  WHERE {SFILT}
     AND p.di_highest_signature_at_session_created IS NOT NULL AND {win(test)}),
 u AS (SELECT NULL AS sid, pk, NULL AS high, NULL AS ver, NULL AS os, NULL AS br, NULL AS brave, ua, NULL AS sig, ja4 FROM ref0 UNION ALL SELECT s.*, SPLIT_PART(sig,'||',2) FROM s),
 fm AS (SELECT u.*, SUBSTR(ja4,1,4)||SUBSTR(ja4,9,2)||'_'||SPLIT_PART(ja4,'_',2) AS shp, {FAM} AS fam,
@@ -201,7 +202,12 @@ ps AS (SELECT sid, COUNT_IF(g='B') AS nb, COUNT(DISTINCT IFF(g='S',grp,NULL)) AS
     COUNT(*) AS nr FROM xs GROUP BY sid),
 sess AS (SELECT fl.sid, fl.pk, fl.plat, fl.high, fl.ver, COALESCE(ps.nb,0) AS nb, COALESCE(ps.ns,0) AS ns, COALESCE(ps.nm,0) AS nm FROM fl LEFT JOIN ps ON ps.sid = fl.sid),
 kb AS (SELECT pk, plat, COUNT_IF(high)/COUNT(*) AS hr FROM sess GROUP BY 1,2)"""
-    if mode == 'both':
+    if mode == 'sess':
+        # one row per session of one key: platform, label counts, cell (D-33 cells), fired rules
+        tail = """,
+pr AS (SELECT sid, LISTAGG(DISTINCT g||':'||grp||':'||rid, ',') AS rl FROM xs GROUP BY sid)
+SELECT 'MARK_FV' AS mk, sess.sid, sess.plat, sess.nb, sess.ns, sess.nm, pr.rl FROM sess LEFT JOIN pr ON pr.sid = sess.sid"""
+    elif mode == 'both':
         tail = """,
 rk AS (SELECT xs.rid, fl.plat, fl.pk, COUNT(*) AS n, COUNT_IF(fl.high) AS hi, MAX(kb.hr) AS hr FROM xs JOIN fl ON fl.sid = xs.sid JOIN kb ON kb.pk=fl.pk AND kb.plat=fl.plat GROUP BY 1,2,3),
 ra AS (SELECT 'R '||rid||' '||plat AS o, 'R '||rid||' '||plat||' n'||SUM(n)||' x'||COALESCE(ROUND(SUM(hi)/NULLIF(SUM(n*hr),0),2)::STRING,'-')||' up'||COUNT_IF(n>=30 AND hi>=1.5*n*hr AND hi>0)||'/'||COUNT_IF(n>=30)||' H'||ROUND(100*SUM(hi)/SUM(n)) AS t FROM rk GROUP BY rid, plat),
@@ -245,4 +251,5 @@ def minify(q):
 
 if __name__ == '__main__':
     mode = sys.argv[3] if len(sys.argv) > 3 else 'cells'
-    print(minify(build(sys.argv[1], sys.argv[2], mode)))
+    key = sys.argv[4] if len(sys.argv) > 4 else None
+    print(minify(build(sys.argv[1], sys.argv[2], mode, key)))

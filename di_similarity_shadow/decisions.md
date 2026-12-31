@@ -27,6 +27,8 @@ Choices made while building the shadow evaluator, with the alternatives consider
 - **Revisit if:**
   - truth data shows a high false-positive rate in a Bad cell;
   - the 3 Dec mobile Strong + Medium cluster turns out to be one attack, which would make mobile S1+M1 worth retesting.
+- **User (31 Dec):** agreed that Medium in 3+ groups counts as Strong suspicious. The rest is still proposed.
+- **Tested with similarity (31 Dec):** on Figma 6 / 13 Nov and Blizzard 9 Nov, the verdict was combined with the similarity band (Bad → Band D, Strong → no better than Band C). Band D then catches 10 / 18 more fraud labels on Figma for 5 / 4 more genuine ones, and 34 more fraud labels on Blizzard. Lowering the band for a Medium verdict adds more genuine than fraud labels on Figma, so it is not proposed. See `results/2026-12-31_combining/similarity_x_fields.md`.
 - **Results:** `results/2026-12-31_combining/`.
 
 ## 31 Dec 2026: combination check 6 (old Chromium in Android WebView / Chrome)
