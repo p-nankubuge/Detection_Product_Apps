@@ -65,7 +65,7 @@ Two rows are low on 3 Dec: WB2 at 57% and WB5 at 10%. Both come from clusters th
   - 59 UAs but only 2 device_params, 3 screens and 2 GPUs, running all 23 hours.
   - These are a couple of Windows PCs dressed up as many Android phones. The 41% verified suggests someone, or a solver, is getting through.
 - **DoorDash ATM PoV K4, "Linux" with Intel Arc on Direct3D**: 873 sampled, 2% High.
-  - This is likely the same fleet as the round-7 Ubuntu cluster in the UA field. That link was not checked.
+  - Traced in q6 / q7 (see the section below). It is a **different group** from the round-7 Ubuntu fleet.
 
 **Grade: all five are Bad.** The cases where they disagree with DI are exactly the ones DI gets wrong.
 
@@ -84,6 +84,44 @@ Top keys per check are in `raw/q4_…`. Key names:
 - Tinder PreSMS K3 (B5B07C8C)
 - Adobe ARP FF Dev K8 (56EBEF67)
 - DoorDash Website K1 (DE24F792)
+
+## DoorDash K4: is the Linux + Direct3D group the round-7 Ubuntu fleet? (q6, q7)
+
+**Answer: no, it is a separate group.** They share no sessions and no device_params + screen combination. They look alike from the outside:
+- same key;
+- both claim Linux;
+- both use a fixed, old Chrome version;
+- both run all 24 hours;
+- both are never challenged, ~89% verified and almost never High.
+
+The hardware underneath is different. Unsampled, 3 Dec:
+
+| | Ubuntu fleet (round 7, UA field) | Linux + Direct3D group (this check) |
+|---|---|---|
+| Sessions | 9,553 | 27,750 |
+| % High / challenged / verified | 0.1% / 0% / 90% | 1.6% / 0% / 88% |
+| UA | `X11; Ubuntu` Chrome 158 (99%) | `X11; Linux` Chrome **152** (97%) |
+| GPU | **SwiftShader** (software) on 9,456 (99%) | **Intel Arc 140T through Direct3D** on 27,043 (97%) |
+| Screens | 3 main (1280×720, 1440×730, 1920×1080), avail = full | 1 (1536×912 of 1536×960: a Windows laptop at 125% scaling) |
+| device_params | colour 24, cores 4 / 6 / 8 / 10, font hash `1757D` | colour 32, cores 16, font hash `D379A` (one value for 97%) |
+| Shared with the other group | — | 0 dp + screen, 0 sessions. 21 JA4s are shared, but these are ordinary Chrome JA4s, so they are weak evidence. |
+
+What each one is:
+- **Ubuntu fleet:** cloud virtual machines. They have no real GPU (hence SwiftShader), and cores and screens vary by machine size.
+- **Linux + Direct3D group:** one recent Windows laptop configuration (Intel Core Ultra with Arc 140T) running Chrome that **claims to be Linux**, about 1,100 sessions every hour.
+  - The Direct3D GPU gives it away. Its UA, platform and screen are all consistent with each other; only WebGL tells the truth.
+  - It was already on this key on 12 Nov, but tiny: 31 sessions, same UA, GPU, screen and font hash.
+  - It was 0.85% of the key's desktop traffic on 3 Dec, against 0.3% for the Ubuntu fleet.
+- **Same profile on a second DoorDash key (q7, 1/32 sample):** DoorDash Website K1 (DE24F792).
+  - 67 sampled on 3 Dec and 48 on 12 Nov, or about 2,100 and 1,500 a day.
+  - 0% High, 93% / 58% verified.
+- No other key has it. Other Arc 140T traffic on other keys is ordinary Windows with a Windows UA, which is real laptops.
+
+Possibly one operator using two different setups against DoorDash; the data cannot prove that. The practical point:
+- **WB2** (Direct3D on non-Windows) catches the laptop group, which DI rates 1.6% High;
+- the **List A software-GPU** check (Medium) catches the Ubuntu fleet.
+
+The WebGL field catches **both** DoorDash groups that the UA field had only partly flagged.
 
 ## Suspicious: possible on a real device, graded by the proxy
 
@@ -117,7 +155,7 @@ Worth knowing: on 3 Dec there is a very large Android WebView group with no WebG
 
 - No per-key × platform grading table for the Medium checks; only the totals above. The per-key detail is in q2a/q2b (keys up / keys).
 - The Windows-on-ARM exclusion in WB4 (Adreno through ANGLE) was not measured on its own.
-- The link between the DoorDash K4 Linux + Direct3D sessions and the round-7 Ubuntu fleet was not traced.
+- The DoorDash Linux + Direct3D group was not traced on dates other than 12 Nov and 3 Dec, and not on other DoorDash keys beyond the 1/32 sample in q7.
 - The Uber SMS K1 Android + RTX cluster was not checked on 12 Nov. In the per-key list, Uber SMS K1 WB2 had 585 sessions on 12 Nov.
 - No truth-data (TD) check; the proxy is High-risk lift only.
 - Nothing was changed in Dataswan / Jira / Confluence / Slack.
@@ -133,4 +171,6 @@ Worth knowing: on 3 Dec there is a very large Android WebView group with no WebG
 | `q3_examples_3dec.sql` | top shapes behind each check |
 | `q4_bad_rules_by_key_both_dates.sql` | final Bad checks, totals + top keys |
 | `q5_uber_sms_trace.sql` | the two Uber SMS clusters |
+| `q6_doordash_k4_d3d_vs_ubuntu.sql` | DoorDash K4: Direct3D group vs the Ubuntu fleet (unsampled) |
+| `q7_arc140t_all_keys.sql` | the Arc 140T profile across all keys |
 | `raw/*_result.txt` | results, one line per row |

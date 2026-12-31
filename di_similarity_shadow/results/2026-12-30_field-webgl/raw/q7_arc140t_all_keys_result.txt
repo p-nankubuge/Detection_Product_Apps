@@ -1,0 +1,16 @@
+Dec 9FB8A1A8 GNU/Linux dpfont=D379A linuxUA=true n853 H0% ver88%
+Dec BBCC314C Windows dpfont=7EC6D linuxUA=false n113 H3% ver12%
+Dec 9B8ED233 Windows dpfont=CFAB1 linuxUA=false n110 H4% ver85%
+Dec 9B8ED233 Windows dpfont=CFAB1 linuxUA=false n97 H1% ver81%
+Dec B81C9A69 Windows dpfont=CFAB1 linuxUA=false n94 H2% ver39%
+Dec 519C70B3 Windows dpfont=7EC6D linuxUA=false n79 H0% ver73%
+Dec 9FB8A1A8 Windows dpfont=7EC6D linuxUA=false n71 H0% ver100%
+Dec DE24F792 GNU/Linux dpfont=D379A linuxUA=true n67 H0% ver93%
+Nov BBCC314C Windows dpfont=7EC6D linuxUA=false n130 H2% ver9%
+Nov 9B8ED233 Windows dpfont=CFAB1 linuxUA=false n112 H0% ver88%
+Nov 9B8ED233 Windows dpfont=CFAB1 linuxUA=false n94 H0% ver73%
+Nov B993C75A Windows dpfont=7EC6D linuxUA=false n81 H0% ver0%
+Nov B81C9A69 Windows dpfont=CFAB1 linuxUA=false n81 H0% ver46%
+Nov BBCC314C Windows dpfont=7EC6D linuxUA=false n75 H3% ver11%
+Nov DE24F792 Windows dpfont=7EC6D linuxUA=false n58 H0% ver98%
+Nov DE24F792 GNU/Linux dpfont=D379A linuxUA=true n48 H0% ver58%

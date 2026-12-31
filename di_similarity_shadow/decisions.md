@@ -15,7 +15,7 @@ Choices made while building the shadow evaluator, with the alternatives consider
 - **Data check (12 Nov / 3 Dec, 1/32):** most rows are 70–98% already High. The low rows are DI misses:
   - Uber SMS K1 Firefox-UA cluster: 4% High, 100% challenged, 0% verified.
   - Uber SMS K1 "Android" + RTX 4060 Ti: 59 UAs on 2 device_params.
-  - DoorDash ATM PoV K4: Linux + Direct3D.
+  - DoorDash ATM PoV K4: Linux + Direct3D. This is a single Windows-laptop profile (Arc 140T) claiming Linux, 27,750 sessions on 3 Dec, also on DoorDash Website K1. It is **not** the round-7 Ubuntu fleet: that one is on SwiftShader, with no shared dp + screen.
 - **Proposed Medium (proxy, D-25 cut-offs; none reached Strong on both dates):**
   - software GPU on Windows / Linux (List A);
   - WebGL missing (desktop, mobile);
