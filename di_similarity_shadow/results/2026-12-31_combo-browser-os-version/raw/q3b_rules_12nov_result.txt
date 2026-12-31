@@ -1,0 +1,8 @@
+B0_declared_bot_browser_ua desk n4064 keys39 x3.41 up6/12 H86
+B0_declared_bot_browser_ua mob n8204 keys34 x11.94 up4/5 H91
+V1_chromium_too_new_for_windows desk n292 keys29 x1.97 up2/4 H55
+V2_chromium_too_new_for_macos desk n93 keys8 x7.04 up1/1 H81
+V3_firefox_too_new_for_os desk n74 keys18 x1.71 up0/0 H32
+V4a_ios_safari_newer_than_ios mob n270 keys16 x10.44 up3/3 H86
+V4b_ios_safari_older_than_ios mob n12 keys7 x1.58 up0/0 H33
+V5_chromium_too_new_for_android mob n422 keys20 x1.73 up2/3 H50
