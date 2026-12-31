@@ -2,7 +2,34 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
-## 31 Dec 2026 (latest): combination check 6 (old Chromium in Android WebView / Chrome)
+## 31 Dec 2026 (latest): combining step (one verdict per session)
+
+### D-33. Which mixes of labels add up to Bad (PROPOSED)
+
+- **What:** all decided rules (88: 33 Bad, 15 Strong, 40 Medium) run on each session. Labels are counted per group (UA, BOT, DP, SCR, GL, PLAT, JA4, HW), and each session falls into one cell. Each cell is graded with the D-25 cut-offs on 12 Nov and 3 Dec (sample 1/32).
+- **Result:**
+  - Strong in 2+ groups: desktop 6.08 / 3.68, keys up 4/5 both dates; mobile 1.91 / 2.40, 4/6 and 3/6.
+  - Strong + Medium in 2+ groups: desktop 2.29 / 3.87, keys up 18/28 and 14/24; mobile 1.69 / 3.18, but only 3 keys have 30+ sessions.
+  - Strong + 1 Medium: desktop 2.25 / 2.29, keys up 20/37 and 19/37. Mobile fails: 2.04 / 1.14, and on 3 Dec one or two keys hold 13% of mobile.
+  - Strong alone: desktop 3.94 / 4.12, but keys up 11/24 on 12 Nov. Mobile 1.27 / 1.61.
+  - Medium only: never passes on both dates. A single Medium is at or below normal (0.75–1.07).
+- **Proposed:**
+  - **Bad** = any Bad rule; or Strong in 2+ groups; or Strong + Medium in 2+ other groups; or, on desktop only, Strong + 1 Medium.
+  - **Strong suspicious** = Strong in 1 group (on mobile, with or without 1 Medium), or Medium in 3+ groups.
+  - **Medium suspicious** = Medium in 2 groups.
+  - **Good** = no label, or a single Medium.
+- **Volume:** Bad would be 8.9% / 7.9% of desktop and 3.5% / 6.5% of mobile sessions. Of these, sessions that verified and were not High are about 440k / 280k a day on desktop and 150k / 200k a day on mobile. That is both the possible new catch and the false-positive risk.
+- **Options not taken:**
+  - Strong + 1 Medium as Bad on mobile: it fails on 12 Nov and rests on one or two keys.
+  - Strong alone as Bad: keys up is under half on 12 Nov, and one Strong signal needs other weight first.
+  - Counting rules instead of groups.
+  - Per-key exceptions.
+- **Revisit if:**
+  - truth data shows a high false-positive rate in a Bad cell;
+  - the 3 Dec mobile Strong + Medium cluster turns out to be one attack, which would make mobile S1+M1 worth retesting.
+- **Results:** `results/2026-12-31_combining/`.
+
+## 31 Dec 2026: combination check 6 (old Chromium in Android WebView / Chrome)
 
 ### D-32. Version age on Android is not a signal on its own (DECIDED for now, user 31 Dec)
 
