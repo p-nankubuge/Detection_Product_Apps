@@ -1,5 +1,7 @@
 # Combination check 6: old Chromium in Android WebView / Chrome (31 Dec 2026)
 
+> **Decided (user, 31 Dec):** Neutral for now (D-32). The emulator-model check is open for later.
+
 Read-only. Data: `ARK_PROD.STARFLEET.PROD_INT_SESSION_SUMMARY`, 1/32 sample, QA key excluded, DI-signature sessions only. Dates: 12 Nov and 3 Dec 2026. Framework: D-25. Spec item: N7.
 
 ## Plain-language idea

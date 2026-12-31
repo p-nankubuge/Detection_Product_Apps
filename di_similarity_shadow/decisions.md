@@ -4,13 +4,14 @@ Choices made while building the shadow evaluator, with the alternatives consider
 
 ## 31 Dec 2026 (latest): combination check 6 (old Chromium in Android WebView / Chrome)
 
-### D-32. Version age on Android is not a signal on its own (PROPOSED, awaiting user)
+### D-32. Version age on Android is not a signal on its own (DECIDED for now, user 31 Dec)
 
 - **What:** lag = the day's current Chromium (p90 of non-High Android sessions: 157 / 158) minus the claimed version, capped by the Android version cut-off (D-31). Graded in lag buckets, WebView and Chrome separately.
 - **Result:** no bucket is raised on both dates. Lift is 0.3-1.6 and jumps around between dates; lags of 4-24 are often cleaner than normal.
 - **Why:** the biggest old-version groups are real people on many keys. Example: Chrome 131 on the frozen `Android 10; K`, 56 keys, 2% High, 86% verified. The High part comes from single fleets. Example: one key with 1,927 sessions on one Android 13 / Chromium 119 WebView UA, 100% High.
 - **Proposed:** Neutral. The spec's N7 example (an app fleet on a fixed old WebView) is a repeated-exact-UA pattern. It belongs to velocity and the dictionary.
 - **Side finding (not graded):** the Android emulator model `sdk_gphone64_x86_64` appears in UAs on 3 keys. This is a candidate "emulator model in UA" check.
+- **Decided (user, 31 Dec):** Neutral, as proposed, for now. The emulator-model check is open for later.
 - **Results:** `results/2026-12-31_combo-webview-age/`.
 
 ## 31 Dec 2026: combination check 5 (browser version vs OS version)
