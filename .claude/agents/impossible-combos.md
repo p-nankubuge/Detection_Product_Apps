@@ -34,7 +34,7 @@ N10 compares each session with what real browsers of the **same family** looked 
 6. Save the baseline as `n10_browser_baseline.csv` (date, family, cipher counts, extension counts, sessions) plus its `.sql`.
 
 ## For each rule you are asked to test
-1. Write the rule as SQL on `ARK_PROD.events.vw_events`, `location = 'session_setup'`, excluding the synthetics key. Exclude proxy keys for any JA4-based rule (List C, N8–N11).
+1. Write the rule as SQL on `ARK_PROD.events.vw_events`, `location = 'session_setup'`, excluding the synthetics key. Exclude proxy keys, and pass-through proxy shapes (`t13` + `55b375c5d22e` / `h3`), for any JA4-based rule (List C, N8–N11).
 2. Measure on a **clean window** (a normal 2–6 hour period across all keys, sampled if needed; or see single-key mode) and on the **relevant known case** from `known_cases.md`.
 3. Report for each rule:
    - sessions hit and distinct keys hit (top 10 keys by volume, with names via `lookup_key_names`); in single-key mode, sessions hit and share of the key's sessions instead
@@ -53,6 +53,7 @@ N10 compares each session with what real browsers of the **same family** looked 
 
 ## Single-key mode
 - **Check for a proxy key first:** if a single JA4 is on ≥ 98% of the key's sessions over 24h, JA4 is the proxy's, so skip List C and N8–N11 for this key and say so.
+- **Also check for a pass-through proxy key** (`di_similarity_shadow/CLAUDE.md`, "Pass-through proxy keys"): TCP JA4s (`t13…`) carrying the QUIC-only cipher hash `55b375c5d22e` or `h3` ALPN are the customer's proxy replaying the browser's QUIC hello, not impossible clients. Known: Adobe ARP FF K8, Pinterest Login K1 / Registration K2. Exclude those shapes from List C and N8–N11, and report them separately as proxy traffic.
 - Windows can be longer than for all keys (24h to 7 days), because one key is far smaller; keep under the query timeout.
 - Baseline = **the same key**: compare hits with the key's own traffic (overall, and at Dict 63), and with the same window the day before.
 - Report counts and rates; for small counts (< 30 hits), give the count and don't over-read the rate.

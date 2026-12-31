@@ -115,3 +115,22 @@ Each case has a key, a time window (UTC) and a signature, so it can be replayed.
 - **Dict mix (stable):** dict 7 ≈ 20% of key traffic, 31 ≈ 14%, 15 ≈ 10%, 3 ≈ 5%, 1 < 1%, 63 ≈ 50%.
 - **Per-dict ST counts, 24–30 Dec (session-weighted, 1/1024 sample, uncleaned):** p99 dict 1 ≈ 23, 3 ≈ 474, 7 ≈ 363, 15 ≈ 107, 31 ≈ 44, 63 ≈ 83. Current single threshold (15–20) breaches 36% of dict 3 and 23% of dict 7 sessions vs 3% of dict 31.
 - **Expected:** per-dict thresholds stop flagging common dict 3/7 signatures; the Chrome session above should not breach.
+- **Update 30–31 Dec (field-level cause):**
+  - **Key type:** pass-through proxy key (see `CLAUDE.md`). Both example sessions are QUIC (`q13`), so their JA4 is the user's own.
+  - **Where the match breaks:** the signature fields are OS || JA4 || screen || device params || UA || WebGL. Both sessions matched OS + JA4 + screen (dict 7) and broke at field 4.
+    - The 5-character hash at the end of device params (`…::352D6`) is rare and never promoted in `general_internet`.
+    - Device params without the hash: ~1k values, 0.2% of sessions rare. With the hash: ~12k values, 3.6% rare. The hash sends ~20% of Key 8 to dict 7.
+  - **Why Chrome breached and Edge didn't:** the dict 7 short-term count is shared across the OS + JA4 + screen bucket. The Chrome JA4 is 40% of the key, so its bucket counted 79; the Edge JA4 is ~11%, so its bucket counted 25.
+  - **`352D6` across keys (Dec):** Adobe K8 / Sign-in K5 / Commerce K3 / Sign Up K2 plus a few other customers, always dict 3/7.
+    - The same Egypt profile was flagged 97% on K8 and 0% on Sign-in K5.
+    - 70% of K8 `352D6` traffic is one Indonesian group: one ASN (AS131111), active every hour for 16 days, 2 UAs / 2 screens. It looks automated.
+  - **Threshold comparison:** K8 has ~4x K5's dict 1–31 traffic but usually a lower ST threshold (15 vs 75).
+  - **Interim fix proposed** (ESM internal note 578275, needs owner g.fuente): add `di_short_term_count > 99` to custom TTs 13082343 (LT) and 13082371 (2x LT); leave 13082339 (ST).
+    - Validates in Dataswan.
+    - Replay 7–29 Dec: Chrome session cleared; EG user 16 flagged → 0; Indonesian group 288 → 274 still flagged.
+    - Key-wide LT ~1.47M → ~0.25M hits, 2x LT ~0.90M → ~0.49M.
+  - **Ruled out:**
+    - Excluding the hash: it would allowlist the Indonesian group, and it is one of 116+ rare hashes.
+    - Adobe-only dictionary with volume-based promotion: of dict 1/3/7 sessions on signatures with 20+ Adobe sessions/day, 32% come from one ASN and only 1% from 5+ ASNs, so it would promote farms.
+  - **Longer term (user's priority):** per-dict thresholds, then similarity. A field reorder (OS → JA4 → device params without hash → screen → UA → WebGL → hash) is acceptable if built as a challenger dictionary and promoted once stable, like CFP → JA4.
+  - **Open:** the adobebbcc-h-di custom TTs were silent from 4 Nov 09:21 to 6 Dec 21:50 UTC, with no changelog entry. What is the hash computed from?

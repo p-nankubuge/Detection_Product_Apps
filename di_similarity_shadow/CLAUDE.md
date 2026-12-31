@@ -69,6 +69,12 @@ Typical order: `whitelist-builder` first; then `similarity-scorer`, `impossible-
 
 - **Exclude** `2EAD3543-36DC-4A77-90E1-F3AE6B16CF16` (New-Synthetics-Key, Arkose QA): ~124k dict 1 fires an hour.
 - **Proxy keys** (JA4 is the customer's proxy, not the browser): a single JA4 on ≥ 98% of a key's sessions over 24h. Known: Payoneer `EE844FC3-499D-4A4D-A643-D7400F0FD4DE` (Login K2), `E3EFEFBF-8DE4-42ED-9E7F-92F35B1FD3CF` (CLM Reg K3), `7CC24C4A-611B-41C7-9808-B95722C7861C`. Pinterest `F5675B21-…` / `F7C0768A-…` proxy passes ~1,100 JA4s/day, so it is not a single-JA4 key. On proxy keys the JA4 weight is 0 and List C does not apply.
+- **Pass-through proxy keys** (second type, confirmed by user 31 Dec 2026): the customer's proxy passes the browser's QUIC through, so `q13…h3` JA4s are the user's own. Its TCP leg replays the browser's QUIC TLS hello. Signature: a TCP JA4 (`t13…`) with the QUIC-only 3-cipher hash `55b375c5d22e` and/or `h3` / `h1` ALPN, e.g. `t13d0311h1_55b375c5d22e_*` (Adobe) or `t13d031xh3_55b375c5d22e_*` (Pinterest). No browser sends that over TCP. The ≥ 98% single-JA4 test does not catch these keys.
+  - Known: Adobe ARP FF K8 `BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C` (29 Dec: q13 QUIC ≈ 62% on HTTP/3; proxy TCP shape `t13d0311h1_55b375c5d22e` ≈ 4%, ~164k/day, 93% dict 63, 0% DI breach); Pinterest Login K1 `F5675B21-025B-4843-983C-38D86DEB394B` and Registration K2 `F7C0768A-A5B0-422A-BC5F-5912456296EE` (all traffic HTTP/1.1; `t13d031xh3_55b375c5d22e` ≈ 50% of K1).
+  - Rules: the impossible-JA4 rules (List C, N8–N11) must skip `t13` + `55b375c5d22e` / `h3` shapes on these keys. Treat any "TCP with QUIC ciphers / h3" rule as a proxy signal, not an impossible combo.
+  - Similarity: don't zero the JA4 weight. The cipher and extension parts (b, c) are the user's, but compare neither the protocol letter nor the ALPN.
+  - Open: on Adobe K8, `t13d1516/1517/1518h2_8daaf6152771` (Chrome TCP, ~25% of key) has 32–51 variants in part c each. It's not yet checked whether these are proxied too.
+  - Pinterest K1 is already on the g-di LT exclusion list (6759). Adobe K8 is not.
 - **Googlebot** on DoorDash Website K1 (`DE24F792-2F8A-4CDC-BF2D-70F94BF1660A`) from 66.249.x / 192.178.x: real crawler, high volume at dict 3/7.
 
 ## Truth data (TD)
