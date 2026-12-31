@@ -165,7 +165,7 @@ SwiftShader (incl. `ANGLE (Google, Vulkan … SwiftShader Device (Subzero) …)`
 
 Windows + Microsoft Basic Render Driver is **not** impossible (remote desktop / VDI).
 
-**Proposed additions from the WebGL field check (D-27, awaiting user):**
+**Additions from the WebGL field check (D-27, decided by the user on 31 Dec): Bad.**
 
 | OS | Impossible renderer |
 |---|---|

@@ -2,9 +2,28 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
-## 30 Dec 2026 (latest): WebGL field
+## 31 Dec 2026 (latest): combination check 2 (UA × JA4 / platform / DI OS)
 
-### D-27. WebGL field: Bad / Medium (PROPOSED, awaiting user)
+### D-28. UA × platform, UA × JA4, UA × DI OS (PROPOSED, awaiting user)
+
+- **Context:** all six fields are graded (D-21 to D-27). The user said "move on", so the next step is checking pairs of fields against each other.
+- **Method change:** the claimed OS is taken from the UA string, not from `os_at_session_created`. That column disagrees with the UA in 0.37% of sessions (40% High), so the disagreement is its own check (N1).
+- **Proposed Bad (logic, data agrees):**
+  - P1w: Windows UA with a non-`Win` platform.
+  - P1i: iPhone / iPad UA with a non-Apple platform.
+  - P1a: Android UA with platform `Win32` / `MacIntel` / `iPhone` / `iPad`.
+  - P1l: Linux / ChromeOS UA with the same.
+  - P1m′: Mac UA with a non-`MacIntel` platform, **except** platform `iPhone` + Apple GPU. That exception is iPhone "Request Desktop Website": 14% High, 48% verified, kept as real.
+  - K3 = C1: Apple TLS with a non-Apple UA.
+- **Proposed Strong:** N1 desktop (UA OS ≠ DI OS, naming pairs excluded); K1 mobile (Chromium + `h1` / no ALPN); K4s (iPhone non-CriOS UA + Chrome cipher hash).
+- **Proposed Medium:** K1 desktop, K2 (TLS ≤ 1.2), K4c (CriOS + Chrome cipher hash), K5 mobile.
+- **Proposed Neutral:** K5 desktop, N1 mobile, P1im.
+- **Caution:** Firefox UAs carry the "Chrome" cipher hash `8daaf6152771` at normal risk, so cipher hash alone doesn't identify a browser. A per-browser JA4 family map (C4 / N10) is needed first.
+- **Results:** `results/2026-12-31_combo-ua-ja4-platform/`.
+
+## 30 Dec 2026: WebGL field
+
+### D-27. WebGL field: Bad / Medium (DECIDED, user 31 Dec)
 
 - **Proposed Bad (logic):**
   - WB1: software GPU (SwiftShader / llvmpipe) on iOS / iPadOS / Android / macOS. Already List B.
@@ -27,6 +46,7 @@ Choices made while building the shadow evaluator, with the alternatives consider
   - Chromium UA with non-Chromium WebGL text: mixes legacy Edge;
   - odd max texture: too small to grade.
 - **Why WebGL missing is not Bad:** WebGL can really be off (driver blocklist, privacy settings, app WebViews).
+- **Decided (user, 31 Dec):** WB1–WB5 are **Bad**; the five proposed checks above are **Medium**; the dropped ones stay dropped.
 - **Results:** `results/2026-12-30_field-webgl/`.
 - **Revisit when:** a Bad check is seen firing on a real-device population, starting with Windows-on-ARM and DevTools mobile emulation by developers.
 

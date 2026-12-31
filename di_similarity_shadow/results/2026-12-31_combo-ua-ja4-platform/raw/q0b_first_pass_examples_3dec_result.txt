@@ -1,0 +1,42 @@
+K1|OS X|Chrome|t13d0311h1_55b375c5d22e|MacIntel|n4494|H0|k1|BBCC314C|Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari
+K1|Windows|Microsoft Edge|t13d260900_6d1bcf7a4624|Win32|n3476|H0|k91|9FB8A1A8|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.3
+K2|Android|Opera Mobile|t12d2010s2_0bf03fa604e3|Linux armv81|n636|H71|k1|FDED3FA5|Mozilla/5.0 (Linux; U; Android 13; SM-M325FV Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko)
+K2|Android|Chrome Mobile|t12d2010s2_0bf03fa604e3|Linux armv81|n578|H63|k1|FDED3FA5|Mozilla/5.0 (Linux; arm_64; Android 12; Redmi Note 9 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.
+K2|Android|Opera Mobile|t12d1311h2_8b80da21ef18|Linux armv81|n522|H43|k1|FDED3FA5|Mozilla/5.0 (Linux; U; Android 12; moto g32 Build/S2SNS32.34-60-6; wv) AppleWebKit/537.36 (KHTML, like Gecko)
+K2|Android|Yandex Browser|t12d2010s2_0bf03fa604e3|Linux armv81|n435|H51|k1|FDED3FA5|Mozilla/5.0 (Linux; arm; Android 13; SM-F926U1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.58 Ya
+K3|Windows|Chrome|t13d2613h2_2802a3db6c62|Win32|n1111|H6|k1|30000F36|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.3
+K3|Windows|Chrome|t13d2013h2_a09f3c656075|Win32|n336|H3|k20|30000F36|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.3
+K3|Windows|Chrome|t13d2014h2_a09f3c656075|Win32|n64|H92|k1|30000F36|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.3
+K3|Windows|Firefox|t13d2013h2_a09f3c656075|Win32|n6|H0|k1|FDED3FA5|Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:156.0) Gecko/20100101 Firefox/156.0
+K4|iOS|Mobile Safari|t13d1516h2_8daaf6152771|--|n2339|H100|k1|30000F36|Mozilla/5.0 (iPhone; CPU iPhone OS 18_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+K4|iOS|Chrome Mobile iOS|t13d1517h2_8daaf6152771|iPhone|n1023|H3|k14|30000F36|Mozilla/5.0 (iPhone; CPU iPhone OS 27_0_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/156.0.
+K4|iOS|Chrome Mobile iOS|t13d1516h2_8daaf6152771|Linux x86_64|n1002|H100|k5|9FB8A1A8|Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/149.0.0.
+K4|iOS|Mobile Safari|t13d1517h2_8daaf6152771|Win32|n483|H100|k6|30000F36|Mozilla/5.0 (iPhone; CPU iPhone OS 16_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+K5|Windows|Firefox|t13d1517h2_8daaf6152771|Win32|n24925|H4|k109|30000F36|Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:157.0) Gecko/20100101 Firefox/157.0
+K5|Windows|Firefox|t13d1517h2_8daaf6152771|MacIntel|n2201|H100|k1|30000F36|Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:158.0) Gecko/20100101 Firefox/158.0
+K5|GNU/Linux|Firefox|t13d1517h2_8daaf6152771|Linux x86_64|n2104|H17|k44|30000F36|Mozilla/5.0 (X11; Linux x86_64; rv:158.0) Gecko/20100101 Firefox/158.0
+K5|Windows|Firefox|t13d1516h2_8daaf6152771|Win32|n1973|H27|k40|30000F36|Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0
+K6|iOS|Mobile Safari|t13d2013h2_a09f3c656075|iPhone|n5043|H1|k1|30000F36|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.3
+K6|iOS|Mobile Safari|t13d2014h2_a09f3c656075|iPhone|n648|H0|k1|30000F36|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.3
+K6|Android|Chrome Mobile|t13d2013h2_a09f3c656075|Linux armv81|n6|H0|k1|FDED3FA5|Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.3
+K6|Android|Samsung Browser|t13d2013h2_a09f3c656075|Linux armv81|n3|H0|k1|FDED3FA5|Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/31.0 Chrome/148.0.0.0
+P1a|Android|Chrome Mobile|t13d1517h2_8daaf6152771|Win32|n2827|H1|k6|30000F36|Mozilla/5.0 (Linux; Android 15; SM-S931B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Mobile Safar
+P1a|Android|Chrome Webview|t13d1517h2_8daaf6152771|Win32|n1913|H100|k4|30000F36|Mozilla/5.0 (Linux; Android 13; 23049PCD8G Build/TKQ1.221114.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) V
+P1a|Android|Chrome Webview|t13d2713h2_c42a7efa14d1|iPhone|n716|H79|k1|56938EF5|Mozilla/5.0 (Linux; Android 12; ZTE Blade A511 Build/LMY47D; wv) AppleWebKit/537.36 (KHTML, like Gecko) Versio
+P1a|Android|Chrome Webview|t13d2713h2_c42a7efa14d1|Win32|n293|H84|k1|56938EF5|Mozilla/5.0 (Linux; Android 12; Pixel 4 XL Build/3.26.2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.
+P1i|iOS|Mobile Safari|t12d280700_b75078996b15|Win32|n1168|H100|k1|56938EF5|Mozilla/5.0 (iPhone; CPU iPhone OS 17_6_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E14
+P1i|iOS|Mobile Safari|t13d2713h2_c42a7efa14d1|Win32|n392|H100|k1|56938EF5|Mozilla/5.0 (iPhone; CPU iPhone OS 26_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+P1i|iOS|Mobile Safari|t12d300600_26d8f6c067ce|Win32|n181|H100|k1|56938EF5|Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+P1i|iOS|Mobile Safari|q13d0311h3_55b375c5d22e|Linux x86_64|n99|H100|k4|9F6770A0|Mozilla/5.0 (iPhone; CPU iPhone OS 16_7_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0
+P1m|OS X|Safari|t13d2014h2_a09f3c656075|iPhone|n2987|H12|k1|30000F36|Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/6
+P1m|OS X|Chrome|t13d1516h2_8daaf6152771|Linux x86_64|n501|H98|k21|9FB8A1A8|Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/53
+P1m|OS X|Chrome|q13d0311h3_55b375c5d22e|Linux x86_64|n145|H91|k9|9F6770A0|Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari
+P1m|OS X|Safari|t13d2914h1_723694b0fccc|Linux x86_64|n136|H100|k2|430FF2C3|Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/6
+P1p|iPadOS|Mobile Safari|t12d280700_b75078996b15|iPhone|n4049|H80|k1|56938EF5|Mozilla/5.0 (iPad; CPU OS 15_1_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+P1p|iPadOS|Mobile Safari|t12d280700_b75078996b15|Win32|n1689|H87|k1|56938EF5|Mozilla/5.0 (iPad; CPU OS 15_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+P1p|iPadOS|Mobile Safari|t13d2713h2_c42a7efa14d1|iPhone|n1229|H81|k1|56938EF5|Mozilla/5.0 (iPad; CPU OS 17_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+P1p|iPadOS|Mobile Safari|t12d300600_26d8f6c067ce|iPhone|n673|H78|k1|56938EF5|Mozilla/5.0 (iPad; CPU OS 17_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148
+P1w|Windows|Chrome|t13d1517h2_8daaf6152771|iPhone|n3269|H100|k2|56938EF5|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.4567.89 Safari/5
+P1w|Windows|Chrome|t13d1516h2_8daaf6152771|Linux x86_64|n2438|H99|k34|9FB8A1A8|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Safari/5
+P1w|Windows|Chrome|q13d0311h3_55b375c5d22e|Linux x86_64|n1654|H87|k40|AD73B601|Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.7922.34 Safari/5
+P1w|Windows|Chrome|q13d0312h3_55b375c5d22e|Linux x86_64|n1408|H100|k16|430FF2C3|Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
