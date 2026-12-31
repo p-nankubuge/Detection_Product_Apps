@@ -1,5 +1,7 @@
 # Similarity check + per-field checks, compared with today's DI (31 Dec 2026)
 
+> **Note (31 Dec, later):** this first run mixed single-field (layer 2) and cross-field (layer 3) rules. See `layers_value_add.md` for the run that separates the steps.
+
 ## The question
 
 Every session gets three opinions. If we combine the two new ones, do we pick out fraud better than today's DI does?
