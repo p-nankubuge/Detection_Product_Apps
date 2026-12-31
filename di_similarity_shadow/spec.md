@@ -189,6 +189,10 @@ Windows + Microsoft Basic Render Driver is **not** impossible (remote desktop / 
 
 Strong: N1 desktop (UA OS ≠ DI OS column, naming pairs excluded), K1 mobile (Chromium UA + ALPN `h1` / none), K4s (iPhone / iPad non-CriOS UA + cipher hash `8daaf6152771`). Medium: K1 desktop, K2 (browser UA + TLS ≤ 1.2), K4c, K5 mobile. The claimed OS for these checks comes from the UA string.
 
+### JA4 shape vs browser family (D-30, proposed 31 Dec): Strong / Medium only
+
+Shape = JA4 chars 1-4 + ALPN + cipher hash. Reference per UA browser family = shapes >= 0.1% of the family's non-High sessions on >= 5 keys, rebuilt on a rolling window. Out of reference: Strong for iOS Safari / WebKit, Android Chrome, Mac Safari; Medium for desktop Chrome / Firefox / Opera, Android WebView / Samsung / Edge-Opera, iOS Chrome / Edge / Firefox; Neutral for desktop Edge and Android Firefox. Skip TCP JA4s with the QUIC cipher hash `55b375c5d22e` (customer proxies).
+
 ### List C: impossible TLS (JA4) × OS / browser
 Skip on proxy keys and sessions with no JA4.
 

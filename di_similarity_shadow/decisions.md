@@ -2,7 +2,21 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
-## 31 Dec 2026 (latest): combination check 3 (hardware consistency)
+## 31 Dec 2026 (latest): combination check 4 (JA4 shape vs browser family)
+
+### D-30. Per-browser-family JA4 reference (PROPOSED, awaiting user)
+
+- **What:** For each browser family in the UA, the reference is the set of JA4 shapes (JA4 chars 1-4 + ALPN + cipher hash) that are >= 0.1% of that family's non-High sessions and appear on >= 5 keys. A session whose shape is not in its family's reference is flagged. Graded both ways: reference 12 Nov tested on 3 Dec, and reference 3 Dec tested on 12 Nov.
+- **No Bad:** the reference is learned from data, not from logic (D-25). The logic contradictions are already Bad in D-28 (K3).
+- **Proposed Strong:** out of reference for iOS Safari / WebKit (lift 1.57 / 1.84, keys up 8/11, 12/14), Android Chrome (1.63 / 1.93, 4/7, 4/8) and Mac Safari (5.05 / 2.76, 7/8, 7/11). All mobile together is also Strong (1.58 / 1.83, 11/15, 15/20).
+- **Proposed Medium:** desktop Chrome (2.43 / 3.36, but only 17/44 and 21/49 keys), desktop Firefox, desktop Opera, Android WebView, Samsung Internet, Android Edge / Opera, iOS Chrome / Edge / Firefox.
+- **Proposed Neutral:** desktop Edge (0.22 / 0.54: many clean background-connection shapes) and Android Firefox (too few sessions).
+- **Always skipped:** TCP JA4s with the QUIC cipher hash `55b375c5d22e` (Pinterest and Adobe ARP K8 proxies relay QUIC over TCP: 0-3% High, 95-99% verified), non-browser UAs, and the proxy keys.
+- **Options not taken:** a fixed hand-written map (goes stale with each browser release); including the extension hash (it changes every release); building the reference from verified sessions only (too little data on keys that rarely challenge).
+- **Revisit if:** a browser release makes a family's flag rate jump (rebuild the reference on a rolling 7 days), or truth data shows the desktop Chrome flag is cleaner than the proxy suggests.
+- **Results:** `results/2026-12-31_combo-ja4-family/`.
+
+## 31 Dec 2026: combination check 3 (hardware consistency)
 
 ### D-29. GPU vs browser / cores / mobile flag / touch / screen (DECIDED, user 31 Dec)
 
