@@ -4,7 +4,7 @@ Choices made while building the shadow evaluator, with the alternatives consider
 
 ## 31 Dec 2026 (latest): combination check 3 (hardware consistency)
 
-### D-29. GPU vs browser / cores / mobile flag / touch / screen (PROPOSED, awaiting user)
+### D-29. GPU vs browser / cores / mobile flag / touch / screen (DECIDED, user 31 Dec)
 
 - **No new Bad.** The clear hardware contradictions are already Bad in D-27 (WebGL) and D-28 (platform).
 - **Proposed Strong:** H2 mobile, a Safari UA with an `ANGLE (` renderer (97% / 94% High, keys up 6/7 and 3/5). This is a candidate for Bad if the user is sure Safari never reports ANGLE strings.
@@ -16,6 +16,7 @@ Choices made while building the shadow evaluator, with the alternatives consider
   - H3, Apple M-chip Chrome with < 8 cores (premise doesn't hold: real Macs do it);
   - H8, Android with 1 core (one key).
 - **Proposed Neutral:** H5 (Android phone GPU + wide screen: tablets, DeX), H6 (phone GPU without touch: TV boxes).
+- **Decided (user, 31 Dec):** **H2 is Bad** on mobile and desktop: a Safari UA with an `ANGLE (` renderer; Safari never reports ANGLE strings. The rest is as proposed.
 - **Results:** `results/2026-12-31_combo-hardware/`.
 
 ## 31 Dec 2026: combination check 2 (UA × JA4 / platform / DI OS)

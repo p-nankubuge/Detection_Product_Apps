@@ -184,6 +184,7 @@ Windows + Microsoft Basic Render Driver is **not** impossible (remote desktop / 
 | P1a | Android UA, platform `Win32` / `Win64` / `MacIntel` / `iPhone` / `iPad` |
 | P1l | Linux / ChromeOS UA, platform `Win32` / `Win64` / `MacIntel` / `iPhone` / `iPad` |
 | P1m′ | Mac UA, platform not `MacIntel`, except platform `iPhone` with an Apple GPU (iPhone "Request Desktop Website") |
+| H2 | Safari UA (`Version/… Safari/`, no Chrome / CriOS / FxiOS / EdgiOS / Android) with a WebGL renderer starting `ANGLE (` (D-29, decided 31 Dec) |
 | K3 | Apple TLS cipher hash (`a09f3c656075` / `2802a3db6c62`, TCP) with a Windows / Linux / ChromeOS / Android UA (C1 on the UA OS) |
 
 Strong: N1 desktop (UA OS ≠ DI OS column, naming pairs excluded), K1 mobile (Chromium UA + ALPN `h1` / none), K4s (iPhone / iPad non-CriOS UA + cipher hash `8daaf6152771`). Medium: K1 desktop, K2 (browser UA + TLS ≤ 1.2), K4c, K5 mobile. The claimed OS for these checks comes from the UA string.
