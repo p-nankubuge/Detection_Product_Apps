@@ -4,7 +4,7 @@
                  -> partial step 3, kept for now, to be reviewed when step 3 is redone exhaustively.
 Cross-field rules are tagged with a lower-case grade letter. Output per session: nb/ns/nm over ALL rules,
 nb2/ns2/nm2 over single-field rules only. Verdict cut-offs as D-33.
-Usage: python3 build_fv.py <marker> <key:day[:s]> ...   (':s' = labelled sessions + 1/256 sample, for very large keys)
+Usage: python3 build_fv.py <marker> <key:day[:s|:t]> ...   (':s' = labelled sessions + 1/256 sample; ':t' = 1/10 sample by session-id digit)
 """
 import sys, re, datetime
 sys.path.insert(0, __file__.rsplit('/',1)[0])
@@ -23,8 +23,8 @@ mk, kds = sys.argv[1], sys.argv[2:]
 def nxt(d, n=1): return (datetime.date.fromisoformat(d)+datetime.timedelta(days=n)).isoformat()
 parts=[]; byk={}
 for kd in kds:
-    k, d, *o = kd.split(':'); byk.setdefault((k, bool(o and o[0]=='s')), []).append(d)
-for (k, smp), ds in byk.items():
+    k, d, *o = kd.split(':'); byk.setdefault((k, bool(o and o[0]=='s'), bool(o and o[0]=='t')), []).append(d)
+for (k, smp, tsm), ds in byk.items():
     ds=sorted(ds)
     w = (f"p.public_key = '{k}' AND p.session_last_timestamp >= '{ds[0]}' AND p.session_last_timestamp < '{nxt(ds[-1])} 06:00:00'"
          f" AND TO_DATE(p.session_ts) IN ('" + "','".join(ds) + "')")
@@ -32,6 +32,9 @@ for (k, smp), ds in byk.items():
         d=ds[0]; assert len(ds)==1
         w += (f" AND (MOD(ABS(HASH(p.session)),256) = 0 OR p.session IN (SELECT arkose_session_id FROM ARK_PROD.STARFLEET.TRUTH_DATA_HISTORY"
               f" WHERE public_key = '{k}' AND year = 2026 AND month IN ({int(d[5:7])},{int(d[5:7])+1}) AND session_create_timestamp >= '{d}' AND session_create_timestamp < '{nxt(d)}'))")
+    if tsm:
+        # ':t' = 1/10 sample by a session-id digit, the same rule Athena can apply (risk_band_assessments FP lists)
+        w += " AND SUBSTR(SPLIT_PART(p.session,'.',2),3,1) = '0'"
     parts.append(f"({w})")
 k0, d0 = kds[0].split(':')[:2]
 sql = build_sql.build(d0, '2026-12-03', 'sess', key=k0)
