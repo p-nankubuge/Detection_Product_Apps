@@ -1,5 +1,7 @@
 # Combination check 4: JA4 shape vs browser family (31 Dec 2026)
 
+> **Decided (user, 31 Dec):** as proposed (D-30). The skip rule is widened to match the pass-through proxy definition in `CLAUDE.md`: TCP JA4 with cipher hash `55b375c5d22e` or ALPN `h3`. The runs below skipped only the cipher-hash case.
+
 Read-only. Data: `ARK_PROD.STARFLEET.PROD_INT_SESSION_SUMMARY`, 1/32 sample, QA key and Payoneer proxy keys excluded, DI-signature sessions with a JA4 only. Dates: 12 Nov and 3 Dec 2026. Framework: D-25. Spec items: C4 / N10.
 
 ## Plain-language idea
