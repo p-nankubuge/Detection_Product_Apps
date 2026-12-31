@@ -1,0 +1,12 @@
+ch n480 k56 H2 V86 :: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36
+ch n326 k15 H85 V96 :: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36
+ch n157 k4 H0 V11 :: Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36
+ch n139 k27 H1 V88 :: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36
+ch n114 k28 H0 V87 :: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/111.0.0.0 Mobile Safari/537.36
+ch n112 k24 H3 V78 :: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Mobile Safari/537.36
+wv n1927 k1 H100 V0 :: Mozilla/5.0 (Linux; Android 13; 23049PCD8G Build/x; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/119.0.6045.163 Mobile Safari/537.36
+wv n128 k1 H0 V96 :: Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/132.0.0.0 Mobile Safari/537.36
+wv n93 k1 H0 V52 :: Mozilla/5.0 (Linux; Android 16; PLR110 Build/x; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.6099.230 Mobile Safari/537.36
+wv n81 k3 H1 V0 :: Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/x; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36
+wv n72 k1 H100 V0 :: Mozilla/5.0 (Linux; Android 12; V2199A Build/x; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/128.0.6613.146 Mobile Safari/537.36
+wv n71 k2 H0 V100 :: Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro Build/x; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/133.0.6943.39 Mobile Safari/537.36

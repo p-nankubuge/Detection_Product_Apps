@@ -1,0 +1,11 @@
+current(p90 non-High)=158
+chrome_app a_lag0-3 n153344 keys167 x1.02 up0/106 H12
+chrome_app b_lag4-12 n12501 keys124 x0.69 up11/39 H9
+chrome_app c_lag13-24 n7966 keys105 x0.38 up7/28 H6
+chrome_app d_lag25-48 n14451 keys91 x1.11 up10/21 H32
+chrome_app e_lag49+ n5981 keys56 x1.22 up2/5 H37
+webview a_lag0-3 n485863 keys170 x1.01 up0/82 H38
+webview b_lag4-12 n4779 keys92 x0.30 up5/24 H7
+webview c_lag13-24 n6822 keys93 x0.36 up3/21 H11
+webview d_lag25-48 n20781 keys95 x1.01 up8/23 H43
+webview e_lag49+ n10241 keys52 x1.00 up3/10 H46
