@@ -4,7 +4,7 @@ Choices made while building the shadow evaluator, with the alternatives consider
 
 ## 31 Dec 2026 (latest): combination check 5 (browser version vs OS version)
 
-### D-31. Browser version impossible for the OS version (PROPOSED, awaiting user)
+### D-31. Browser version impossible for the OS version (DECIDED, user 31 Dec)
 
 - **What:** read the browser version and OS version from the UA, and flag a browser version newer than the last one released for that OS. Frozen UA parts are not checked: `NT 10.0`, `10_15_7`, `Android 10; K`, and iOS 26's `18_x`.
 - **Proposed Bad:**
@@ -19,6 +19,7 @@ Choices made while building the shadow evaluator, with the alternatives consider
 - **Proposed Strong, as its own label:** B0, a declared bot in a browser-style UA (Googlebot smartphone, GoogleOther, CloudVertexBot, DatadogSynthetics). 86-92% High; keys up 8/15, 6/12 desktop and 5/6, 4/5 mobile. This is honest automation, not a fake device. Letting it through is the customer's choice.
 - **Options not taken:** making V1 / V3 Bad (forks exist); a "future version" check (needs a dated release list).
 - **Revisit if:** a browser drops another OS (add a cut-off row), or truth data shows V1 is cleaner or dirtier than the proxy suggests.
+- **Decided (user, 31 Dec):** as proposed. V2 and V4a are Bad; V1, V3 and V5 are Medium; V4b is Neutral; B0 is Strong, as its own label.
 - **Results:** `results/2026-12-31_combo-browser-os-version/`.
 
 ## 31 Dec 2026: combination check 4 (JA4 shape vs browser family)

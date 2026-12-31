@@ -1,5 +1,7 @@
 # Combination check 5: browser version vs OS version (31 Dec 2026)
 
+> **Decided (user, 31 Dec):** as proposed (D-31).
+
 Read-only. Data: `ARK_PROD.STARFLEET.PROD_INT_SESSION_SUMMARY`, 1/32 sample, QA key excluded, DI-signature sessions only. Dates: 12 Nov and 3 Dec 2026. Framework: D-25. Spec item: N3. Everything is read from the UA string.
 
 ## Plain-language idea

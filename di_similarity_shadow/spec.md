@@ -185,9 +185,15 @@ Windows + Microsoft Basic Render Driver is **not** impossible (remote desktop / 
 | P1l | Linux / ChromeOS UA, platform `Win32` / `Win64` / `MacIntel` / `iPhone` / `iPad` |
 | P1m′ | Mac UA, platform not `MacIntel`, except platform `iPhone` with an Apple GPU (iPhone "Request Desktop Website") |
 | H2 | Safari UA (`Version/… Safari/`, no Chrome / CriOS / FxiOS / EdgiOS / Android) with a WebGL renderer starting `ANGLE (` (D-29, decided 31 Dec) |
+| V2 | Chromium version newer than the last released for the macOS version in the UA (≤ 10.10: 87; 10.11–10.12: 103; 10.13–10.14: 116; 10.15 not written `10_15_7`: 128) (D-31, decided 31 Dec) |
+| V4a | iOS Safari (`Version/… Mobile/… Safari/`) with `Version/` major newer than the iOS major, except Safari 26+ on iOS 18 / 19 (frozen) (D-31, decided 31 Dec) |
 | K3 | Apple TLS cipher hash (`a09f3c656075` / `2802a3db6c62`, TCP) with a Windows / Linux / ChromeOS / Android UA (C1 on the UA OS) |
 
 Strong: N1 desktop (UA OS ≠ DI OS column, naming pairs excluded), K1 mobile (Chromium UA + ALPN `h1` / none), K4s (iPhone / iPad non-CriOS UA + cipher hash `8daaf6152771`). Medium: K1 desktop, K2 (browser UA + TLS ≤ 1.2), K4c, K5 mobile. The claimed OS for these checks comes from the UA string.
+
+### Browser version vs OS version (D-31, decided 31 Dec): Medium / Strong
+
+Medium: V1 Chromium > 49 on Windows XP / Vista or > 109 on Windows 7 / 8 / 8.1; V3 Firefox > 52 on XP / Vista, > 115 on Windows 7–8.1 or macOS 10.12–10.14, > 78 on macOS ≤ 10.11; V5 Chromium > 81 / 95 / 106 / 119 / 138 on Android ≤ 4 / 5 / 6 / 7 / 8–9. Neutral: iOS Safari older than iOS. Strong, as its own label: B0, a declared bot (`bot`, `compatible;`, `Synthetics`, `GoogleOther`, `crawler`, `spider`) in a browser-style UA. Declared bots are excluded from V1–V5.
 
 ### JA4 shape vs browser family (D-30, decided 31 Dec): Strong / Medium only
 
