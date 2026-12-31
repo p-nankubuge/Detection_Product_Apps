@@ -18,6 +18,7 @@ Reference tables are shared by several agents: report that one is stale, never r
 
 Known false-positive traps:
 - Mac Chrome is split into mac-chrome-ua-safari-tls because other keys show passed traffic with it.
+- Passed hits on other keys were reviewed in December 2026: see README, False-positive review.
 
 Limits: SELECT queries only, always filtered on `ymdh`. Report totals, never raw sessions or IPs.
 Never create or change a telltale. "Passed" means let through without a challenge, not proven human.

@@ -3,5 +3,9 @@
   {"name": "real Windows Chrome", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__ja4_hash": "t13d1517h2_8daaf6152771_937be626dbce"}},
   {"name": "Chrome on iPhone really uses Apple TLS", "expect": false, "row": {"os": "iOS", "browser_name": "Chrome Mobile iOS", "cdn__ja4_hash": "t13d2013h1_a09f3c656075_7f0f34a4126d"}},
   {"name": "Mac Chrome goes to the watch agent", "expect": false, "row": {"os": "OS X", "browser_name": "Chrome", "cdn__ja4_hash": "t13d2013h1_a09f3c656075_7f0f34a4126d"}},
-  {"name": "JA4 missing", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0"}}
+  {"name": "JA4 missing", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0"}},
+  {"name": "Real iPhone whose user agent says Windows", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__ja4_hash": "q13d0311h3_55b375c5d22e_f2a83c8e78ae", "webgl_unmasked_renderer": "Apple GPU"}},
+  {"name": "Windows PC behind a school web filter", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__ja4_hash": "t13d1311h2_f57a46bbacb6_e7c285222651", "webgl_unmasked_renderer": "ANGLE (Intel, Intel(R) UHD Graphics Direct3D11 vs_5_0 ps_5_0)"}},
+  {"name": "Windows PC behind an office proxy, no HTTP/2", "expect": false, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__ja4_hash": "t13d131100_f57a46bbacb6_f50d94e863eb", "webgl_unmasked_renderer": "ANGLE (Intel, Intel(R) UHD Graphics Direct3D11 vs_5_0 ps_5_0)"}},
+  {"name": "Windows Chrome on real Safari's 13-cipher handshake", "expect": true, "row": {"os": "Windows", "browser_name": "Chrome", "browser_version": "159.0", "cdn__ja4_hash": "t13d1313h2_f57a46bbacb6_7f0f34a4126d", "webgl_unmasked_renderer": "ANGLE (Intel, Intel(R) UHD Graphics Direct3D11 vs_5_0 ps_5_0)"}}
 ]

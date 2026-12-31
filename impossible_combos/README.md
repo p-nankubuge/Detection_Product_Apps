@@ -17,7 +17,7 @@ Measured on 22 single hours between Nov 14 and Dec 23, 2026, on one attacked SMS
 | Agent | Peak | Passed | Background | Status |
 |---|---|---|---|---|
 | `browser-version-from-future` | 7.3% | 31,231 | 0.001% | candidate |
-| `chrome-ua-safari-tls` | 20.9% | 135,766 | 0.016% | candidate |
+| `chrome-ua-safari-tls` | 20.0% | 133,520 | 0.008% | candidate, reviewed: see below |
 | `safari-ua-foreign-tls` | 1.2% | 2,745 | 0.027% | candidate |
 | `firefox-ua-foreign-tls` | 14.5% | 82,498 | 0.036% | candidate |
 | `non-windows-ua-windows-gpu` | 30.3% | 9,533 | 0.052% | candidate |
@@ -30,6 +30,33 @@ Measured on 22 single hours between Nov 14 and Dec 23, 2026, on one attacked SMS
 
 `candidate` means worth a false-positive review. `watch` means alert on jumps only.
 Agents overlap, so do not add their counts together.
+
+## False-positive review: `chrome-ua-safari-tls`
+
+Reviewed Dec 31, 2026 on 20 hours, five of them (Dec 24 to 30) never used before. Its table row uses these hours.
+
+Half of the passed sessions it flagged on other keys looked like real people. Two exclusions remove them:
+
+| Removed | Passed, other keys | Why |
+|---|---|---|
+| Apple graphics chip | 2,803 | Apple platform, graphics and TLS all agree. Only the user agent is wrong. |
+| `f57a46bbacb6` ciphers with 10 to 12 ciphers | 1,646 | Real Safari sends 13 or 14. These include school networks. The table had matched on the cipher list alone. |
+
+| | Before | After |
+|---|---|---|
+| Passed on other keys | 8,968 (0.017%) | 4,519 (0.008%) |
+| Passed on other keys, five new hours | 2,925 (0.024%) | 2,157 (0.018%) |
+| Passed on the attacked key | 133,957 | 133,520 |
+| All hits on the attacked key | 371,957 | 269,433 |
+
+- **What is left looks automated.** Three keys hold 4,298 of the 4,519. The largest (3,506) shows about 10 graphics
+  cards and 2 Chrome versions across some 2,000 IPs. That key passes everyone, so passing proves nothing there.
+- **Not settled:** 78 sessions on one support-site key are varied enough to be real people.
+- **Cost:** 102,102 hits from one Nov 28 wave are no longer flagged. All but 103 of them had been challenged anyway.
+- **Bypass:** an attacker who also fakes an Apple graphics chip is excluded here. On Windows,
+  `windows-ua-non-windows-gpu` flags that. On Android and Linux, nothing does.
+- **Same flaw elsewhere:** `mac-chrome-ua-safari-tls` and `firefox-ua-foreign-tls` use the same cipher match and have
+  not been corrected.
 
 ## Use one agent
 

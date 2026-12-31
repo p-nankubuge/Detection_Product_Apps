@@ -155,6 +155,7 @@ FIELDS = {
     "os": (["os"], lambda: "os", lambda r: _text(r, "os")),
     "browser_major": (["browser_version"], lambda: MAJOR_SQL, _major),
     "family": (["browser_name", "os"], _family_sql, _family),
+    "ja4": (["cdn__ja4_hash"], lambda: "NULLIF(cdn__ja4_hash, '')", lambda r: _text(r, "cdn__ja4_hash")),
     "ja4_owner": (["cdn__ja4_hash"], _ja4_owner_sql, _ja4_owner),
     "gpu": (["webgl_unmasked_renderer"], lambda: "NULLIF(webgl_unmasked_renderer, '')",
             lambda r: _text(r, "webgl_unmasked_renderer")),
