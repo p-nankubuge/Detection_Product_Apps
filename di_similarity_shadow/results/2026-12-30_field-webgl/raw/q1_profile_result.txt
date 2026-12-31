@@ -1,0 +1,90 @@
+A oth n47819 H70% distinct: hash 160 rest 312 rnd 264 | rnd none 13773
+A mob n1423189 H17% distinct: hash 1488 rest 1368 rnd 777 | rnd none 195572
+A desk n1280939 H14% distinct: hash 1095 rest 12789 rnd 10552 | rnd none 70742
+B ver: 1626755 H12% WebGL 1.0 (OpenGL ES 2.0 Chromium)
+B ver: 844760 H4% WebGL 1.0
+B ver: 279870 H85% --
+B ver: 457 H28% WebGL 2.0 (OpenGL ES 3.0 Chromium)
+B ver: 24 H17% WebGL 1.0 (OpenGL)
+B ver: 13 H31% WebGL 1.0 (OpenGL Chromium)
+C glsl: 1626774 H12% WebGL GLSL ES 1.0 (OpenGL ES GLSL ES 1.0 Chromium)
+C glsl: 767953 H3% WebGL GLSL ES 1.0 (1.0)
+C glsl: 279870 H85% --
+C glsl: 76659 H14% WebGL GLSL ES 1.0
+C glsl: 439 H28% WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)
+C glsl: 71 H0% WebGL GLSL ES 1.0 (1.20)
+D md oth: 21863 H73% 8192,8192
+D md oth: 13773 H90% --,--
+D md oth: 8708 H42% 16384,16384
+D md oth: 2819 H56% 32767,32767
+D md oth: 559 H1% 16383,16383
+D md oth: 78 H3% 4096,4096
+D md mob: 976774 H5% 16384,16384
+D md mob: 195568 H90% --,--
+D md mob: 173113 H5% 16383,16383
+D md mob: 38207 H29% 8192,8192
+D md mob: 10981 H62% 32767,32767
+D md mob: 10436 H2% 65536,65536
+D md desk: 851981 H9% 32767,32767
+D md desk: 282426 H6% 16384,16384
+D md desk: 70705 H69% --,--
+D md desk: 65560 H59% 8192,8192
+D md desk: 5332 H14% 16383,16383
+D md desk: 3968 H10% 32768,32768
+E vnd: 770006 H3% Apple Inc.
+E vnd: 514396 H7% Google Inc. (Intel)
+E vnd: 280052 H85% --
+E vnd: 197314 H14% Qualcomm
+E vnd: 191243 H13% Google Inc. (NVIDIA)
+E vnd: 158268 H6% ARM
+E vnd: 140462 H13% Google Inc. (AMD)
+E vnd: 128963 H7% Google Inc. (Apple)
+E vnd: 80650 H74% Google Inc. (Google)
+E vnd: 72109 H3% Google Inc. (Qualcomm)
+E vnd: 58597 H4% Google Inc. (ARM)
+E vnd: 39113 H10% Google Inc. (Microsoft)
+F fam x os: 805495 H9% angle-d3d / Windows
+F fam x os: 645981 H1% apple-gpu-masked / iOS
+F fam x os: 374673 H10% mobile-gpu / Android
+F fam x os: 179578 H97% none / Android
+F fam x os: 165806 H3% angle-gl/vk / Android
+F fam x os: 141605 H7% angle-metal / OS X
+F fam x os: 95304 H1% apple-gpu-masked / OS X
+F fam x os: 56434 H29% software / Windows
+F fam x os: 54069 H72% none / Windows
+F fam x os: 30407 H71% software / GNU/Linux
+F fam x os: 15903 H16% none / iOS
+F fam x os: 13851 H35% apple-gpu-masked / iPadOS
+F fam x os: 13332 H3% angle-gl/vk / Chrome OS
+F fam x os: 12584 H13% desktop-gpu-plain / GNU/Linux
+F fam x os: 11598 H7% angle-gl/vk / GNU/Linux
+F fam x os: 10198 H70% none / GNU/Linux
+F fam x os: 9385 H1% other / Windows
+F fam x os: 8827 H76% software / Android
+F fam x os: 7217 H3% angle-gl/vk / OS X
+F fam x os: 6356 H48% none / OS X
+F fam x os: 5001 H35% angle-d3d / Android
+F fam x os: 4518 H78% apple-gpu-masked / Android
+F fam x os: 3256 H11% desktop-gpu-plain / Windows
+F fam x os: 3102 H75% software / OS X
+F fam x os: 3020 H3% apple-silicon / OS X
+F fam x os: 2460 H88% angle-d3d / iPadOS
+F fam x os: 2421 H98% angle-d3d / iOS
+F fam x os: 2248 H79% angle-gl/vk / Windows
+F fam x os: 2181 H1% other / OS X
+F fam x os: 2178 H3% other / Android
+F fam x os: 2135 H100% apple-silicon / Windows
+F fam x os: 2110 H100% apple-gpu-masked / Windows
+F fam x os: 2047 H10% desktop-gpu-plain / OS X
+F fam x os: 1527 H98% software / iOS
+F fam x os: 1329 H0% mobile-gpu / Fire OS
+F fam x os: 1298 H4% angle-d3d / GNU/Linux
+F fam x os: 1280 H99% mobile-gpu / Windows
+G bits: 1919470 H6% 16,16,16,16
+G bits: 280043 H85% --,--,--,--
+G bits: 225245 H5% 16,16,32,16
+G bits: 181965 H38% 16,32,16,32
+G bits: 46636 H5% 16,64,32,64
+G bits: 25769 H11% --,16,16,16
+G bits: 20023 H80% 16,16,1024,16
+G bits: 16681 H5% 16,128,32,128

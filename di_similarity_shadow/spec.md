@@ -165,6 +165,34 @@ SwiftShader (incl. `ANGLE (Google, Vulkan … SwiftShader Device (Subzero) …)`
 
 Windows + Microsoft Basic Render Driver is **not** impossible (remote desktop / VDI).
 
+**Additions from the WebGL field check (D-27, decided by the user on 31 Dec): Bad.**
+
+| OS | Impossible renderer |
+|---|---|
+| Any non-Windows OS | Direct3D renderer (`ANGLE (… Direct3D …)` / `D3D`) |
+| Windows, Android, Linux, ChromeOS | Apple GPU, Apple M-chip, `ANGLE (Apple, …)` |
+| iOS, iPadOS, macOS | Mobile GPU (Adreno, Mali, PowerVR, Xclipse, Immortalis, Maleoon) |
+| Windows | Mobile GPU **without** ANGLE (Windows-on-ARM through ANGLE is real) |
+| Firefox or Safari UA | WebGL version text containing `Chromium` |
+
+### List D: impossible UA × platform / TLS (D-28, decided 31 Dec): Bad
+
+| # | Rule |
+|---|---|
+| P1w | Windows UA, navigator.platform not `Win…` |
+| P1i | iPhone / iPad UA, platform not `iPhone` / `iPod` / `iPad` / `MacIntel` |
+| P1a | Android UA, platform `Win32` / `Win64` / `MacIntel` / `iPhone` / `iPad` |
+| P1l | Linux / ChromeOS UA, platform `Win32` / `Win64` / `MacIntel` / `iPhone` / `iPad` |
+| P1m′ | Mac UA, platform not `MacIntel`, except platform `iPhone` with an Apple GPU (iPhone "Request Desktop Website") |
+| H2 | Safari UA (`Version/… Safari/`, no Chrome / CriOS / FxiOS / EdgiOS / Android) with a WebGL renderer starting `ANGLE (` (D-29, decided 31 Dec) |
+| K3 | Apple TLS cipher hash (`a09f3c656075` / `2802a3db6c62`, TCP) with a Windows / Linux / ChromeOS / Android UA (C1 on the UA OS) |
+
+Strong: N1 desktop (UA OS ≠ DI OS column, naming pairs excluded), K1 mobile (Chromium UA + ALPN `h1` / none), K4s (iPhone / iPad non-CriOS UA + cipher hash `8daaf6152771`). Medium: K1 desktop, K2 (browser UA + TLS ≤ 1.2), K4c, K5 mobile. The claimed OS for these checks comes from the UA string.
+
+### JA4 shape vs browser family (D-30, proposed 31 Dec): Strong / Medium only
+
+Shape = JA4 chars 1-4 + ALPN + cipher hash. Reference per UA browser family = shapes >= 0.1% of the family's non-High sessions on >= 5 keys, rebuilt on a rolling window. Out of reference: Strong for iOS Safari / WebKit, Android Chrome, Mac Safari; Medium for desktop Chrome / Firefox / Opera, Android WebView / Samsung / Edge-Opera, iOS Chrome / Edge / Firefox; Neutral for desktop Edge and Android Firefox. Skip TCP JA4s with the QUIC cipher hash `55b375c5d22e` (customer proxies).
+
 ### List C: impossible TLS (JA4) × OS / browser
 Skip on proxy keys and sessions with no JA4.
 

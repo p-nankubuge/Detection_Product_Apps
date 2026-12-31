@@ -1,0 +1,24 @@
+mob total n1405459 ; desk total n1268266 ; oth total n34146
+93 ref pairs
+J1_not_in_family_ref desk n47724 keys176 x2.60 up21/57 H53
+J1_not_in_family_ref mob n38319 keys104 x1.58 up11/15 H78
+J1f_and_chrome mob n7973 keys39 x1.63 up4/7 H69
+J1f_and_edge_opera mob n384 keys5 x1.34 up0/1 H51
+J1f_and_firefox mob n22 keys4 x0.41 up0/0 H9
+J1f_and_samsung mob n366 keys10 x1.28 up0/2 H54
+J1f_and_webview mob n10162 keys39 x1.57 up3/5 H76
+J1f_desk_chrome desk n37594 keys160 x2.43 up17/44 H53
+J1f_desk_edge desk n3097 keys90 x0.22 up2/25 H3
+J1f_desk_firefox desk n2267 keys82 x3.04 up4/11 H51
+J1f_desk_opera desk n39 keys14 x1.55 up0/0 H44
+J1f_ios_chrome mob n164 keys14 x1.37 up0/1 H70
+J1f_ios_edge mob n67 keys11 x1.20 up0/1 H51
+J1f_ios_firefox mob n95 keys5 x3.84 up2/2 H83
+J1f_ios_webkit mob n19086 keys76 x1.57 up8/11 H83
+J1f_mac_safari desk n4727 keys64 x5.05 up7/8 H91
+J1t13_not_in_ref_tls13 desk n45737 keys174 x2.68 up21/56 H55
+J1t13_not_in_ref_tls13 mob n13321 keys96 x1.87 up10/15 H83
+J1u_unknown_shape desk n24417 keys153 x2.47 up22/52 H59
+J1u_unknown_shape mob n31832 keys79 x1.54 up8/12 H79
+J1x_other_family_shape desk n23307 keys113 x2.78 up6/20 H47
+J1x_other_family_shape mob n6487 keys59 x1.82 up7/9 H71

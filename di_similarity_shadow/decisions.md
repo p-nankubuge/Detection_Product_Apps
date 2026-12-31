@@ -2,7 +2,87 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
-## 30 Dec 2026 (latest): UA field
+## 31 Dec 2026 (latest): combination check 4 (JA4 shape vs browser family)
+
+### D-30. Per-browser-family JA4 reference (PROPOSED, awaiting user)
+
+- **What:** For each browser family in the UA, the reference is the set of JA4 shapes (JA4 chars 1-4 + ALPN + cipher hash) that are >= 0.1% of that family's non-High sessions and appear on >= 5 keys. A session whose shape is not in its family's reference is flagged. Graded both ways: reference 12 Nov tested on 3 Dec, and reference 3 Dec tested on 12 Nov.
+- **No Bad:** the reference is learned from data, not from logic (D-25). The logic contradictions are already Bad in D-28 (K3).
+- **Proposed Strong:** out of reference for iOS Safari / WebKit (lift 1.57 / 1.84, keys up 8/11, 12/14), Android Chrome (1.63 / 1.93, 4/7, 4/8) and Mac Safari (5.05 / 2.76, 7/8, 7/11). All mobile together is also Strong (1.58 / 1.83, 11/15, 15/20).
+- **Proposed Medium:** desktop Chrome (2.43 / 3.36, but only 17/44 and 21/49 keys), desktop Firefox, desktop Opera, Android WebView, Samsung Internet, Android Edge / Opera, iOS Chrome / Edge / Firefox.
+- **Proposed Neutral:** desktop Edge (0.22 / 0.54: many clean background-connection shapes) and Android Firefox (too few sessions).
+- **Always skipped:** TCP JA4s with the QUIC cipher hash `55b375c5d22e` (Pinterest and Adobe ARP K8 proxies relay QUIC over TCP: 0-3% High, 95-99% verified), non-browser UAs, and the proxy keys.
+- **Options not taken:** a fixed hand-written map (goes stale with each browser release); including the extension hash (it changes every release); building the reference from verified sessions only (too little data on keys that rarely challenge).
+- **Revisit if:** a browser release makes a family's flag rate jump (rebuild the reference on a rolling 7 days), or truth data shows the desktop Chrome flag is cleaner than the proxy suggests.
+- **Results:** `results/2026-12-31_combo-ja4-family/`.
+
+## 31 Dec 2026: combination check 3 (hardware consistency)
+
+### D-29. GPU vs browser / cores / mobile flag / touch / screen (DECIDED, user 31 Dec)
+
+- **No new Bad.** The clear hardware contradictions are already Bad in D-27 (WebGL) and D-28 (platform).
+- **Proposed Strong:** H2 mobile, a Safari UA with an `ANGLE (` renderer (97% / 94% High, keys up 6/7 and 3/5). This is a candidate for Bad if the user is sure Safari never reports ANGLE strings.
+- **Proposed Medium:**
+  - H2 desktop (few keys);
+  - H1, desktop Chromium UA with the WebKit-masked `Apple GPU`;
+  - H4, desktop GPU + mobile flag;
+  - H7, desktop GPU + mobile UA + touch;
+  - H3, Apple M-chip Chrome with < 8 cores (premise doesn't hold: real Macs do it);
+  - H8, Android with 1 core (one key).
+- **Proposed Neutral:** H5 (Android phone GPU + wide screen: tablets, DeX), H6 (phone GPU without touch: TV boxes).
+- **Decided (user, 31 Dec):** **H2 is Bad** on mobile and desktop: a Safari UA with an `ANGLE (` renderer; Safari never reports ANGLE strings. The rest is as proposed.
+- **Results:** `results/2026-12-31_combo-hardware/`.
+
+## 31 Dec 2026: combination check 2 (UA × JA4 / platform / DI OS)
+
+### D-28. UA × platform, UA × JA4, UA × DI OS (DECIDED, user 31 Dec)
+
+- **Context:** all six fields are graded (D-21 to D-27). The user said "move on", so the next step is checking pairs of fields against each other.
+- **Method change:** the claimed OS is taken from the UA string, not from `os_at_session_created`. That column disagrees with the UA in 0.37% of sessions (40% High), so the disagreement is its own check (N1).
+- **Proposed Bad (logic, data agrees):**
+  - P1w: Windows UA with a non-`Win` platform.
+  - P1i: iPhone / iPad UA with a non-Apple platform.
+  - P1a: Android UA with platform `Win32` / `MacIntel` / `iPhone` / `iPad`.
+  - P1l: Linux / ChromeOS UA with the same.
+  - P1m′: Mac UA with a non-`MacIntel` platform, **except** platform `iPhone` + Apple GPU. That exception is iPhone "Request Desktop Website": 14% High, 48% verified, kept as real.
+  - K3 = C1: Apple TLS with a non-Apple UA.
+- **Proposed Strong:** N1 desktop (UA OS ≠ DI OS, naming pairs excluded); K1 mobile (Chromium + `h1` / no ALPN); K4s (iPhone non-CriOS UA + Chrome cipher hash).
+- **Proposed Medium:** K1 desktop, K2 (TLS ≤ 1.2), K4c (CriOS + Chrome cipher hash), K5 mobile.
+- **Proposed Neutral:** K5 desktop, N1 mobile, P1im.
+- **Caution:** Firefox UAs carry the "Chrome" cipher hash `8daaf6152771` at normal risk, so cipher hash alone doesn't identify a browser. A per-browser JA4 family map (C4 / N10) is needed first.
+- **Decided (user, 31 Dec):** Bad, Strong, Medium and Neutral exactly as proposed above.
+- **Results:** `results/2026-12-31_combo-ua-ja4-platform/`.
+
+## 30 Dec 2026: WebGL field
+
+### D-27. WebGL field: Bad / Medium (DECIDED, user 31 Dec)
+
+- **Proposed Bad (logic):**
+  - WB1: software GPU (SwiftShader / llvmpipe) on iOS / iPadOS / Android / macOS. Already List B.
+  - WB2: Direct3D renderer on a non-Windows OS.
+  - WB3: Apple GPU / Apple M-chip / `ANGLE (Apple,` on Windows / Android / Linux / ChromeOS.
+  - WB4: mobile GPU (Adreno / Mali / PowerVR / Xclipse / Immortalis / Maleoon) on iOS / iPadOS / macOS, or on Windows without ANGLE. Windows-on-ARM through ANGLE stays allowed.
+  - WB5: Chromium-only WebGL version text under a Firefox or Safari UA.
+- **Data check (12 Nov / 3 Dec, 1/32):** most rows are 70–98% already High. The low rows are DI misses:
+  - Uber SMS K1 Firefox-UA cluster: 4% High, 100% challenged, 0% verified.
+  - Uber SMS K1 "Android" + RTX 4060 Ti: 59 UAs on 2 device_params.
+  - DoorDash ATM PoV K4: Linux + Direct3D. This is a single Windows-laptop profile (Arc 140T) claiming Linux, 27,750 sessions on 3 Dec, also on DoorDash Website K1. It is **not** the round-7 Ubuntu fleet: that one is on SwiftShader, with no shared dp + screen.
+- **Proposed Medium (proxy, D-25 cut-offs; none reached Strong on both dates):**
+  - software GPU on Windows / Linux (List A);
+  - WebGL missing (desktop, mobile);
+  - partly empty block (desktop);
+  - desktop Chromium without ANGLE;
+  - bits `16,16,1024,16` (mobile, one key, watch).
+- **Dropped:**
+  - vendor-vs-renderer mismatch: Neutral, mostly a parsing artifact;
+  - Chromium UA with non-Chromium WebGL text: mixes legacy Edge;
+  - odd max texture: too small to grade.
+- **Why WebGL missing is not Bad:** WebGL can really be off (driver blocklist, privacy settings, app WebViews).
+- **Decided (user, 31 Dec):** WB1–WB5 are **Bad**; the five proposed checks above are **Medium**; the dropped ones stay dropped.
+- **Results:** `results/2026-12-30_field-webgl/`.
+- **Revisit when:** a Bad check is seen firing on a real-device population, starting with Windows-on-ARM and DevTools mobile emulation by developers.
+
+## 30 Dec 2026: UA field
 
 ### D-26. UA field: Bad / Strong / Medium (PROPOSED, awaiting user)
 
@@ -23,6 +103,13 @@ Choices made while building the shadow evaluator, with the alternatives consider
 - **Round 4 (user: trace the Payoneer mobile cluster):** the cluster is real TikTok, SUGO and Soul in-app browsers. Our typo rule T1 misread app-added words (`app_version/`, `version/vc-`, `android/4362`) as misspellings. DI was right and the rule was wrong. Fix: check a word only when it starts the UA or follows a space or `(`, and is followed by `/` and a digit. T1 mobile drops from 395 / 376 to 17 / 25 sampled hits, and Payoneer drops to 0. The real misspellings that remain (`AppleWebkit`, `Andriod`, a whole UA in lower case) stay Bad. Proposed next: a lower-case `version`, `android` or `mobile` counts only when the whole UA is lower case.
 - **Round 5 (user: apply the lower-case fix, re-run q7–q9):** applied. T1 mobile hits are now 5 / 2 sampled (from 395 / 376 before any fix). It catches real misspellings only and stays Bad by logic. Per key on 3 Dec, UA-Bad falls from 21,062 to 20,761 sampled sessions, and 96% of them are already High. Payoneer K2 leaves the list. Strong is unchanged, and Medium gains 19 sessions.
 - **Round 6 (user: trace the Payoneer V8 desktop cluster):** 1,509 desktop sessions on 3 Dec (1,152 on 12 Nov), mostly `Windows NT 10.0; WOW64` with Chrome stuck at 132.0.0.0 on both dates, while normal traffic is at 157–158. They come from many machines and 98% are verified, but are challenged about twice as often as normal. This is a hard-coded UA from a tool (UA switcher, anti-detect browser or Chromium-based app). The same strings are 19% High on other keys. V8 fired correctly and **stays Strong**; it is a candidate for combinations with a second signal. No rule change.
+- **Round 7 (user: trace the DoorDash X11 Ubuntu cluster):** 9,553 sessions on DoorDash ATM PoV K4 (3 Dec) with a Chrome UA carrying Firefox's `Ubuntu` platform text. The fingerprint is machine-made: 3 screens with available = full size, 4 core counts, both split evenly, and 52 fingerprints for 9,553 sessions. 0% High, 90% verified: **an automated fleet DI misses today**, seen on this key only. V8 stays Strong alone. **Proposed** for the combinations step: V8 + desktop screen with available = full size + few fingerprints for the volume → Bad. Not yet measured on all keys.
+- **Round 8 (user: measure the V8 full-screen combination across all keys):**
+  - **FS alone is common.** About 20% of desktop sessions have it, with lift 1.9 / 1.7 and keys up 72/141 and 65/139, so it is **Medium**. ATM and kiosk keys have FS at 0% High.
+  - **90% of V8 is also FS.**
+  - **V8 + FS is the strongest Strong measured so far:** lift 4.57 / 4.65 and keys up 11/16 and 13/17.
+  - **V8 + FS + LOWVAR:** lift 7.10 / 4.89, keys up 9/12 and 11/14.
+  - **User clarified (settled):** combining signals into Bad is the job of the final combining step, which brings all the agents' outputs together. There, enough Strong (or even Medium) signals together result in Bad. This field phase only grades each check on its own. So **V8 stays Strong**, **FS (desktop) is Medium**, and LOWVAR is a variety signal. Their joint lift in q18 is evidence for the final combining step, not a grade set here. Bad in this phase stays logic-only (D-25).
 - **Full table:** `results/2026-12-30_field-ua/summary.md`.
 
 ## 30 Dec 2026: Bad by logic; Suspicious graded on all keys

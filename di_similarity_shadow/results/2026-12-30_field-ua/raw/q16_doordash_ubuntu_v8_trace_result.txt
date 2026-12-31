@@ -1,0 +1,28 @@
+A Nov other-desk n9154 H15.2% chal0.0% ver92.0% ja4s 203 dp+scr 1748
+A Dec ubuntu-chrome n9553 H0.1% chal0.0% ver89.8% ja4s 27 dp+scr 52
+A Dec other-desk n2456118 H19.0% chal0.0% ver96.3% ja4s 983 dp+scr 80652
+B ua: 9485 H0 ver8522 / Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+B ua: 21 H0 ver21 / Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+B ua: 21 H0 ver20 / Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36
+B ua: 18 H0 ver18 / Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36
+B ua: 6 H6 ver0 / Mozilla/5.0 (X11; Ubuntu; Linux i686 on x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/53.0.2820.59 Safari/537.36
+C ja4 ok: 859472 (35.0%) q13d0312h3_55b375c5d22e_178839b6cec1
+C ja4 ok: 258522 (10.5%) q13d0311h3_55b375c5d22e_653d80c3fe9d
+C ja4 ok: 209704 (8.5%) t13d3111h2_e8f1e7e78f70_5ac7197df9d2
+C ja4 ok: 106316 (4.3%) q13d0311h3_55b375c5d22e_f2a83c8e78ae
+C ja4 ub: 4184 (43.8%) q13d0312h3_55b375c5d22e_178839b6cec1
+C ja4 ub: 377 (3.9%) t13d1517h2_8daaf6152771_5cd47779f5c5
+C ja4 ub: 372 (3.9%) t13d1517h2_8daaf6152771_33f857a189cb
+C ja4 ub: 359 (3.8%) t13d1517h2_8daaf6152771_a323666e1952
+D os/br ub: 9553 Ubuntu / Chrome
+E scr ub: 3189 1280,720::1280,720
+E scr ub: 3160 1440,730::1440,730
+E scr ub: 3135 1920,1080::1920,1080
+E scr ub: 20 2560,1440::2560,1440
+F dp ub: 2423 Linux x86_64::0::1::24::8::1::1::0::1::0::0::0::1757D
+F dp ub: 2387 Linux x86_64::0::1::24::6::1::1::0::1::0::0::0::1757D
+F dp ub: 2377 Linux x86_64::0::1::24::4::1::1::0::1::0::0::0::1757D
+F dp ub: 2275 Linux x86_64::0::1::24::10::1::1::0::1::0::0::0::1757D
+G hours ub (Dec, UTC 0-23): 196,198,173,214,172,143,268,292,502,357,513,253,381,378,349,405,425,807,816,573,697,575,535,331
+H ub pb variants: 9547 / X11; Ubuntu; Linux x86_64 / C154.0.0.0..158.0.0.0
+H ub pb variants: 6 / X11; Ubuntu; Linux i686 on x86_64 / C53.0.2820.59..53.0.2820.59

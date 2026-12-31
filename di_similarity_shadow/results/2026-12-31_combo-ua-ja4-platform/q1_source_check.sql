@@ -1,0 +1,8 @@
+-- q1_source_check: Is the signature UA the same as ua_at_session_created, and is the signature OS the same as os_at_session_created? 1/256 sample, 3 Dec.
+-- Read-only. Table ARK_PROD.STARFLEET.PROD_INT_SESSION_SUMMARY, QA key excluded, DI-signature sessions only.
+WITH s AS (SELECT p.os_at_session_created AS os, p.ua_at_session_created AS ua, p.browser_name_at_session_created AS br, p.latest_risk_band='High' AS high,
+  SPLIT_PART(SPLIT_PART(p.di_highest_signature_at_session_created,'||',1),'::',1) AS sos, SPLIT_PART(p.di_highest_signature_at_session_created,'||',5) AS sua
+ FROM ARK_PROD.STARFLEET.PROD_INT_SESSION_SUMMARY p
+ WHERE MOD(ABS(HASH(p.session)),256) = 0 AND p.public_key <> '2EAD3543-36DC-4A77-90E1-F3AE6B16CF16' AND p.di_highest_signature_at_session_created IS NOT NULL
+  AND p.session_last_timestamp >= '2026-12-03' AND p.session_last_timestamp < '2026-12-04 06:00:00' AND p.session_ts >= '2026-12-03' AND p.session_ts < '2026-12-04')
+SELECT 'n='||COUNT(*)||' sua=ua '||COUNT_IF(sua=ua)||' sos=os '||COUNT_IF(sos=os)||' | os-vs-uaOS mismatch '||COUNT_IF((os='Windows' AND ua NOT LIKE '%Windows%') OR (os='iOS' AND ua NOT LIKE '%iPhone%') OR (os='Android' AND ua NOT LIKE '%Android%') OR (os='OS X' AND ua NOT LIKE '%Mac%'))||' H'||ROUND(100*COUNT_IF(high AND ((os='Windows' AND ua NOT LIKE '%Windows%') OR (os='iOS' AND ua NOT LIKE '%iPhone%') OR (os='Android' AND ua NOT LIKE '%Android%') OR (os='OS X' AND ua NOT LIKE '%Mac%')))/NULLIF(COUNT_IF((os='Windows' AND ua NOT LIKE '%Windows%') OR (os='iOS' AND ua NOT LIKE '%iPhone%') OR (os='Android' AND ua NOT LIKE '%Android%') OR (os='OS X' AND ua NOT LIKE '%Mac%')),0))||'% | ex sua: '||LEFT(ANY_VALUE(sua),120)||' | ex sos: '||ANY_VALUE(sos) AS result FROM s

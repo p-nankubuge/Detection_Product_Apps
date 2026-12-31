@@ -1,0 +1,42 @@
+G2|Android|Chrome Mobile|WebGL 1.0 (OpenGL ES 2|Google Inc. (NVIDIA)|ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) |n2792|H1|k3|30000F36
+G2|GNU/Linux|Chrome|WebGL 1.0 (OpenGL ES 2|Google Inc. (Intel)|ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (16GB) (0x00007|n920|H0|k2|9FB8A1A8
+G2|Android|Chrome|WebGL 1.0 (OpenGL ES 2|Google Inc. (AMD)|ANGLE (AMD, AMD Radeon(TM) Graphics Direct3D11 vs_5_0 p|n231|H64|k1|B5B07C8C
+G2|iPadOS|Mobile Safari|WebGL 1.0 (OpenGL ES 2|Google Inc. (NVIDIA)|ANGLE (NVIDIA, NVIDIA GeForce RTX 5090 (0x00002B85) Dir|n118|H87|k1|56938EF5
+G2|iPadOS|Mobile Safari|WebGL 1.0 (OpenGL ES 2|Google Inc. (NVIDIA)|ANGLE (NVIDIA, NVIDIA GeForce GTX 1050 (0x00001C81) Dir|n116|H89|k1|56938EF5
+G2|iPadOS|Mobile Safari|WebGL 1.0 (OpenGL ES 2|Google Inc. (NVIDIA)|ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 (0x00002786) Dir|n114|H95|k1|56938EF5
+G3|Android|Chrome Webview|WebGL 1.0|Apple Inc.|Apple GPU|n3650|H79|k2|56938EF5
+G3|Windows|Firefox|WebGL 1.0|Apple|Apple M1, or similar|n2135|H100|k2|30000F36
+G3|Windows|Chrome|WebGL 1.0|Apple Inc.|Apple GPU|n1881|H100|k4|56938EF5
+G3|Android|Chrome Mobile|WebGL 1.0|Apple Inc.|Apple GPU|n744|H75|k4|56938EF5
+G3|Windows|Chrome|WebGL 1.0 (OpenGL ES 2|Google Inc. (Apple)|ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecifi|n215|H100|k7|430FF2C3
+G3|Windows|Chrome|WebGL 1.0 (OpenGL ES 2|Google Inc. (Apple)|ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecifi|n140|H99|k6|430FF2C3
+G4|Windows|Chrome|WebGL 1.0 (OpenGL ES 2|ARM|Mali-G57 MC2|n159|H100|k5|436DD567
+G4|Windows|Chrome|WebGL 1.0 (OpenGL ES 2|Imagination Technologies|PowerVR SGX Doma|n153|H100|k4|436DD567
+G4|Windows|Chrome|WebGL 1.0 (OpenGL ES 2|ARM|Mali-G52 MC2|n132|H100|k5|436DD567
+G4|Windows|Chrome|WebGL 1.0 (OpenGL ES 2|Qualcomm|Adreno (TM) 610|n96|H100|k7|436DD567
+G4|Windows|Chrome|WebGL 1.0 (OpenGL ES 2|ARM|Mali-G57|n85|H100|k6|436DD567
+G4|Windows|Chrome|WebGL 1.0 (OpenGL ES 2|ARM|Mali-G52|n36|H100|k5|2BF0FE95
+G5|Android|Chrome Mobile|WebGL 1.0 (OpenGL ES 2|Google Inc. (Samsung Ele|ANGLE (Samsung Electronics Co. Ltd., ANGLE ((Samsung Xc|n7516|H1|k120|1A413285
+G5|Android|Chrome Mobile|WebGL 1.0 (OpenGL ES 2|Google Inc. (Samsung Ele|ANGLE (Samsung Electronics Co. Ltd., ANGLE (Samsung Xcl|n281|H4|k52|1A413285
+G5|Android|Microsoft Edge|WebGL 1.0 (OpenGL ES 2|Google Inc. (Samsung Ele|ANGLE (Samsung Electronics Co. Ltd., ANGLE ((Samsung Xc|n180|H0|k41|30000F36
+G5|OS X|Chrome|WebGL 1.0 (OpenGL ES 2|Google Inc. (Intel Inc.)|ANGLE (Intel, ANGLE Metal Renderer: Intel HD Graphics 5|n160|H0|k6|56938EF5
+G5|GNU/Linux|Chrome|WebGL 1.0 (OpenGL ES 2|Google Inc. (Samsung Ele|ANGLE (Samsung Electronics Co. Ltd., ANGLE ((Samsung Xc|n129|H3|k42|519C70B3
+G5|Android|Chrome Webview|WebGL 1.0 (OpenGL ES 2|Google Inc. (Samsung Ele|ANGLE (Samsung Electronics Co. Ltd., ANGLE ((Samsung Xc|n63|H10|k9|943697A4
+G6a|iOS|Mobile Safari|WebGL 1.0|Apple Inc.|Apple GPU|n5691|H1|k1|30000F36
+G6a|Windows|Chrome|WebGL 1.0|Google Inc. (Intel)|ANGLE (Intel, Mesa Intel(R) UHD Graphics (CML GT2), Ope|n1635|H100|k1|56938EF5
+G6a|OS X|Firefox|WebGL 1.0|Google Inc. (Apple)|ANGLE (Apple, ANGLE Metal Renderer: Apple M1), or simil|n597|H0|k3|519C70B3
+G6a|GNU/Linux|Chrome|WebGL 1.0|Google Inc. (Intel)|ANGLE (Intel, Mesa Intel(R) UHD Graphics (CML GT2), Ope|n535|H79|k1|30000F36
+G6a|Windows|Microsoft Edge|WebGL 1.0|Microsoft|ANGLE (Intel(R) UHD Graphics Direct3D11 vs_5_0 ps_5_0)|n441|H51|k4|B7D8911C
+G6a|Windows|Microsoft Edge|WebGL 1.0|Microsoft|ANGLE (Intel(R) Iris(R) Xe Graphics Direct3D11 vs_5_0 p|n231|H53|k3|B7D8911C
+G6b|Windows|Firefox|WebGL 1.0 (OpenGL ES 2|Google Inc. (NVIDIA)|ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 Direct3D11 vs_5_|n4376|H3|k1|30000F36
+G6b|GNU/Linux|Firefox|WebGL 1.0 (OpenGL ES 2|Mesa|AMD Radeon Graphics (radeonsi)|n1256|H18|k1|30000F36
+G6b|iOS|Mobile Safari|WebGL 1.0 (OpenGL ES 2|Google Inc. (Google)|ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzer|n146|H99|k11|9F6770A0
+G6b|Windows|Firefox|WebGL 1.0 (OpenGL ES 2|Google Inc. (Google)|ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzer|n125|H98|k7|56938EF5
+G6b|iOS|Mobile Safari|WebGL 1.0 (OpenGL ES 2|Google Inc. (Google)|ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 1|n51|H100|k10|DE24F792
+G6b|iOS|Snapchat|WebGL 1.0 (OpenGL ES 2|Google Inc. (Google)|ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzer|n40|H100|k5|DE24F792
+G9m|Android|Chrome Webview|--|--|--|n177973|H97|k18|30000F36
+G9m|Android|Chrome Mobile|--|--|--|n1361|H12|k27|DE24F792
+G9m|Android|Firefox Mobile|--|--|--|n62|H2|k10|DE24F792
+G9m|Android|Mint Browser|--|--|--|n52|H0|k1|2BF0FE95
+G9m|Android|Facebook|--|--|--|n27|H11|k3|DE24F792
+G9m|Android|vivo Browser|--|--|--|n21|H0|k7|2BF0FE95

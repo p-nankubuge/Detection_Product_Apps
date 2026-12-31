@@ -313,6 +313,90 @@ T1 is now a small rule. It catches only real misspellings of browser words (for 
 - The Windows 7/8 part (352 sessions) is already covered by K4 (Medium). V8 takes priority because it is the stronger tier.
 - **Nothing to fix in the rule.** Unlike T1 in round 4, V8 fired correctly: the strings really are not what Chrome writes.
 
+## Round 7 (30 Dec): tracing the DoorDash `X11; Ubuntu` V8 cluster (q16, q17)
+
+**Question:** on DoorDash ATM PoV Prod K4 (`9FB8A1A8`), V8 (Strong) fired on a large group of `X11; Ubuntu; Linux x86_64` Chrome UAs. DI rates none of them High, and 88% are verified. Is this a real Linux group, or something DI is missing?
+
+**Background:** real Chrome on Linux writes `X11; Linux x86_64` and never mentions Ubuntu. The word `Ubuntu` in that position comes from **Firefox's** UA (`X11; Ubuntu; Linux x86_64; rv:…`). A Chrome UA with Firefox's platform text means someone built the string by hand.
+
+**What we found (3 Dec, all sessions, unsampled; q16):**
+- **Size:** 9,553 sessions, out of about 2.47 million desktop sessions on the key. Of these, 9,485 use one exact UA: `X11; Ubuntu; Linux x86_64 … Chrome/158.0.0.0`. 158 is the current version, so unlike Payoneer this string keeps up to date.
+- **DI and the customer:** 0.1% High, compared with 19% for the key's other desktop traffic. 89.8% verified. Nobody was challenged.
+- **The fingerprint is machine-made:**
+  - Only **3 screen sizes**: 1280×720, 1440×730 and 1920×1080, with 3,189, 3,160 and 3,135 sessions, an almost exactly even split. On each, the "available" area equals the full screen, so there is no taskbar or top bar. That is typical of a virtual display, not a real Ubuntu desktop.
+  - Only **4 CPU-core counts**: 4, 6, 8 and 10, with about 2,400 each, again an even split.
+  - Altogether there are just **52 device_params + screen combinations for 9,553 sessions**. The key's other desktop traffic has about 80,600 combinations.
+  - A small list of values picked at random in equal shares is what a script does, not what a population of real people looks like.
+- **JA4:** 27 different JA4s. 44% use the key's most common Chrome-over-QUIC JA4, and the rest are Chrome-like TCP ones (`t13d1517h2_8daaf6152771_…`). So the network layer looks like real Chrome, which suggests a real Chrome engine driven by automation.
+- **Timing:** active every hour of the day, from 143 to 816 sessions an hour, peaking at 17:00–18:00 UTC.
+- **12 Nov:** the key had very little traffic then (about 9,000 desktop sessions; a proof-of-value key that ramped up later) and **none** of this cluster. So we can't say whether it's new or just newly visible.
+
+**Other keys (q17, 1/32 sample):**
+- The same `X11; Ubuntu` Chrome UA appears on about 21–23 keys. On 3 Dec, 272 of the 364 sampled sessions are this DoorDash fleet, and the fleet's fingerprint appears on **no other key**.
+- Without the fleet, the UA leans risky. Uber SMS rates it 92–98% High, and all keys together were 58% High on 12 Nov, when the fleet wasn't there.
+
+**Answer:** this is **an automated fleet**: one tool runs Chrome with a hand-made UA and picks screen and CPU values from short lists in equal shares. DI doesn't catch it today: 0% High, and 90% verified by the customer. We can't tell from this data whether it is DoorDash's own testing for the proof of value or an outside attacker. Either way, DI should be calling it Bad.
+
+**What this means for the grades:**
+- **V8 fired correctly here too.** It stays Strong as a single rule, to stay consistent with round 6 (Payoneer), where similar impossible strings come from tools that real people use.
+- **The fleet is caught by the combination, not by UA alone:**
+  1. a V8 string (impossible for real Chrome), **plus**
+  2. a desktop screen whose available area equals the full size (no taskbar), **plus**
+  3. very few fingerprints for the volume (here 52 combinations for 9,553 sessions).
+
+  This is the "Strong + other weights → Bad" path from D-25. It is proposed for the combinations step and has not been measured on all keys yet.
+- One thing to check first: how common "available = full screen" is on real desktops (kiosk mode, full-screen browsers, some Linux setups).
+
+## Round 8 (30 Dec): measuring V8 × full-screen across all keys (q18)
+
+**Question:** round 7 proposed that V8 (an impossible desktop Chrome platform text) **plus** a full-size available screen (FS: the usable area equals the whole screen, so no taskbar or top bar) **plus** low fingerprint variety (LOWVAR) could be Bad. How does each piece, and each combination, behave across all keys?
+
+**Method:**
+- Desktop UAs only, 1/32 sample, 12 Nov and 3 Dec.
+- **FS** = the two halves of the signature's screen value are equal (for example `1920,1080::1920,1080`).
+- **LOWVAR** = the session's exact UA, on that key and day, has at least 30 sampled sessions, and the number of distinct device_params + screen values is at most a quarter of the session count. Both thresholds are my choice and have not been tuned.
+- Grading uses the usual cut-offs (D-25). Lift = High rate compared with the key's desktop High rate.
+
+**Results (12 Nov / 3 Dec):**
+
+| Combination | Sampled sessions | Keys | High lift | Keys up / keys ≥ 30 | % High | Grade |
+|---|---|---|---|---|---|---|
+| All desktop | 1,155,053 / 1,308,266 | 310 / 319 | 1.00 | – | 17 / 15 | – |
+| FS (any UA) | 218,148 / 269,544 | 262 / 279 | 1.91 / 1.70 | 72/141, 65/139 | 46 / 43 | **Medium**: keys up is below half on 3 Dec (65 of 139) |
+| FS without V8 | 214,395 / 263,530 | 261 / 279 | 1.88 / 1.66 | 70/140, 63/139 | 45 / 42 | Medium |
+| V8 without FS | 843 / 633 | 37 / 43 | 1.77 / 1.62 | 4/5, 3/5 | 36 / 46 | Strong, just over the cut-offs |
+| **V8 + FS** | 3,753 / 6,014 | 42 / 44 | **4.57 / 4.65** | **11/16, 13/17** | 67 / 68 | **Strong**, clearly |
+| V8 + FS + LOWVAR | 2,971 / 5,460 | 13 / 14 | **7.10 / 4.89** | 9/12, 11/14 | 66 / 68 | Strong, the most raised |
+| V8 + FS without LOWVAR | 782 / 554 | 36 / 37 | 2.08 / 3.13 | 4/6, 3/4 | 74 / 69 | Strong |
+
+**What this tells us:**
+1. **FS on its own is common.** About 1 in 5 desktop sessions has it (19% on 12 Nov, 21% on 3 Dec). Real causes include ATM and kiosk machines, full-screen browsers, and some privacy settings. For example, BofA AuthHub ATM has 8,351 sampled FS sessions at 0% High. So FS alone is only **Medium**. It answers round 7's open question: a full-size screen by itself is not a bot sign.
+2. **Most V8 traffic is also FS.** On 3 Dec, 6,014 of the 6,647 sampled V8 sessions (90%) are FS. V8 without FS is small and only just Strong; Payoneer's tool users (round 6) mostly fall here, because they have a normal taskbar (1920×1040).
+3. **V8 + FS is the strongest Strong we have measured:** lift about 4.6 on both dates and raised on most keys, at 13 of 17. Adding LOWVAR pushes the lift higher on 12 Nov (7.1). On 3 Dec it's 4.9, about the same as V8 + FS alone, because the DoorDash fleet (0% High) sits inside LOWVAR.
+4. **Who is in V8 + FS on 3 Dec** (sampled; "key High" is the key's normal rate):
+
+   | Key | Sessions | % High | Key High | % verified | What it is (rounds 3–7) |
+   |---|---|---|---|---|---|
+   | DoorDash ATM PoV K4 | 1,804 | 61% | 19% | 91% | Storebot (100% High) + the Ubuntu fleet (0% High) |
+   | BofA AuthHub ATM K3 | 1,230 | 99% | 2% | 94% | already High |
+   | EG EPC UPL K13 | 915 | 17% | 2% | 100% | Catchpoint monitor |
+   | BofA CashPro ATM K5 | 404 | 100% | 5% | 86% | already High |
+   | BofA Workforce ATM K4 | 362 | 100% | 45% | 0% | already High |
+   | DoorDash Website K1 | 234 | 97% | 11% | 2% | Storebot |
+   | Adobe Sign-in Prod K5 | 225 | 100% | 48% | 100% | Catchpoint |
+   | EG Taap K3 | 139 | 0% | 4% | 100% | Catchpoint monitor |
+   | Amazon IDS K2 | 96 | 89% | 55% | 13% | – |
+   | Adobe Sign-in Dev K5 | 88 | 100% | 97% | 98% | – |
+
+   Where DI disagrees, it is the same three groups as before: **customer monitors** (Catchpoint on EG), and the **DoorDash Ubuntu fleet**. Payoneer is not in the list.
+
+**Grades (user clarified):** combining signals into Bad is the job of the final combining step, once all the agents' outputs are brought together. There, enough Strong (or even Medium) signals together turn into Bad. This phase only grades each check on its own:
+- **V8 → Strong** (UA field). It is unchanged.
+- **FS → Medium** (screen field, desktop only; on mobile a full-size screen is normal).
+- **LOWVAR** is a variety signal (many sessions, few fingerprints). It belongs with the velocity / variety checks, not the UA field.
+
+The joint numbers above are evidence that these three together separate well (lift 4.6–7.1). They are handed to the final combining step as an input to test, not a grade set here.
+
 ## What was not done
 
 - **Sampling:** 1/32, one day per date. Rare rules (U6 in Dec, U9b, U13 in Dec, U14) have < 70 sampled hits; they rest on logic.
@@ -323,8 +407,10 @@ T1 is now a small rule. It catches only real misspellings of browser words (for 
 - **UA vs other fields** (UA × JA4, UA × device_params, UA OS vs platform) is left for the combination step; UA OS vs hardware was already covered in `2026-12-30_combo-os-device`.
 - The Chrome build-number check only covers versions where one build holds ≥ 50% of that version's full-version UAs, with ≥ 50 sampled hits (learned from the same sample).
 - **Round 2 (q5/q6):** the V9m and O1 rules have known bugs (see the table); the corrected versions were not run. The O2 split (Windows/Linux vs Mac iPad in-app) and the A2 "starts with the library name" version were reasoned from the q6 examples, not measured. q6 shows only the top 3 UAs per rule (first 110 characters), so smaller clusters were not looked at. The q5 run dropped its example column because the response was too big for the tool.
-- **K6 and V8 each have a 0% High cluster** (iOS 14_4 + `Version/26.6`; `X11; Ubuntu` Chrome 158) that was not traced to an app or key.
+- **K6 has a 0% High cluster** (iOS 14_4 + `Version/26.6`) that was not traced to an app or key. (The V8 `X11; Ubuntu` cluster is traced in round 7.)
 - **Round 3 (q7–q9):** the per-key view uses 3 Dec only (q7 uses both dates) and only round-2 rules. Round-1 Bad rules (U4–U14) are not in the tiers, apart from A1 = U4. Mobile / desktop is decided from UA words alone (an iPad in desktop mode counts as desktop). The Payoneer mobile Bad cluster and the DoorDash `X11; Ubuntu` cluster were not traced. No truth-data check.
-- **Round 4 (q10–q12):** the Payoneer trace covers one key and one day, 3 Dec, unsampled. q7–q9 were re-run with both T1 fixes in round 5. The DoorDash `X11; Ubuntu` cluster was not traced (Payoneer V8: see round 6).
+- **Round 4 (q10–q12):** the Payoneer trace covers one key and one day, 3 Dec, unsampled. q7–q9 were re-run with both T1 fixes in round 5. DoorDash `X11; Ubuntu`: see round 7. Payoneer V8: see round 6.
 - **Round 5:** T1 now has too few hits to grade with the proxy, so it rests on logic alone. q4–q6 (round 2) and the round-2 grade table were not re-run, so their T1 rows still show the old rule. The lower-case exception covers only `version`, `android` and `mobile`. Other app words that copy a browser word in lower case (for example `chrome/`) would still count, but none showed up. No truth-data check.
 - **Round 6 (q13–q15):** Payoneer V8 traced on one key, using 12 Nov and 3 Dec. We did not identify the tool that writes the string: the data has no GPU renderer, client hints or extension info. The JA4 is the customer's proxy, so it tells us nothing. The device count is a lower bound because device_params is coarse. The other-keys view is 1/32 sampled and covers only the top three strings. No truth-data check.
+- **Round 7 (q16–q17):** the DoorDash fleet was traced on one key and one day. 12 Nov has no comparison because the key had little traffic then. We did not look at IPs, ASNs or velocity, which would help say who runs it. We did not ask whether it is DoorDash's own testing. The proposed combination (V8 + full-size available screen + few fingerprints for the volume) was not measured on all keys, and the false-positive rate of "available = full screen" on real desktops is unknown. No truth-data check.
+- **Round 8 (q18):** 1/32 sample, desktop only. LOWVAR is measured inside the sample, so its value depends on sampling, and its thresholds (≥ 30 sessions, ≤ 0.25) were not tuned. FS is taken from the signature's screen value only and was not checked against browser type: Firefox privacy mode and macOS full-screen were not separated out. Customer monitors (Catchpoint) were not removed. Combinations are left to the final combining step, by design. No truth-data check.

@@ -1,0 +1,11 @@
+H1_chromium_desk_ua_webkit_masked_gpu desk n512 keys18 x4.05 up2/3 H81
+H2_safari_ua_angle_renderer desk n512 keys17 x2.10 up2/3 H97
+H2_safari_ua_angle_renderer mob n1439 keys26 x2.10 up6/7 H97
+H3_apple_silicon_chrome_lt8_cores desk n936 keys48 x1.93 up3/7 H38
+H4_desktop_gpu_mobile_flag desk n63 keys8 x1.63 up0/1 H33
+H4_desktop_gpu_mobile_flag mob n8768 keys49 x1.99 up9/10 H87
+H4_desktop_gpu_mobile_flag oth n12 keys6 x1.12 up0/0 H67
+H5_android_phone_gpu_wide_screen mob n7331 keys130 x0.74 up9/28 H8
+H6_phone_gpu_no_touch mob n242 keys22 x0.72 up2/3 H8
+H7_desktop_gpu_mobile_ua_touch mob n2013 keys41 x1.58 up5/6 H82
+H8_android_1_core mob n429 keys11 x4.19 up1/1 H90

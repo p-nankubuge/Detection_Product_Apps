@@ -1,0 +1,14 @@
+A Nov all keys (1/32): n111 keys 23 H58% ver31% | fleet-shape n1 H0% keys 1
+A Dec all keys (1/32): n364 keys 21 H12% ver77% | fleet-shape n272 H0% keys 1
+B Nov by key: 30000F36 n51 fleet 0 H92% ver2%
+B Nov by key: A2A14B1D n14 fleet 0 H100% ver0%
+B Nov by key: 519C70B3 n7 fleet 0 H0% ver0%
+B Nov by key: 2BF0FE95 n5 fleet 1 H40% ver60%
+B Nov by key: 9B8ED233 n4 fleet 0 H0% ver75%
+B Nov by key: B7D8911C n4 fleet 0 H25% ver100%
+B Dec by key: 9FB8A1A8 n273 fleet 272 H0% ver88%
+B Dec by key: 30000F36 n42 fleet 0 H98% ver0%
+B Dec by key: 519C70B3 n11 fleet 0 H0% ver91%
+B Dec by key: 9B8ED233 n11 fleet 0 H0% ver91%
+B Dec by key: 2BF0FE95 n4 fleet 0 H0% ver100%
+B Dec by key: BBCC314C n4 fleet 0 H0% ver0%

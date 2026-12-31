@@ -1,0 +1,59 @@
+A Nov D3D_only n76 H57.9% chal0.0% ver60.5% ua5 ja4 19 scr 3 dp 3 rnd 31 hrs 19
+A Dec UB_only n9553 H0.1% chal0.0% ver89.8% ua6 ja4 27 scr 22 dp 27 rnd 38 hrs 24
+A Dec D3D_only n27750 H1.6% chal0.0% ver88.3% ua37 ja4 44 scr 36 dp 45 rnd 94 hrs 24
+B Dec D3D_only ua 27043 / Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
+B Dec UB_only ua 9485 / Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+B Dec D3D_only ua 171 / Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36
+B Dec D3D_only ua 150 / Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+B Nov D3D_only ua 31 / Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
+B Dec UB_only ua 21 / Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36
+B Dec UB_only ua 21 / Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36
+B Nov D3D_only ua 18 / Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36
+B Nov D3D_only ua 13 / Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36
+C Dec D3D_only rnd 27043 / ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (16GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D1
+C Dec UB_only rnd 9456 / ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader drive
+C Dec D3D_only rnd 171 / ANGLE (NVIDIA, NVIDIA GeForce GTX 1660 SUPER Direct3D11 vs_5_0 ps_5_0, D3D11)
+C Nov D3D_only rnd 31 / ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (16GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D1
+C Dec D3D_only rnd 19 / ANGLE (Intel, Intel(R) HD Graphics Direct3D11 vs_5_0 ps_5_0), or similar
+C Dec D3D_only rnd 14 / ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 Laptop GPU (0x0000249C) Direct3D11 vs_5_0 ps_5_0, D
+C Dec UB_only rnd 10 / ANGLE (Intel, Mesa Intel(R) UHD Graphics (TGL GT2), OpenGL ES 3.2)
+C Dec UB_only rnd 8 / ANGLE (Intel, Mesa Intel(R) HD Graphics 530 (SKL GT2), OpenGL ES 3.2)
+C Dec UB_only rnd 7 / ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL ES 3.2)
+C Nov D3D_only rnd 4 / ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)
+C Nov D3D_only rnd 3 / ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 6GB Laptop GPU (0x000025EC) Direct3D11 vs_5_0 ps_5_
+C Nov D3D_only rnd 3 / ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 (0x00002504) Direct3D11 vs_5_0 ps_5_0, D3D11)
+D Dec D3D_only scr 27043 / 1536,912::1536,960
+D Dec UB_only scr 3189 / 1280,720::1280,720
+D Dec UB_only scr 3160 / 1440,730::1440,730
+D Dec UB_only scr 3135 / 1920,1080::1920,1080
+D Dec D3D_only scr 438 / 1920,1032::1920,1080
+D Dec D3D_only scr 181 / 1920,1040::1920,1080
+D Nov D3D_only scr 44 / 1920,1032::1920,1080
+D Nov D3D_only scr 31 / 1536,912::1536,960
+D Dec UB_only scr 20 / 2560,1440::2560,1440
+D Dec D3D_only scr 17 / 1440,900::1440,900
+D Nov D3D_only scr 1 / 1920,1080::1920,1080
+E Dec D3D_only dp 27043 / Linux x86_64::0::1::32::16::1::1::0::1::0::0::0::D379A
+E Dec UB_only dp 2423 / Linux x86_64::0::1::24::8::1::1::0::1::0::0::0::1757D
+E Dec UB_only dp 2387 / Linux x86_64::0::1::24::6::1::1::0::1::0::0::0::1757D
+E Dec UB_only dp 2377 / Linux x86_64::0::1::24::4::1::1::0::1::0::0::0::1757D
+E Dec UB_only dp 2275 / Linux x86_64::0::1::24::10::1::1::0::1::0::0::0::1757D
+E Dec D3D_only dp 426 / Win32::0::1::32::8::1::1::0::1::0::0::0::1757D
+E Dec D3D_only dp 171 / Linux x86_64::0::1::24::8::1::1::0::1::0::0::0::15BED
+E Nov D3D_only dp 44 / Win32::0::1::32::8::1::1::0::1::0::0::0::1757D
+E Nov D3D_only dp 31 / Linux x86_64::0::1::32::16::1::1::0::1::0::0::0::D379A
+E Dec D3D_only dp 20 / MacIntel::0::1::24::8::1::1::0::1::0::0::0::CA17D
+E Nov D3D_only dp 1 / Win32::0::1::32::20::1::1::1::1::0::0::0::CA17D
+F Dec UB_only ja4 4184 / q13d0312h3_55b375c5d22e_178839b6cec1
+F Dec D3D_only ja4 1610 / t13d1517h2_8daaf6152771_f10ceb9fcfd7
+F Dec D3D_only ja4 1609 / t13d1517h2_8daaf6152771_541cd5a3d78e
+F Dec D3D_only ja4 1567 / t13d1517h2_8daaf6152771_234dc10236f4
+F Dec UB_only ja4 377 / t13d1517h2_8daaf6152771_5cd47779f5c5
+F Dec UB_only ja4 372 / t13d1517h2_8daaf6152771_33f857a189cb
+F Nov D3D_only ja4 44 / t13d1516h2_8daaf6152771_d8a2da3f94cd
+F Nov D3D_only ja4 6 / t13d1517h2_8daaf6152771_e1144aa4d245
+F Nov D3D_only ja4 3 / t13d1518h2_8daaf6152771_2bb9b08230bf
+G Nov D3D_only per hour: 2:26 4:2 5:3 6:2 7:1 8:1 9:1 10:1 11:2 12:2 14:1 15:2 16:4 17:1 18:1 20:3 21:3 22:11 23:9
+G Dec UB_only per hour: 0:196 1:198 2:173 3:214 4:172 5:143 6:268 7:292 8:502 9:357 10:513 11:253 12:381 13:378 14:349 15:405 16:425 17:807 18:816 19:573 20:697 21:575 22:535 23:331
+G Dec D3D_only per hour: 0:844 1:777 2:1159 3:1014 4:1601 5:1306 6:1278 7:1288 8:1067 9:831 10:813 11:980 12:1390 13:1350 14:1194 15:1061 16:908 17:1049 18:957 19:1097 20:1593 21:1163 22:1712 23:1318
+I Dec shared ja4 between UB and D3D groups: 21
