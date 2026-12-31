@@ -2,9 +2,28 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
-## 31 Dec 2026 (latest): combination check 4 (JA4 shape vs browser family)
+## 31 Dec 2026 (latest): combination check 5 (browser version vs OS version)
 
-### D-30. Per-browser-family JA4 reference (PROPOSED, awaiting user)
+### D-31. Browser version impossible for the OS version (PROPOSED, awaiting user)
+
+- **What:** read the browser version and OS version from the UA, and flag a browser version newer than the last one released for that OS. Frozen UA parts are not checked: `NT 10.0`, `10_15_7`, `Android 10; K`, and iOS 26's `18_x`.
+- **Proposed Bad:**
+  - V2: Chromium too new for macOS. 90 / 93 sessions (1/32), 83 / 81% High, lift 10.3 / 7.0.
+  - V4a: iOS Safari `Version/` newer than iOS, allowing Safari 26+ on iOS 18 / 19. 237 / 270 sessions, 78 / 86% High, lift 14.8 / 10.4.
+- **Proposed Medium:**
+  - V1 (Chromium on Windows XP-8.1): 0.63 / 1.97. The biggest group, `Chrome/158` on NT 6.1 / 6.3, is 0% High and ~92% verified.
+  - V3 (Firefox on old OS): no key with 30+ sessions.
+  - V5 (Chromium on old Android, bots removed): 1.10 / 1.73.
+  - Forks such as r3dfox and Supermium keep new versions running on Windows 7, so V1 and V3 aren't logic-impossible.
+- **Proposed Neutral:** V4b (Safari older than iOS: in-app UAs with made-up `Safari/` builds).
+- **Proposed Strong, as its own label:** B0, a declared bot in a browser-style UA (Googlebot smartphone, GoogleOther, CloudVertexBot, DatadogSynthetics). 86-92% High; keys up 8/15, 6/12 desktop and 5/6, 4/5 mobile. This is honest automation, not a fake device. Letting it through is the customer's choice.
+- **Options not taken:** making V1 / V3 Bad (forks exist); a "future version" check (needs a dated release list).
+- **Revisit if:** a browser drops another OS (add a cut-off row), or truth data shows V1 is cleaner or dirtier than the proxy suggests.
+- **Results:** `results/2026-12-31_combo-browser-os-version/`.
+
+## 31 Dec 2026: combination check 4 (JA4 shape vs browser family)
+
+### D-30. Per-browser-family JA4 reference (DECIDED, user 31 Dec)
 
 - **What:** For each browser family in the UA, the reference is the set of JA4 shapes (JA4 chars 1-4 + ALPN + cipher hash) that are >= 0.1% of that family's non-High sessions and appear on >= 5 keys. A session whose shape is not in its family's reference is flagged. Graded both ways: reference 12 Nov tested on 3 Dec, and reference 3 Dec tested on 12 Nov.
 - **No Bad:** the reference is learned from data, not from logic (D-25). The logic contradictions are already Bad in D-28 (K3).
@@ -14,6 +33,7 @@ Choices made while building the shadow evaluator, with the alternatives consider
 - **Always skipped:** TCP JA4s with the QUIC cipher hash `55b375c5d22e` (Pinterest and Adobe ARP K8 proxies relay QUIC over TCP: 0-3% High, 95-99% verified), non-browser UAs, and the proxy keys.
 - **Options not taken:** a fixed hand-written map (goes stale with each browser release); including the extension hash (it changes every release); building the reference from verified sessions only (too little data on keys that rarely challenge).
 - **Revisit if:** a browser release makes a family's flag rate jump (rebuild the reference on a rolling 7 days), or truth data shows the desktop Chrome flag is cleaner than the proxy suggests.
+- **Decided (user, 31 Dec):** as proposed. The skip rule follows the pass-through proxy definition in `CLAUDE.md` (added by another session the same day): skip TCP JA4s (`t13…`) carrying the QUIC cipher hash `55b375c5d22e` **or** ALPN `h3`. The graded runs skipped only the cipher-hash case; the `h3` part was not re-run.
 - **Results:** `results/2026-12-31_combo-ja4-family/`.
 
 ## 31 Dec 2026: combination check 3 (hardware consistency)
