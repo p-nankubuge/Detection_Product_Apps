@@ -70,16 +70,33 @@ GROUP BY 1, 2 HAVING approx_distinct(user_ip) >= 100 AND approx_distinct(public_
 ) GROUP BY 1"""
     return f"""WITH s AS (
 SELECT cdn__ja4_hash AS j, {engine._family_sql()} AS fam, user_ip, public_key
-FROM arkoselabs.events_faster WHERE {where} AND cdn__ja4_hash <> ''
+FROM arkoselabs.events_faster WHERE {where} AND regexp_like(cdn__ja4_hash, {engine.lit(engine.BROWSER_JA4)})
 ), x AS (
 SELECT u.name, s.fam, count(*) AS n, approx_distinct(user_ip) AS ips, approx_distinct(public_key) AS keys
-FROM s CROSS JOIN UNNEST(ARRAY[j, 'cipher:' || split_part(j, '_', 2)]) AS u(name)
+FROM s CROSS JOIN UNNEST(ARRAY[j, {engine.JA4_SHAPE_SQL.format(j='j')}]) AS u(name)
 WHERE fam IS NOT NULL GROUP BY 1, 2
 ), o AS (
 SELECT name, max_by(fam, n) AS value FROM x GROUP BY 1
 HAVING max_by(ips, n) >= 200 AND max_by(keys, n) >= 10 AND 1.0 * max(n) / sum(n) >= {min_share}
 )
 SELECT value, array_join(array_agg(name ORDER BY name), ' ') AS names FROM o GROUP BY 1"""
+
+
+def drop_web_filters(values):
+    """Chrome only ever sends two cipher lists. Any other list labelled chromium is a web filter whose users
+    mostly run Chrome, and would flag the Firefox and Safari users behind the same filter."""
+    def ciphers(name):
+        return name[6:].split("_")[0] if name.startswith("shape:") else name.split("_")[1]
+    return {n: f for n, f in values.items() if f != "chromium" or ciphers(n) in engine.CHROMIUM_CIPHERS}
+
+
+def drop_shared_shapes(values):
+    """No shape fallback for a cipher list that belongs to more than one browser family."""
+    families = {}
+    for name, fam in values.items():
+        families.setdefault(name.removeprefix("shape:").split("_")[0 if name.startswith("shape:") else 1], set()).add(fam)
+    return {n: f for n, f in values.items()
+            if not n.startswith("shape:") or len(families[n[6:].split("_")[0]]) == 1}
 
 
 def train(ref, rows, hours, min_share):
@@ -89,6 +106,8 @@ def train(ref, rows, hours, min_share):
             values[r["names"]] = int(r["value"])
         else:
             values.update({name: r["value"] for name in r["names"].split()})
+    if ref == "ja4_owners":
+        values = drop_web_filters(drop_shared_shapes(values))
     if not values:
         raise SystemExit("Training produced an empty reference; nothing written.")
     out = {"trained_at": date.today().isoformat(), "hours": hours, "values": dict(sorted(values.items()))}

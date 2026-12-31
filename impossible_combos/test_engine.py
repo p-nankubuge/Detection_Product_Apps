@@ -12,6 +12,11 @@ except ImportError:
 RAW = {"browser_name": "varchar", "browser_version": "varchar", "os": "varchar", "cdn__ja4_hash": "varchar",
        "webgl_unmasked_renderer": "varchar", "header_accept_language": "varchar", "cdn__header_order": "varchar"}
 
+SHAPES = ["t13d2013h1_a09f3c656075_000000000000", "t13d2012h2_a09f3c656075_000000000000",
+          "t13d131300_f57a46bbacb6_7f0f34a4126d", "t12d1106h2_8256d93fd366_151c0a07749b",
+          "t13d1518h1_8daaf6152771_000000000000", "junk", "t13d2013h1",
+          "t13d1311h2_f98f5dc5c741_000000000000"]
+
 
 class Cases(unittest.TestCase):
     def test_labelled_cases(self):
@@ -26,13 +31,24 @@ class Cases(unittest.TestCase):
         want = {f"combo-{a.name}.md": combo.subagent(a) for a in engine.load()}
         self.assertEqual({p.name: p.read_text() for p in combo.SUBAGENTS.glob("combo-*.md")}, want)
 
+    def test_ja4_shapes(self):
+        """Safari over HTTP/1.1 is known; odd shapes, no ALPN, TLS 1.2, shared ciphers and web filters are not."""
+        owners = [engine._ja4_owner({"cdn__ja4_hash": j}) for j in SHAPES]
+        self.assertEqual(owners, ["webkit"] + [None] * 7)
+
+    def test_training_drops_web_filters(self):
+        real, web_filter = "t13d1517h2_8daaf6152771_937be626dbce", "shape:f98f5dc5c741_11"
+        safari = "shape:a09f3c656075_14"
+        self.assertEqual(combo.drop_web_filters({real: "chromium", web_filter: "chromium", safari: "webkit"}),
+                         {real: "chromium", safari: "webkit"})
+
     @unittest.skipUnless(duckdb, "duckdb not installed")
     def test_ja4_owner_sql_matches_python(self):
         """Every learned JA4, plus near misses that must stay unowned."""
-        known = [k for k in engine.load_reference("ja4_owners")["values"] if not k.startswith("cipher:")]
+        known = [k for k in engine.load_reference("ja4_owners")["values"] if not k.startswith("shape:")]
         db = duckdb.connect()
         db.execute("CREATE MACRO regexp_like(s, p) AS regexp_matches(s, p)")
-        for j in known + [k + "0" for k in known] + ["x" + k for k in known]:
+        for j in known + [k + "0" for k in known] + ["x" + k for k in known] + SHAPES:
             sql = db.execute(f"SELECT {engine._ja4_owner_sql()} FROM (SELECT ? AS cdn__ja4_hash)", [j]).fetchone()[0]
             self.assertEqual(sql, engine._ja4_owner({"cdn__ja4_hash": j}), j)
 

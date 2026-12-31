@@ -22,6 +22,6 @@
     }
   ],
   "traps": [
-    "Appears on other keys at a low rate and passes there. Possible legitimate cause (unproven): iPhone/iPad browsers requesting the desktop site."
+    "Flags real iPhones and iPads: Chrome there uses Apple's stack and claims macOS when it requests the desktop site. They never send sec-ch-ua; the Dec 6 wave always did."
   ]
 }

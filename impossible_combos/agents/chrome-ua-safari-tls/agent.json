@@ -33,12 +33,6 @@
       "op": "matches",
       "value": "(?i)apple",
       "why": "A real Apple device: only the user agent is wrong and the rest is consistent"
-    },
-    {
-      "field": "ja4",
-      "op": "matches",
-      "value": "^t13d131[0-2].._f57a46bbacb6_",
-      "why": "Safari sends 13 or 14 ciphers here; 10 to 12 is other software, including school and office web filters"
     }
   ],
   "traps": [

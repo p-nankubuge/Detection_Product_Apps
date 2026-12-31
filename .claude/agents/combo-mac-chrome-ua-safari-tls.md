@@ -17,7 +17,7 @@ Reference tables are shared by several agents: report that one is stale, never r
 - Every rule change needs a new case in `cases.json` and a fresh evaluation on hours not used to tune it.
 
 Known false-positive traps:
-- Appears on other keys at a low rate and passes there. Possible legitimate cause (unproven): iPhone/iPad browsers requesting the desktop site.
+- Flags real iPhones and iPads: Chrome there uses Apple's stack and claims macOS when it requests the desktop site. They never send sec-ch-ua; the Dec 6 wave always did.
 
 Limits: SELECT queries only, always filtered on `ymdh`. Report totals, never raw sessions or IPs.
 Never create or change a telltale. "Passed" means let through without a challenge, not proven human.

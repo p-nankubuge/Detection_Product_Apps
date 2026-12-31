@@ -72,14 +72,21 @@ def _family_sql():
             f"WHEN browser_name IN {lits(WEBKIT)} THEN 'webkit' END")
 
 
+# JA4 is <protocol><TLS version><d|i><cipher count><extension count><ALPN>_<ciphers>_<extensions>.
+# Browsers always offer TLS 1.3 and ALPN. Handshakes that do not come from web filters, antivirus
+# and scripts, which look like Chrome only because most people behind them use Chrome.
+BROWSER_JA4 = "^.13.....[^0]"
+CHROMIUM_CIPHERS = ("8daaf6152771", "55b375c5d22e")     # over TCP and over QUIC
+JA4_SHAPE_SQL = "'shape:' || split_part({j}, '_', 2) || '_' || substr({j}, 7, 2)"
+
+
 def _ja4_owner(row):
-    """Whole-JA4 owner first; the cipher section only if no whole match exists."""
+    """Whole-JA4 owner first, else the owner of its shape (cipher list + extension count)."""
     j = _text(row, "cdn__ja4_hash")
-    if not j:
+    if not j or not re.search(BROWSER_JA4, j) or "_" not in j:
         return None
     owners = load_reference("ja4_owners")["values"]
-    parts = j.split("_")
-    return owners.get(j) or (owners.get("cipher:" + parts[1]) if len(parts) > 1 else None)
+    return owners.get(j) or owners.get(f"shape:{j.split('_')[1]}_{j[6:8]}")
 
 
 def _ja4_regex(ja4s):
@@ -92,17 +99,20 @@ def _ja4_regex(ja4s):
 
 
 def _ja4_owner_sql():
-    exact, cipher = {}, {}
+    exact, shape = {}, {}
     owners = load_reference("ja4_owners")["values"]
     for k, fam in owners.items():
-        if k.startswith("cipher:"):
-            cipher.setdefault(fam, []).append(k[7:])
-        elif owners.get("cipher:" + k.split("_")[1]) != fam:   # else the cipher rule covers it
+        if k.startswith("shape:"):
+            shape.setdefault(fam, []).append(k)
+        elif owners.get(f"shape:{k.split('_')[1]}_{k[6:8]}") != fam:   # else the shape rule covers it
             exact.setdefault(fam, []).append(k)
-    whens = [f"WHEN regexp_like(cdn__ja4_hash, {lit(_ja4_regex(v))}) THEN {lit(f)}" for f, v in sorted(exact.items())]
-    whens += [f"WHEN split_part(cdn__ja4_hash, '_', 2) IN {lits(sorted(v))} THEN {lit(f)}"
-              for f, v in sorted(cipher.items())]
-    return "CASE " + " ".join(whens) + " END" if whens else "CAST(NULL AS varchar)"
+    if not owners:
+        return "CAST(NULL AS varchar)"
+    whens = [f"WHEN NOT regexp_like(cdn__ja4_hash, {lit(BROWSER_JA4)}) THEN NULL"]
+    whens += [f"WHEN regexp_like(cdn__ja4_hash, {lit(_ja4_regex(v))}) THEN {lit(f)}" for f, v in sorted(exact.items())]
+    whens += [f"WHEN {JA4_SHAPE_SQL.format(j='cdn__ja4_hash')} IN {lits(sorted(v))} THEN {lit(f)}"
+              for f, v in sorted(shape.items())]
+    return "CASE " + " ".join(whens) + " END"
 
 
 MAJOR_SQL = "TRY_CAST(split_part(browser_version, '.', 1) AS bigint)"
@@ -155,7 +165,6 @@ FIELDS = {
     "os": (["os"], lambda: "os", lambda r: _text(r, "os")),
     "browser_major": (["browser_version"], lambda: MAJOR_SQL, _major),
     "family": (["browser_name", "os"], _family_sql, _family),
-    "ja4": (["cdn__ja4_hash"], lambda: "NULLIF(cdn__ja4_hash, '')", lambda r: _text(r, "cdn__ja4_hash")),
     "ja4_owner": (["cdn__ja4_hash"], _ja4_owner_sql, _ja4_owner),
     "gpu": (["webgl_unmasked_renderer"], lambda: "NULLIF(webgl_unmasked_renderer, '')",
             lambda r: _text(r, "webgl_unmasked_renderer")),

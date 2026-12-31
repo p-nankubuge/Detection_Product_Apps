@@ -17,13 +17,13 @@ Measured on 22 single hours between Nov 14 and Dec 23, 2026, on one attacked SMS
 | Agent | Peak | Passed | Background | Status |
 |---|---|---|---|---|
 | `browser-version-from-future` | 7.3% | 31,231 | 0.001% | candidate |
-| `chrome-ua-safari-tls` | 20.0% | 133,520 | 0.008% | candidate, reviewed: see below |
-| `safari-ua-foreign-tls` | 1.2% | 2,745 | 0.027% | candidate |
-| `firefox-ua-foreign-tls` | 14.5% | 82,498 | 0.036% | candidate |
+| `chrome-ua-safari-tls` | 20.0% | 135,166 | 0.005% | candidate, reviewed: see below |
+| `safari-ua-foreign-tls` | 1.1% | 2,361 | 0.018% | candidate |
+| `firefox-ua-foreign-tls` | 14.5% | 82,336 | 0.031% | candidate, re-scored: see below |
 | `non-windows-ua-windows-gpu` | 30.3% | 9,533 | 0.052% | candidate |
 | `firefox-safari-client-hints` | 5.8% | 28,946 | 0.058% | candidate |
 | `windows-ua-non-windows-gpu` | 20.0% | 97,741 | 0.082% | candidate |
-| `mac-chrome-ua-safari-tls` | 18.9% | 87,660 | 0.005% | watch: other keys' cases mostly pass, cause unknown |
+| `mac-chrome-ua-safari-tls` | 18.9% | 87,657 | 0.005% | watch: flags real iPhones and iPads, see below |
 | `timezone-offset-flipped` | 23.6% | 152,688 | 0.184% | watch: noisy |
 | `browser-no-accept-language` | 20.3% | 2,773 | 0.209% | watch: noisy |
 | `chrome-ua-no-client-hints` | 28.0% | 212,200 | 2.446% | watch: noisy |
@@ -33,14 +33,15 @@ Agents overlap, so do not add their counts together.
 
 ## False-positive review: `chrome-ua-safari-tls`
 
-Reviewed Dec 31, 2026 on 20 hours, five of them (Dec 24 to 30) never used before. Its table row uses these hours.
+Reviewed Dec 31, 2026 on 20 hours, five of them (Dec 24 to 30) never used before. The table above uses the
+22 hours instead, so its figures differ.
 
 Half of the passed sessions it flagged on other keys looked like real people. Two exclusions remove them:
 
 | Removed | Passed, other keys | Why |
 |---|---|---|
 | Apple graphics chip | 2,803 | Apple platform, graphics and TLS all agree. Only the user agent is wrong. |
-| `f57a46bbacb6` ciphers with 10 to 12 ciphers | 1,646 | Real Safari sends 13 or 14. These include school networks. The table had matched on the cipher list alone. |
+| `f57a46bbacb6` ciphers with 10 to 12 extensions | 1,646 | Real Safari sends 13 or 14 extensions. These include school networks. The table had matched on the cipher list alone. |
 
 | | Before | After |
 |---|---|---|
@@ -55,8 +56,33 @@ Half of the passed sessions it flagged on other keys looked like real people. Tw
 - **Cost:** 102,102 hits from one Nov 28 wave are no longer flagged. All but 103 of them had been challenged anyway.
 - **Bypass:** an attacker who also fakes an Apple graphics chip is excluded here. On Windows,
   `windows-ua-non-windows-gpu` flags that. On Android and Linux, nothing does.
-- **Same flaw elsewhere:** `mac-chrome-ua-safari-tls` and `firefox-ua-foreign-tls` use the same cipher match and have
-  not been corrected.
+
+## TLS lookup fix and re-score
+
+Fixed Dec 31, 2026. The shared table named a browser from the cipher list alone. Web filters and antivirus reuse
+those lists, so real people behind them were flagged. Now:
+
+- A fingerprint must match exactly, or match on cipher list **and** extension count.
+- Handshakes without TLS 1.3 or ALPN get no owner. Real browsers always send both.
+- Only Chrome's own two cipher lists count as Chrome. Other lists used mostly by Chrome users are web filters.
+
+Passed sessions on other keys, which should be low:
+
+| Agent | 22 hours, before | 22 hours, after | Five newer hours, after |
+|---|---|---|---|
+| `firefox-ua-foreign-tls` | 19,790 (0.036%) | 16,966 (0.031%) | 7,511 (0.061%) |
+| `mac-chrome-ua-safari-tls` | 2,542 (0.005%) | 2,474 (0.005%) | 1,313 (0.011%) |
+| `safari-ua-foreign-tls` | 14,977 (0.027%) | 9,732 (0.018%) | 3,463 (0.028%) |
+
+Passed sessions caught on the attacked key barely moved: 82,498 to 82,336 for Firefox and 87,660 to 87,657 for Mac.
+Safari fell from 2,745 to 2,361. The last web-filter step was applied by counting and subtracting what it removes.
+
+- **Firefox: what is left is mostly fake.** In a 10-hour sample, at least 85% also sent `sec-ch-ua`, which Firefox
+  never does. Most of it is one key fed by about 8 IPs. The rest is not settled.
+- **Mac: what is left is mostly real iPhones and iPads.** Chrome there uses Apple's TLS and claims to be a Mac when
+  it asks for the desktop site. It does not send `sec-ch-ua`. The Dec 6 wave did, on 148,664 of 148,691 hits.
+- **Not applied yet:** requiring `sec-ch-ua` in the Mac agent would cut its other-key count from 2,474 to 40 and keep
+  87,043 of 87,657 on the attacked key. An attacker could avoid it by dropping that header.
 
 ## Use one agent
 
@@ -109,7 +135,7 @@ passed traffic on other keys:
 
 | Table | Holds | Retrain |
 |---|---|---|
-| `ja4_owners` | Which browser each TLS fingerprint (JA4) belongs to | monthly |
+| `ja4_owners` | Which browser each TLS fingerprint (JA4), or cipher list plus extension count, belongs to | monthly |
 | `max_versions` | Newest real version of each browser | monthly |
 
 ```bash
