@@ -73,7 +73,7 @@ Typical order: `whitelist-builder` first; then `similarity-scorer`, `impossible-
   - Known: Adobe ARP FF K8 `BBCC314C-4937-4CCD-B0A3-FDF0F0F7603C` (29 Dec: q13 QUIC ≈ 62% on HTTP/3; proxy TCP shape `t13d0311h1_55b375c5d22e` ≈ 4%, ~164k/day, 93% dict 63, 0% DI breach); Pinterest Login K1 `F5675B21-025B-4843-983C-38D86DEB394B` and Registration K2 `F7C0768A-A5B0-422A-BC5F-5912456296EE` (all traffic HTTP/1.1; `t13d031xh3_55b375c5d22e` ≈ 50% of K1).
   - Rules: the impossible-JA4 rules (List C, N8–N11) must skip `t13` + `55b375c5d22e` / `h3` shapes on these keys. Treat any "TCP with QUIC ciphers / h3" rule as a proxy signal, not an impossible combo.
   - Similarity: don't zero the JA4 weight. The cipher and extension parts (b, c) are the user's, but compare neither the protocol letter nor the ALPN.
-  - Open: on Adobe K8, `t13d1516/1517/1518h2_8daaf6152771` (Chrome TCP, ~25% of key) has 32–51 variants in part c each. It's not yet checked whether these are proxied too.
+  - Checked 31 Dec: on Adobe K8, the Chrome TCP shapes `t13d1516/1517/1518h2_8daaf6152771` (~25% of the key) are **not** proxied. Their part-c spread (34 / 51 / 32 variants, top variant 7–13%), HTTP/2 and browser mix match DoorDash K1, MS Signup K2 and Adobe Sign-in K5. A proxy would collapse them to one or a few part-c values. Only `t13d0311h1_55b375c5d22e` is the proxy's TCP shape, so a key-wide DI exclusion for K8 is not justified.
   - Pinterest K1 is already on the g-di LT exclusion list (6759). Adobe K8 is not.
 - **Googlebot** on DoorDash Website K1 (`DE24F792-2F8A-4CDC-BF2D-70F94BF1660A`) from 66.249.x / 192.178.x: real crawler, high volume at dict 3/7.
 
