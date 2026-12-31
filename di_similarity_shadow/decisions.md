@@ -2,9 +2,25 @@
 
 Choices made while building the shadow evaluator, with the alternatives considered, so they can be revisited when evidence changes. Newest first. Each entry: what was decided, the options, why, and what would make us revisit it.
 
-## 31 Dec 2026 (latest): combination check 2 (UA × JA4 / platform / DI OS)
+## 31 Dec 2026 (latest): combination check 3 (hardware consistency)
 
-### D-28. UA × platform, UA × JA4, UA × DI OS (PROPOSED, awaiting user)
+### D-29. GPU vs browser / cores / mobile flag / touch / screen (PROPOSED, awaiting user)
+
+- **No new Bad.** The clear hardware contradictions are already Bad in D-27 (WebGL) and D-28 (platform).
+- **Proposed Strong:** H2 mobile, a Safari UA with an `ANGLE (` renderer (97% / 94% High, keys up 6/7 and 3/5). This is a candidate for Bad if the user is sure Safari never reports ANGLE strings.
+- **Proposed Medium:**
+  - H2 desktop (few keys);
+  - H1, desktop Chromium UA with the WebKit-masked `Apple GPU`;
+  - H4, desktop GPU + mobile flag;
+  - H7, desktop GPU + mobile UA + touch;
+  - H3, Apple M-chip Chrome with < 8 cores (premise doesn't hold: real Macs do it);
+  - H8, Android with 1 core (one key).
+- **Proposed Neutral:** H5 (Android phone GPU + wide screen: tablets, DeX), H6 (phone GPU without touch: TV boxes).
+- **Results:** `results/2026-12-31_combo-hardware/`.
+
+## 31 Dec 2026: combination check 2 (UA × JA4 / platform / DI OS)
+
+### D-28. UA × platform, UA × JA4, UA × DI OS (DECIDED, user 31 Dec)
 
 - **Context:** all six fields are graded (D-21 to D-27). The user said "move on", so the next step is checking pairs of fields against each other.
 - **Method change:** the claimed OS is taken from the UA string, not from `os_at_session_created`. That column disagrees with the UA in 0.37% of sessions (40% High), so the disagreement is its own check (N1).
@@ -19,6 +35,7 @@ Choices made while building the shadow evaluator, with the alternatives consider
 - **Proposed Medium:** K1 desktop, K2 (TLS ≤ 1.2), K4c (CriOS + Chrome cipher hash), K5 mobile.
 - **Proposed Neutral:** K5 desktop, N1 mobile, P1im.
 - **Caution:** Firefox UAs carry the "Chrome" cipher hash `8daaf6152771` at normal risk, so cipher hash alone doesn't identify a browser. A per-browser JA4 family map (C4 / N10) is needed first.
+- **Decided (user, 31 Dec):** Bad, Strong, Medium and Neutral exactly as proposed above.
 - **Results:** `results/2026-12-31_combo-ua-ja4-platform/`.
 
 ## 30 Dec 2026: WebGL field
